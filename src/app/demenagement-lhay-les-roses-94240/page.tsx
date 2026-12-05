@@ -109,7 +109,7 @@ export default function LhayLesRosesPage() {
           <nav className="flex items-center text-xs font-medium text-slate-400 mb-8" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-white transition-colors">Accueil</Link>
             <ChevronRight className="h-3 w-3 mx-2" />
-            <Link href="/zones-intervention" className="hover:text-white transition-colors">Val-de-Marne (94)</Link>
+            <Link href="/demenagement-val-de-marne-94" className="hover:text-white transition-colors">Val-de-Marne (94)</Link>
             <ChevronRight className="h-3 w-3 mx-2" />
             <span className="text-white">L'Haÿ-les-Roses</span>
           </nav>
