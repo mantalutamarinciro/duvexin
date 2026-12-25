@@ -52,6 +52,7 @@ export default function MentionsLegalesPage() {
                 <li><strong>Email :</strong> <a href="mailto:demenagementduvexin@gmail.com" className="text-primary font-medium hover:underline">demenagementduvexin@gmail.com</a></li>
                 <li><strong>Gérant et Directeur de la publication :</strong> Marin Mantaluta</li>
               </ul>
+              <p>Conception et réalisation du site : <a href="https://vsw-digital.fr/" className="text-primary font-medium underline underline-offset-2">VSW Digital</a>, 78 avenue des Champs-Élysées, 75008 Paris</p>
             </div>
 
             {/* Hébergement */}

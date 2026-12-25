@@ -164,8 +164,11 @@ export function SiteFooter() {
         </div>
 
         <div className="pt-10 border-t border-slate-900 flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="flex flex-col md:flex-row items-center gap-2 md:gap-6 text-[11px] font-medium uppercase tracking-widest text-slate-400">
+          <div className="flex flex-col md:flex-row md:flex-wrap items-center gap-2 md:gap-x-6 text-[11px] font-medium uppercase tracking-widest text-slate-400">
             <p>© {year} Déménagement Du Vexin</p>
+            <p className="whitespace-nowrap normal-case tracking-normal">
+              Site réalisé par <a href="https://vsw-digital.fr/" title="VSW Digital, agence web à Paris" className="underline underline-offset-2 hover:text-primary transition-colors">VSW Digital</a>
+            </p>
             <span className="hidden md:block h-1 w-1 rounded-full bg-slate-800" />
             <Link href="/politique-confidentialite" className="hover:text-primary transition-colors">Confidentialité</Link>
             <span className="hidden md:block h-1 w-1 rounded-full bg-slate-800" />
