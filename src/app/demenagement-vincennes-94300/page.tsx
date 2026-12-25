@@ -142,7 +142,7 @@ export default function VincennesPage() {
                   Déménager à Vincennes, ville prestigieuse au patrimoine historique exceptionnel, requiert un niveau de soin et de savoir-faire bien supérieur à la moyenne. Les immeubles de caractère et les copropriétés exigent de faire appel à de véritables professionnels.
                 </p>
                 <p>
-                  Chez <strong>Déménagement du Vexin</strong>, nous planifions chaque intervention avec une rigueur absolue. De l'obtention des stationnements dans les rues étroites du centre à l'installation d'un monte-meubles sans abîmer les façades classées, nous préservons votre patrimoine tout en garantissant un déménagement sans stress.
+                  Chez <strong>Déménagement du Vexin</strong>, nous vérifions les accès, les possibilités de stationnement et les moyens de manutention nécessaires. Si votre trajet relie Vincennes à une autre commune du 94, consultez nos <Link href="/demenagement-val-de-marne-94" className="font-semibold underline underline-offset-4">conseils pour déménager dans le Val-de-Marne</Link>.
                 </p>
               </div>
               

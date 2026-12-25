@@ -272,7 +272,7 @@ export default function DemenagementParticuliersPage() {
               Une présence <span className="text-[#00ad9f]">locale forte.</span>
             </h2>
             <p className="text-lg text-slate-400 font-light leading-relaxed">
-              Pour un déménagement dans le Val-d’Oise, consultez aussi nos conseils pour <Link href="/demenagement-argenteuil-95100" className="font-semibold text-teal-200 underline underline-offset-4">déménager à Argenteuil</Link> et découvrez les zones d’intervention de notre équipe.
+              Pour un déménagement dans le Val-d’Oise, consultez nos conseils pour <Link href="/demenagement-argenteuil-95100" className="font-semibold text-teal-200 underline underline-offset-4">déménager à Argenteuil</Link>. Pour une arrivée ou un départ en petite couronne, découvrez également nos prestations de <Link href="/demenagement-val-de-marne-94" className="font-semibold text-teal-200 underline underline-offset-4">déménagement dans le Val-de-Marne</Link>.
             </p>
           </div>
           

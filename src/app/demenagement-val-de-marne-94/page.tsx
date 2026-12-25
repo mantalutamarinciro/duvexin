@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -28,8 +27,8 @@ import {
 
 // --- SEO METADATA ---
 export const metadata: Metadata = {
-  title: "Déménageur dans le Val-de-Marne (94) | Devis personnalisé",
-  description: "Préparez votre déménagement dans le Val-de-Marne, de Vincennes à Créteil et Vitry-sur-Seine. Accès, stationnement, volume et devis personnalisé.",
+  title: "Déménageur Val-de-Marne (94) | Devis gratuit",
+  description: "Entreprise de déménagement dans le Val-de-Marne (94) : maisons, appartements et bureaux à Créteil, Vitry-sur-Seine et Vincennes. Devis gratuit.",
   alternates: {
     canonical: "https://demenagementduvexin.fr/demenagement-val-de-marne-94",
   }
@@ -96,6 +95,10 @@ const FAQS = [
   { 
     question: "Proposez-vous le transfert d'entreprises dans le Val-de-Marne ?", 
     answer: "Pour un transfert de bureaux, indiquez le mobilier, les archives et les équipements à déplacer, ainsi que les accès de livraison et vos dates de reprise."
+  },
+  {
+    question: "Combien coûte un déménagement dans le Val-de-Marne ?",
+    answer: "Le prix dépend du volume, de la distance, des accès aux deux adresses et des prestations retenues. Un devis personnalisé tient également compte du stationnement, des étages et du portage."
   }
 ];
 
@@ -109,16 +112,38 @@ const faqStructuredData = {
   }))
 };
 
+const serviceStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Déménagement dans le Val-de-Marne (94)",
+  serviceType: "Service de déménagement",
+  url: "https://demenagementduvexin.fr/demenagement-val-de-marne-94",
+  areaServed: { "@type": "AdministrativeArea", name: "Val-de-Marne" },
+  provider: { "@type": "MovingCompany", name: "Déménagement du Vexin", url: "https://demenagementduvexin.fr/" },
+};
+
+const breadcrumbStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://demenagementduvexin.fr/" },
+    { "@type": "ListItem", position: 2, name: "Zones d’intervention", item: "https://demenagementduvexin.fr/zones-intervention" },
+    { "@type": "ListItem", position: 3, name: "Val-de-Marne (94)", item: "https://demenagementduvexin.fr/demenagement-val-de-marne-94" },
+  ],
+};
+
 export default function ValDeMarnePage() {
   return (
     <main className="bg-slate-50 min-h-screen selection:bg-[#00ad9f]/20 selection:text-[#00ad9f]">
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="val-de-marne-service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
+      <script id="val-de-marne-breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
       
       {/* --- HERO SECTION --- */}
       <section className="relative min-h-[70vh] flex flex-col justify-center bg-[#0b0f19] text-white pt-32 lg:pt-40 pb-20 overflow-hidden">
         <Image 
           src="/images/entete-pages.webp"
-          alt="Vue urbaine et bords de Marne dans le Val-de-Marne (94)"
+          alt="Équipement et équipe de déménagement"
           fill
           priority
           sizes="100vw"
@@ -144,14 +169,14 @@ export default function ValDeMarnePage() {
             </div>
             
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1]">
-              Déménagez dans le <br className="hidden sm:block" />
+              Votre déménageur dans le <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ad9f] to-teal-200">
                 Val-de-Marne (94).
               </span>
             </h1>
             
             <p className="text-lg md:text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl font-light">
-              De Vincennes à Créteil, préparez votre projet résidentiel ou professionnel avec une étude personnalisée du volume, des accès et des prestations.
+              Déménagement du Vexin, entreprise basée à Méry-sur-Oise, intervient dans le Val-de-Marne pour les départs et les arrivées de particuliers et d’entreprises. De Créteil à Vincennes, demandez un devis gratuit établi selon le volume, les deux adresses et les prestations.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-5">
@@ -171,14 +196,14 @@ export default function ValDeMarnePage() {
           <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
             <div className="space-y-8 relative z-10">
               <h2 className="text-3xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
-                Une logistique sur-mesure <br/> <u className="decoration-[#00ad9f] decoration-4 underline-offset-4">pour un département pluriel</u>.
+                Préparer votre déménagement <br/> <u className="decoration-[#00ad9f] decoration-4 underline-offset-4">dans les communes du 94</u>.
               </h2>
               <div className="space-y-5 text-lg text-slate-500 font-light leading-relaxed">
                 <p>
-                  Le Val-de-Marne (94) est un territoire aux multiples facettes. Il conjugue l'hyper-densité de la petite couronne parisienne (Ivry, Vincennes), le dynamisme tertiaire de Créteil, et le calme recherché des pavillons en bords de Marne (Saint-Maur, Le Perreux).
+                  Vous quittez un appartement à <Link href="/demenagement-ivry-sur-seine-94200" className="font-semibold underline underline-offset-4">Ivry-sur-Seine</Link> ou à <Link href="/demenagement-vincennes-94300" className="font-semibold underline underline-offset-4">Vincennes</Link> ? Relevez les étages, les dimensions de l’ascenseur et la distance de portage. Pour une maison à Saint-Maur ou au Perreux, ajoutez les dépendances, le portail et le mobilier extérieur à l’inventaire.
                 </p>
                 <p>
-                  Chez <strong>Déménagement du Vexin</strong>, nous adaptons notre flotte et notre méthode à chaque situation. Monte-meubles sur une avenue passante ou protection d'une villa : les moyens sont définis selon les accès et le mobilier.
+                  Pour un transfert professionnel à <Link href="/demenagement-creteil-94000" className="font-semibold underline underline-offset-4">Créteil</Link> ou <Link href="/demenagement-vitry-sur-seine-94400" className="font-semibold underline underline-offset-4">Vitry-sur-Seine</Link>, précisez le mobilier de bureaux, les archives, les contraintes d’accès et les dates souhaitées. Les moyens de protection, de transport et de manutention seront définis selon le projet.
                 </p>
               </div>
               
@@ -187,7 +212,7 @@ export default function ValDeMarnePage() {
                     <LayoutGrid className="h-8 w-8 text-[#00ad9f]" />
                  </div>
                  <div>
-                   <h3 className="text-xl font-bold text-slate-900 mb-1">Maillage Territorial</h3>
+                   <h3 className="text-xl font-bold text-slate-900 mb-1">Coordonner les deux adresses</h3>
                    <p className="text-slate-500 font-light">Décrivez les accès et les créneaux possibles aux deux adresses pour préparer l’intervention.</p>
                  </div>
               </div>
@@ -227,10 +252,10 @@ export default function ValDeMarnePage() {
               <Link 
                 href={city.link} 
                 key={city.name}
-                className="group flex items-center justify-between bg-white h-16 px-6 border border-slate-200 hover:border-[#00ad9f] hover:shadow-lg rounded-2xl transition-all duration-300 hover:-translate-y-1"
+                className="group flex min-h-16 items-center justify-between gap-3 bg-white px-5 py-3 border border-slate-200 hover:border-[#00ad9f] hover:shadow-lg rounded-2xl transition-all duration-300 hover:-translate-y-1"
               >
-                <span className="font-bold text-slate-700 group-hover:text-[#00ad9f] transition-colors">{city.name}</span>
-                <div className="h-8 w-8 rounded-full bg-slate-50 flex items-center justify-center group-hover:bg-[#00ad9f]/10 transition-colors">
+                <span className="font-bold text-slate-700 group-hover:text-[#00ad9f] transition-colors">Déménagement à {city.name}</span>
+                <div className="h-8 w-8 shrink-0 rounded-full bg-slate-50 flex items-center justify-center group-hover:bg-[#00ad9f]/10 transition-colors">
                   <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-[#00ad9f] transition-colors" />
                 </div>
               </Link>
@@ -242,6 +267,7 @@ export default function ValDeMarnePage() {
       {/* --- WHY CHOOSE US --- */}
       <section id="why-us-94" className="py-24 bg-white">
         <div className="container mx-auto px-4 md:px-6">
+          <h2 className="mb-10 text-center text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Les informations à préparer pour votre devis dans le 94</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
             {WHY_US_ITEMS.map((item, index) => (
               <div key={index} className="bg-slate-50 border border-slate-100 p-10 rounded-[2.5rem] shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-500 group">
@@ -281,22 +307,22 @@ export default function ValDeMarnePage() {
                 <li className="flex items-start gap-6">
                   <div className="p-4 bg-white border border-slate-100 shadow-sm rounded-2xl text-[#00ad9f] shrink-0"><Building2 className="h-7 w-7"/></div>
                   <div>
-                    <h4 className="text-xl font-bold text-slate-900 mb-2">Appartements & Petite Couronne</h4>
-                    <p className="text-slate-500 font-light leading-relaxed">Gestion des étages et déploiement de monte-meubles pour les résidences denses de Vincennes, Ivry ou Villejuif.</p>
+                    <h3 className="text-xl font-bold text-slate-900 mb-2">Appartements et résidences</h3>
+                    <p className="text-slate-500 font-light leading-relaxed">À Vincennes, Ivry ou Villejuif, l’usage éventuel d’un monte-meubles est étudié selon les étages, les ouvertures et l’espace disponible. Découvrez nos <Link href="/demenagement-particuliers" className="font-semibold underline underline-offset-4">prestations pour particuliers</Link>.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-6">
                   <div className="p-4 bg-white border border-slate-100 shadow-sm rounded-2xl text-[#00ad9f] shrink-0"><Waves className="h-7 w-7"/></div>
                   <div>
-                    <h4 className="text-xl font-bold text-slate-900 mb-2">Pavillons Bords de Marne</h4>
-                    <p className="text-slate-500 font-light leading-relaxed">Logistique spécifique pour les accès résidentiels (Saint-Maur, Nogent) et protection maximale de vos biens.</p>
+                    <h3 className="text-xl font-bold text-slate-900 mb-2">Maisons et pavillons</h3>
+                    <p className="text-slate-500 font-light leading-relaxed">À Saint-Maur ou Nogent, renseignez les accès extérieurs, les dépendances et les objets encombrants pour préparer le volume et les protections du mobilier.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-6">
                   <div className="p-4 bg-white border border-slate-100 shadow-sm rounded-2xl text-[#00ad9f] shrink-0"><Briefcase className="h-7 w-7"/></div>
                   <div>
-                    <h4 className="text-xl font-bold text-slate-900 mb-2">Transferts Professionnels</h4>
-                    <p className="text-slate-500 font-light leading-relaxed">Déménagement de bureaux et parcs informatiques pour les pôles économiques comme Créteil ou Rungis.</p>
+                    <h3 className="text-xl font-bold text-slate-900 mb-2">Déménagement d’entreprises</h3>
+                    <p className="text-slate-500 font-light leading-relaxed">À Créteil, Rungis et dans les autres communes du 94, préparez le transfert par poste de travail et indiquez les créneaux d’accès aux locaux. Consultez nos <Link href="/demenagement-entreprise-bureau" className="font-semibold underline underline-offset-4">prestations de transfert de bureaux</Link>.</p>
                   </div>
                 </li>
               </ul>
@@ -307,6 +333,19 @@ export default function ValDeMarnePage() {
               </div>
             </div>
 
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 md:py-20 bg-white" aria-labelledby="val-de-marne-prix">
+        <div className="container mx-auto max-w-4xl px-4 md:px-6">
+          <h2 id="val-de-marne-prix" className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Quel prix pour un déménagement dans le Val-de-Marne ?</h2>
+          <p className="mt-5 text-lg leading-relaxed text-slate-600">Un déménagement entre deux communes proches peut demander davantage de manutention si les accès sont difficiles. Le devis prend en compte le volume, le trajet, les étages, les conditions de stationnement et la formule choisie, de l’Économique au Prestige.</p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <Button asChild className="h-auto min-h-11 whitespace-normal rounded-full py-3"><Link href="/demande-devis">Demander mon devis gratuit dans le 94 <ArrowRight className="ml-2 h-4 w-4 shrink-0" /></Link></Button>
+            <Link href="/calculateur-volume" className="font-semibold underline underline-offset-4">Estimer mon volume</Link>
+            <Link href="/tarif-demenagement" className="font-semibold underline underline-offset-4">Comprendre les tarifs</Link>
+            <Link href="/formules-de-demenagement" className="font-semibold underline underline-offset-4">Comparer les formules</Link>
           </div>
         </div>
       </section>

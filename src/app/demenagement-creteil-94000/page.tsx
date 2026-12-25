@@ -156,7 +156,7 @@ export default function CreteilPage() {
                   Créteil est une ville en mouvement perpétuel, véritable carrefour administratif et économique du Val-de-Marne. Son urbanisme atypique mêle habitat pavillonnaire très calme et grands ensembles verticaux autour du Lac, nécessitant une grande adaptabilité matérielle.
                 </p>
                 <p>
-                  Chez <strong>Déménagement du Vexin</strong>, nous maîtrisons ces spécificités urbaines. Que vous emménagiez dans une résidence avec vue sur le lac, que vous habitiez au 12ème étage au Mont-Mesly, ou que vous transfériez vos bureaux vers la zone d'activité, nous planifions chaque détail logistique pour une transition fluide.
+                  Chez <strong>Déménagement du Vexin</strong>, nous préparons les accès au départ et à l’arrivée selon votre logement ou vos bureaux. Vous pouvez également consulter notre <Link href="/demenagement-val-de-marne-94" className="font-semibold underline underline-offset-4">service de déménagement dans le Val-de-Marne</Link> pour organiser un trajet entre Créteil et une autre commune du 94.
                 </p>
               </div>
               
