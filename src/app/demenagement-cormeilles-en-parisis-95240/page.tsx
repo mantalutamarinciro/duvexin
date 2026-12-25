@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 import { LocalMovingGuide } from "@/components/local-moving-guide";
 
 // UI Components
@@ -28,8 +27,8 @@ import {
 
 // --- SEO METADATA ---
 export const metadata: Metadata = {
-  title: "Déménagement Cormeilles-en-Parisis (95) | Expert Local & Devis Gratuit",
-  description: "Déménageur de confiance à Cormeilles-en-Parisis (95240). Spécialiste des buttes du Parisis, accès difficiles et zones pavillonnaires. Devis gratuit.",
+  title: "Déménageur à Cormeilles-en-Parisis (95240) | Devis gratuit",
+  description: "Déménagez à Cormeilles-en-Parisis : maison, appartement, accès en pente ou stationnement contraint. Étude de votre projet et devis gratuit.",
   alternates: {
     canonical: "https://demenagementduvexin.fr/demenagement-cormeilles-en-parisis-95240",
   }
@@ -40,33 +39,33 @@ const WHY_US_ITEMS = [
   {
     icon: MapPin,
     title: "Expertise de Cormeilles",
-    description: "Des bords de Seine aux hauteurs des buttes du Parisis, nous maîtrisons chaque relief et accès spécifique de la ville."
+    description: "Des bords de Seine aux hauteurs des buttes du Parisis, nous étudions le parcours entre le logement et le véhicule."
   },
   {
     icon: Mountain,
     title: "Gestion des Reliefs",
-    description: "Spécialistes des accès en pente ou des ruelles étroites, nous sécurisons le stationnement et la manutention en toute circonstance."
+    description: "Pour une voie en pente ou une rue étroite, nous identifions les possibilités de stationnement et les moyens de manutention nécessaires."
   },
   {
     icon: Truck,
     title: "Logistique Sur-Mesure",
-    description: "Nous déployons des véhicules de tailles variées et des monte-meubles performants pour nous adapter aux rues sinueuses et aux étages."
+    description: "Le véhicule et l’éventuel monte-meubles sont choisis selon le volume, les dimensions du mobilier et la configuration des accès."
   },
   {
     icon: ShieldCheck,
     title: "Sérénité Administrative",
-    description: "Nous gérons intégralement pour vous les demandes d'autorisation de stationnement auprès de la mairie de Cormeilles-en-Parisis."
+    description: "Les besoins d’autorisation de stationnement et leur organisation sont vérifiés en amont pour les deux adresses."
   }
 ];
 
 const FAQS = [
   { 
     question: "Comment gérez-vous un déménagement sur les buttes du Parisis ?", 
-    answer: "C'est une zone que nous pratiquons très souvent. Les rues pentues exigent un calage spécifique du camion et parfois l'utilisation d'un monte-meubles autoporté. Nous réalisons toujours une visite technique préalable pour valider la faisabilité logistique et sécuriser l'opération." 
+    answer: "Une rue en pente, un escalier extérieur ou un accès étroit doit être signalé avant le devis. Le véhicule et un éventuel monte-meubles sont étudiés selon l’emplacement disponible, les ouvertures et les contraintes de stationnement."
   },
   { 
     question: "L'autorisation de stationnement est-elle payante à Cormeilles ?", 
-    answer: "La municipalité peut appliquer des frais de voirie selon la zone. Dans tous les cas, pour nos prestations Standards et Confort, nous prenons en charge la démarche administrative pour vous. Nous vous informons en amont des modalités spécifiques liées à votre adresse." 
+    answer: "Les tarifs et les modalités peuvent dépendre de l’emplacement et de la nature de l’occupation de la voie publique. Vérifiez les conditions auprès de la commune et précisez dans votre devis les démarches nécessaires et leur responsable."
   },
   { 
     question: "Proposez-vous des formules pour les petits volumes ?", 
@@ -75,6 +74,10 @@ const FAQS = [
   { 
     question: "Comment sont protégés mes meubles fragiles ?", 
     answer: "Nous utilisons des couvertures professionnelles, des housses adaptées à la literie et aux canapés, ainsi que des emballages renforcés pour les objets fragiles."
+  },
+  {
+    question: "Combien coûte un déménagement à Cormeilles-en-Parisis ?",
+    answer: "Le coût dépend du volume, de la distance, des prestations retenues et de la manutention aux deux adresses. Indiquez notamment la pente des accès, les marches, les étages et la distance entre le camion et le logement pour préparer votre devis."
   }
 ];
 
@@ -88,10 +91,32 @@ const faqStructuredData = {
   }))
 };
 
+const serviceStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Déménagement à Cormeilles-en-Parisis (95240)",
+  serviceType: "Service de déménagement",
+  url: "https://demenagementduvexin.fr/demenagement-cormeilles-en-parisis-95240",
+  areaServed: { "@type": "City", name: "Cormeilles-en-Parisis" },
+  provider: { "@type": "MovingCompany", name: "Déménagement du Vexin", url: "https://demenagementduvexin.fr/" },
+};
+
+const breadcrumbStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://demenagementduvexin.fr/" },
+    { "@type": "ListItem", position: 2, name: "Val-d’Oise (95)", item: "https://demenagementduvexin.fr/demenagement-val-d-oise-95" },
+    { "@type": "ListItem", position: 3, name: "Cormeilles-en-Parisis", item: "https://demenagementduvexin.fr/demenagement-cormeilles-en-parisis-95240" },
+  ],
+};
+
 export default function CormeillesEnParisisPage() {
   return (
     <main className="bg-slate-50 min-h-screen selection:bg-[#00ad9f]/20 selection:text-[#00ad9f]">
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="cormeilles-service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
+      <script id="cormeilles-breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
       
       {/* --- HERO SECTION --- */}
       <section className="relative min-h-[70vh] flex flex-col justify-center bg-[#0b0f19] text-white pt-32 lg:pt-40 pb-20 overflow-hidden">
@@ -125,12 +150,12 @@ export default function CormeillesEnParisisPage() {
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1]">
               Votre déménagement <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ad9f] to-teal-200">
-                à Cormeilles.
+                à Cormeilles-en-Parisis (95240).
               </span>
             </h1>
             
             <p className="text-lg md:text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl font-light">
-              La solution logistique experte pour les particuliers et les entreprises à Cormeilles-en-Parisis (95240). Réactivité, sécurité et maîtrise totale des accès complexes et pentus.
+              Depuis Méry-sur-Oise, Déménagement du Vexin prépare votre changement de maison ou d’appartement à Cormeilles-en-Parisis. Nous étudions le volume, les accès en pente, les étages et le stationnement avant votre devis.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-5">
@@ -150,14 +175,14 @@ export default function CormeillesEnParisisPage() {
           <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
             <div className="space-y-8 relative z-10">
               <h2 className="text-3xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
-                Naviguer dans les <br/> <u className="decoration-[#00ad9f] decoration-4 underline-offset-4">reliefs du Parisis</u>.
+                Déménager à Cormeilles-en-Parisis : <br/> <u className="decoration-[#00ad9f] decoration-4 underline-offset-4">anticiper les accès</u>.
               </h2>
               <div className="space-y-5 text-lg text-slate-500 font-light leading-relaxed">
                 <p>
-                  Cormeilles-en-Parisis offre un cadre de vie exceptionnel, s'étirant des berges de Seine jusqu'aux hauteurs verdoyantes des buttes du Parisis. Mais cette topographie unique, faite de dénivelés et de rues parfois étroites, impose des défis logistiques réels pour un déménagement réussi.
+                  Vous quittez une maison sur les hauteurs du Parisis ou emménagez dans un appartement près des bords de Seine ? Décrivez le chemin depuis l’emplacement du véhicule jusqu’au logement et signalez les passages en pente ou en retrait de la rue.
                 </p>
                 <p>
-                  Chez <strong>Déménagement du Vexin</strong>, nous maîtrisons chaque recoin de la ville. Que vous emménagiez dans une maison avec un accès en forte pente ou dans un appartement en plein centre-ville, nous adaptons nos équipements (petits porteurs, monte-meubles) et notre méthode pour garantir une transition fluide et sécurisée.
+                  Chez <strong>Déménagement du Vexin</strong>, nous préparons les moyens nécessaires selon l’inventaire et les deux adresses. Une mesure des portes, escaliers et portails permet d’étudier le passage des meubles encombrants avant l’intervention.
                 </p>
               </div>
               
@@ -166,8 +191,8 @@ export default function CormeillesEnParisisPage() {
                     <Map className="h-8 w-8 text-[#00ad9f]" />
                  </div>
                  <div>
-                   <h3 className="text-xl font-bold text-slate-900 mb-1">Spécialiste Topographie</h3>
-                   <p className="text-slate-500 font-light">Maîtrise absolue des rues en pente, des accès restreints et des zones pavillonnaires denses.</p>
+                   <h3 className="text-xl font-bold text-slate-900 mb-1">Départ et arrivée en zone pavillonnaire</h3>
+                   <p className="text-slate-500 font-light">Indiquez les marches, le dénivelé et la place disponible devant chaque adresse. Incluez le garage et le mobilier de jardin dans votre inventaire.</p>
                  </div>
               </div>
             </div>
@@ -192,10 +217,10 @@ export default function CormeillesEnParisisPage() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center max-w-3xl mx-auto mb-20 space-y-4">
             <h2 className="text-3xl lg:text-5xl font-extrabold tracking-tight text-slate-900">
-              Le bon choix pour le 95
+              Les points à vérifier pour votre déménagement
             </h2>
             <p className="text-lg text-slate-500 font-light">
-              Notre connaissance millimétrée du terrain val-d'oisien est votre meilleure garantie de sérénité.
+              Des informations concrètes pour choisir les moyens adaptés à vos accès et à votre mobilier.
             </p>
           </div>
 
@@ -238,22 +263,22 @@ export default function CormeillesEnParisisPage() {
                 <li className="flex items-start gap-6">
                   <div className="p-4 bg-slate-50 border border-slate-100 shadow-sm rounded-2xl text-[#00ad9f] shrink-0"><Home className="h-7 w-7"/></div>
                   <div>
-                    <h4 className="text-xl font-bold text-slate-900 mb-2">Maisons & Pavillons</h4>
-                    <p className="text-slate-500 font-light leading-relaxed">Une expertise particulière pour les accès en pente, avec protection totale de vos jardins, portails et objets de valeur.</p>
+                    <h3 className="text-xl font-bold text-slate-900 mb-2">Maisons et pavillons</h3>
+                    <p className="text-slate-500 font-light leading-relaxed">Pour une maison, les passages extérieurs et le mobilier encombrant sont étudiés avant le devis. Découvrez nos <Link href="/demenagement-particuliers" className="font-semibold underline underline-offset-4">prestations de déménagement pour particuliers</Link>.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-6">
                   <div className="p-4 bg-slate-50 border border-slate-100 shadow-sm rounded-2xl text-[#00ad9f] shrink-0"><Building2 className="h-7 w-7"/></div>
                   <div>
-                    <h4 className="text-xl font-bold text-slate-900 mb-2">Appartements & Copropriétés</h4>
-                    <p className="text-slate-500 font-light leading-relaxed">Protection rigoureuse des parties communes et utilisation de monte-meubles pour sécuriser le portage en étage élevé.</p>
+                    <h3 className="text-xl font-bold text-slate-900 mb-2">Appartements et copropriétés</h3>
+                    <p className="text-slate-500 font-light leading-relaxed">Les protections des parties communes et les solutions de manutention par l’extérieur sont décidées selon la configuration de l’immeuble et le règlement de la résidence.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-6">
                   <div className="p-4 bg-slate-50 border border-slate-100 shadow-sm rounded-2xl text-[#00ad9f] shrink-0"><CheckCircle2 className="h-7 w-7"/></div>
                   <div>
-                    <h4 className="text-xl font-bold text-slate-900 mb-2">Formules Modulables</h4>
-                    <p className="text-slate-500 font-light leading-relaxed">De l'offre 'Économique' (pour les budgets maîtrisés) à la prestation 'Confort' (emballage complet), nous nous adaptons à vos besoins.</p>
+                    <h3 className="text-xl font-bold text-slate-900 mb-2">Formules de déménagement</h3>
+                    <p className="text-slate-500 font-light leading-relaxed">Les formules Économique, Standard et Prestige permettent de choisir les prestations d’emballage et de démontage selon vos besoins.</p>
                   </div>
                 </li>
               </ul>

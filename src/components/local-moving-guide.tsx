@@ -34,6 +34,17 @@ const guides = {
       ["Étudier les solutions d’accès", "Si un meuble ne passe pas par l’escalier, signalez-le dès la demande. Le recours à un monte-meubles dépend de la configuration et des conditions d’installation ; il ne peut pas être présumé."],
     ],
   },
+  saintOuen: {
+    city: "Saint-Ouen-l’Aumône",
+    href: "/demenagement-saint-ouen-l-aumone-95310",
+    title: "À Saint-Ouen-l’Aumône, coordonner le transport avec les accès",
+    intro: "Un départ de bureaux dans une zone d’activités et un déménagement résidentiel ne nécessitent pas la même préparation. Dans les deux cas, indiquez séparément les contraintes du départ et de l’arrivée.",
+    checks: [
+      ["Identifier les accès professionnels", "Pour un local aux Béthunes, au Vert-Galant ou aux Épluches, indiquez la hauteur utile des accès, les horaires autorisés et l’emplacement de chargement prévu. Vérifiez le parcours du mobilier jusqu’au véhicule."],
+      ["Préparer le transfert des équipements", "Distinguez le mobilier, l’informatique et les archives dans votre inventaire. Précisez les éléments nécessitant un démontage ou une protection particulière et coordonnez les opérations avec vos responsables sur place."],
+      ["Décrire le logement", "Près du centre-ville ou dans un secteur pavillonnaire, notez les marches, les ascenseurs, le portail et la distance de portage. Vérifiez aussi si une demande de stationnement doit être prévue à l’une des adresses."],
+    ],
+  },
   herblay: {
     city: "Herblay-sur-Seine",
     href: "/demenagement-herblay-sur-seine-95220",
