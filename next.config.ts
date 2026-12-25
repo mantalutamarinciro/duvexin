@@ -101,6 +101,7 @@ const nextConfig: NextConfig = {
       // Exact legacy URLs reported by Search Console on 2026-09-13.
       // Do not redirect missing towns or obsolete WordPress assets wholesale.
       ...[
+        ['/sitemap_index.xml', '/sitemap.xml'],
         ['/demenagement-idf-lyon', '/demenagement-ile-de-france-lyon'],
         ['/demenagement-idf-bordeaux', '/demenagement-ile-de-france-bordeaux'],
         ['/demenagement-idf-lille', '/demenagement-ile-de-france-lille'],

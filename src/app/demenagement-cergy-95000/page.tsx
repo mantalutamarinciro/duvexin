@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 import { LocalMovingGuide } from "@/components/local-moving-guide";
 
 // UI Components
@@ -38,7 +37,7 @@ export const metadata: Metadata = {
 const WHY_US_ITEMS = [
   {
     icon: MapPin,
-    title: "Expertise Cergy-Pontoise",
+    title: "Accès et quartiers de Cergy",
     description: "De l'Axe Majeur à Cergy-Préfecture, nous préparons l'intervention selon le type de logement, les accès et le stationnement disponible."
   },
   {
@@ -110,9 +109,9 @@ const breadcrumbStructuredData = {
 export default function CergyPage() {
   return (
     <main className="bg-slate-50 min-h-screen selection:bg-[#00ad9f]/20 selection:text-[#00ad9f]">
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
-      <Script id="service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
-      <Script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
+      <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
+      <script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
 
       {/* --- HERO SECTION --- */}
       <section className="relative min-h-[70vh] flex flex-col justify-center bg-[#0b0f19] text-white pt-32 lg:pt-40 pb-20 overflow-hidden">
@@ -140,18 +139,18 @@ export default function CergyPage() {
           <div className="max-w-4xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-2 text-xs font-bold uppercase tracking-widest text-teal-300 mb-8 shadow-sm backdrop-blur-md">
               <Map className="h-4 w-4" />
-              Cœur de l'Agglomération 95
+              Cergy (95000) · Val-d’Oise
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1]">
               Votre déménagement <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ad9f] to-teal-200">
-                à Cergy-Pontoise.
+                à Cergy (95000).
               </span>
             </h1>
 
             <p className="text-lg md:text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl font-light">
-              Une solution logistique pour les étudiants, les familles et les entreprises de Cergy, adaptée aux accès et au volume.
+              Depuis Méry-sur-Oise, Déménagement du Vexin prépare votre départ ou votre arrivée à Cergy, pour un studio, une maison ou des bureaux. Demandez un devis gratuit adapté à votre volume et aux accès des deux adresses.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-5">
@@ -171,11 +170,11 @@ export default function CergyPage() {
           <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
             <div className="space-y-8 relative z-10">
               <h2 className="text-3xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
-                L'expertise d'une <br/> <u className="decoration-[#00ad9f] decoration-4 underline-offset-4">ville monde</u>.
+                Déménager à Cergy : <br/> <u className="decoration-[#00ad9f] decoration-4 underline-offset-4">les accès à anticiper</u>.
               </h2>
               <div className="space-y-5 text-lg text-slate-500 font-light leading-relaxed">
                 <p>
-                  Déménager à Cergy, c'est s'installer dans un bassin de vie unique mêlant pôle universitaire d'excellence (ESSEC, CY) et sièges sociaux internationaux. Cette diversité d'urbanisme, entre le Grand Centre très dense et les villages verdoyants environnants, exige une logistique particulièrement agile.
+                  Vous quittez un appartement du Grand Centre, emménagez à Cergy-le-Haut ou préparez le transfert de bureaux à Saint-Christophe ? Indiquez le quartier, les deux adresses et les conditions d'accès dès votre demande. Nous pouvons ainsi prévoir les moyens nécessaires et préciser les contraintes de stationnement à vérifier.
                 </p>
                 <p>
                   Chez <strong>Déménagement du Vexin</strong>, chaque projet est préparé selon le logement, le volume et les deux adresses. Que vous rejoigniez le campus, un pavillon ou des bureaux, le devis précise les moyens et les prestations retenus.
@@ -187,8 +186,8 @@ export default function CergyPage() {
                     <GraduationCap className="h-8 w-8 text-[#00ad9f]" />
                  </div>
                  <div>
-                   <h3 className="text-xl font-bold text-slate-900 mb-1">Spécialiste Universitaire</h3>
-                   <p className="text-slate-500 font-light">Offres dédiées aux étudiants et chercheurs pour des petits volumes optimisés.</p>
+                   <h3 className="text-xl font-bold text-slate-900 mb-1">Déménagement étudiant à Cergy</h3>
+                   <p className="text-slate-500 font-light">Pour un studio ou une résidence étudiante, précisez le volume, les dates de remise des clés et les accès de la résidence. La formule Économique permet de préparer vos cartons vous-même.</p>
                  </div>
               </div>
             </div>
@@ -259,21 +258,21 @@ export default function CergyPage() {
                 <li className="flex items-start gap-6">
                   <div className="p-4 bg-slate-50 border border-slate-100 shadow-sm rounded-2xl text-[#00ad9f] shrink-0"><Building className="h-7 w-7"/></div>
                   <div>
-                    <h4 className="text-xl font-bold text-slate-900 mb-2">Appartements & Résidences Étudiantes</h4>
-                    <p className="text-slate-500 font-light leading-relaxed">Logistique pour étages élevés avec monte-meubles, et formules agiles pour les petits volumes (étudiants ENS, CY).</p>
+                    <h3 className="text-xl font-bold text-slate-900 mb-2">Appartements et résidences étudiantes</h3>
+                    <p className="text-slate-500 font-light leading-relaxed">Pour les étages élevés, indiquez la largeur des passages et les dimensions de l’ascenseur. Un monte-meubles peut être étudié selon les accès et l’espace disponible.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-6">
                   <div className="p-4 bg-slate-50 border border-slate-100 shadow-sm rounded-2xl text-[#00ad9f] shrink-0"><Briefcase className="h-7 w-7"/></div>
                   <div>
-                    <h4 className="text-xl font-bold text-slate-900 mb-2">Transferts de Bureaux & Entreprises</h4>
-                    <p className="text-slate-500 font-light leading-relaxed">Déménagement de parcs d'activités (Saint-Christophe), transfert d'archives et informatique avec planification optimisée.</p>
+                    <h3 className="text-xl font-bold text-slate-900 mb-2">Transferts de bureaux et entreprises</h3>
+                    <p className="text-slate-500 font-light leading-relaxed">Pour le transfert de bureaux, d’archives ou de matériel informatique à Saint-Christophe, consultez nos <Link href="/demenagement-entreprise-bureau" className="font-semibold underline underline-offset-4">prestations de déménagement professionnel</Link> et indiquez les créneaux d’accès aux locaux.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-6">
                   <div className="p-4 bg-slate-50 border border-slate-100 shadow-sm rounded-2xl text-[#00ad9f] shrink-0"><Home className="h-7 w-7"/></div>
                   <div>
-                    <h4 className="text-xl font-bold text-slate-900 mb-2">Maisons & Villages</h4>
+                    <h3 className="text-xl font-bold text-slate-900 mb-2">Maisons et pavillons</h3>
                     <p className="text-slate-500 font-light leading-relaxed">Une expertise particulière pour les accès pavillonnaires, la protection des extérieurs et des biens familiaux.</p>
                   </div>
                 </li>
