@@ -88,11 +88,13 @@ export function LocalMovingGuide({ city }: { city: keyof typeof guides }) {
           Pour comparer les devis, utilisez le même inventaire et le même niveau de prestation.{" "}
           Consultez <Link className="underline underline-offset-4" href="/tarif-demenagement">les critères qui déterminent le prix d’un déménagement</Link> et <Link className="underline underline-offset-4" href="/formules-de-demenagement">nos formules de déménagement</Link>, puis indiquez vos dates, vos deux adresses et vos contraintes dans votre <Link className="underline underline-offset-4" href="/demande-devis">demande de devis</Link>.
         </p>
+        <p className="mt-6 leading-relaxed text-slate-600">
+          Pour un départ ou une arrivée dans une autre commune du 95, consultez notre <Link href="/demenagement-val-d-oise-95" className="font-semibold underline underline-offset-4">service de déménagement dans le Val-d’Oise</Link> et ses conseils pour préparer les deux adresses.
+        </p>
         <nav aria-label={`Autres communes près de ${guide.city}`} className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-t border-slate-200 pt-6">
           {Object.entries(guides).filter(([key]) => key !== city).map(([key, nearby]) => (
             <Link key={key} href={nearby.href} className="text-slate-700 underline underline-offset-4">Déménagement à {nearby.city}</Link>
           ))}
-          <Link href="/demenagement-val-d-oise-95" className="text-slate-700 underline underline-offset-4">Toutes nos interventions dans le Val-d’Oise</Link>
         </nav>
       </div>
     </section>

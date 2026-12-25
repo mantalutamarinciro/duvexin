@@ -32,8 +32,8 @@ import {
 
 // --- SEO METADATA ---
 export const metadata: Metadata = {
-  title: "Déménageur Val-d'Oise (95) | Devis personnalisé",
-  description: "Besoin d'un déménageur dans le Val-d'Oise ? Notre équipe intervient à Cergy, Pontoise, Argenteuil et dans tout le 95. Demandez votre devis personnalisé.",
+  title: "Déménageur Val-d’Oise (95) | Devis gratuit",
+  description: "Déménageurs basés à Méry-sur-Oise : déménagement de maison, d’appartement ou de bureaux à Cergy, Pontoise, Argenteuil et dans le 95. Devis gratuit.",
   alternates: {
     canonical: "https://demenagementduvexin.fr/demenagement-val-d-oise-95",
   }
@@ -235,7 +235,7 @@ export default function ValDOisePage() {
           <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
             <div className="space-y-8 relative z-10">
               <h2 className="text-3xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
-                Votre département, <br/> <u className="decoration-[#00ad9f] decoration-4 underline-offset-4">notre terrain d'excellence</u>.
+                Organiser votre déménagement <br/> <u className="decoration-[#00ad9f] decoration-4 underline-offset-4">dans le Val-d’Oise</u>.
               </h2>
               <div className="space-y-5 text-lg text-slate-500 font-light leading-relaxed">
                 <p>
@@ -273,6 +273,33 @@ export default function ValDOisePage() {
         </div>
       </section>
 
+      <section className="py-16 md:py-20 bg-slate-50" aria-labelledby="val-doise-projects">
+        <div className="container mx-auto max-w-6xl px-4 md:px-6">
+          <h2 id="val-doise-projects" className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Quel déménagement préparez-vous dans le 95 ?</h2>
+          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-slate-600">
+            Que vous changiez de commune dans le Val-d’Oise ou quittiez le département, notre équipe étudie les deux adresses pour adapter le véhicule, la manutention et la formule à votre projet.
+          </p>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            <article className="rounded-2xl border border-slate-200 bg-white p-6">
+              <h3 className="text-xl font-bold text-slate-900">Appartement ou studio</h3>
+              <p className="mt-3 leading-relaxed text-slate-600">Pour un projet à Cergy-Pontoise, indiquez les étages, les dimensions de l’ascenseur et les conditions d’accès à la résidence. Précisez aussi les possibilités de stationnement à chaque adresse.</p>
+              <Link href="/demenagement-cergy-95000" className="mt-4 inline-block font-semibold text-slate-900 underline underline-offset-4">Déménagement à Cergy</Link>
+              <Link href="/demenagement-pontoise-95300" className="mt-2 block font-semibold text-slate-900 underline underline-offset-4">Déménagement à Pontoise</Link>
+            </article>
+            <article className="rounded-2xl border border-slate-200 bg-white p-6">
+              <h3 className="text-xl font-bold text-slate-900">Maison ou pavillon</h3>
+              <p className="mt-3 leading-relaxed text-slate-600">Dans les communes du Vexin et du reste du département, l’inventaire doit inclure garage, cave et jardin. Signalez les accès étroits, les portails et les meubles à démonter.</p>
+              <Link href="/demenagement-particuliers" className="mt-4 inline-block font-semibold text-slate-900 underline underline-offset-4">Nos déménagements pour particuliers</Link>
+            </article>
+            <article className="rounded-2xl border border-slate-200 bg-white p-6">
+              <h3 className="text-xl font-bold text-slate-900">Bureaux et locaux professionnels</h3>
+              <p className="mt-3 leading-relaxed text-slate-600">Préparez le transfert par poste de travail, signalez le mobilier encombrant et précisez les créneaux d’accès aux locaux pour établir le planning de l’intervention.</p>
+              <Link href="/demenagement-entreprise-bureau" className="mt-4 inline-block font-semibold text-slate-900 underline underline-offset-4">Nos déménagements d’entreprises</Link>
+            </article>
+          </div>
+        </div>
+      </section>
+
       {/* --- CRITÈRES DU DEVIS --- */}
       <section className="py-24 bg-slate-950 text-white">
         <div className="container mx-auto px-4 md:px-6">
@@ -282,7 +309,7 @@ export default function ValDOisePage() {
               Quel prix pour un déménagement dans le Val-d’Oise ?
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-slate-300">
-              Il n’existe pas de tarif unique par commune. Le devis dépend du volume, des deux adresses, des accès et des prestations que vous choisissez de préparer ou de confier à l’équipe.
+              Le devis dépend du volume, des deux adresses, des accès et des prestations que vous choisissez de préparer ou de confier à l’équipe. Consultez notre <Link href="/tarif-demenagement" className="font-semibold text-teal-200 underline underline-offset-4">guide des tarifs de déménagement</Link> pour comparer les propositions sur les mêmes critères.
             </p>
           </div>
 
