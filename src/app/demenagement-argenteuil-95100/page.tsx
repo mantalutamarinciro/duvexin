@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -25,8 +24,8 @@ import {
 
 // --- SEO METADATA ---
 export const metadata: Metadata = {
-  title: "Déménagement Argenteuil (95) | Expert Local & Devis Gratuit",
-  description: "Déménageur de confiance à Argenteuil (95100). Du Val d'Argent aux Coteaux, nous gérons votre déménagement en zone dense avec soin. Devis gratuit.",
+  title: "Déménageur à Argenteuil (95100) | Devis gratuit",
+  description: "Déménagez à Argenteuil, du Val d’Argent aux Coteaux. Étude des accès, du volume et du stationnement pour votre maison ou appartement. Devis gratuit.",
   alternates: {
     canonical: "https://demenagementduvexin.fr/demenagement-argenteuil-95100",
   }
@@ -37,12 +36,12 @@ const WHY_US_ITEMS = [
   {
     icon: MapPin,
     title: "Expertise d'Argenteuil",
-    description: "Du Val d'Argent aux Coteaux, nous connaissons chaque quartier et ses spécificités d'accès pour une logistique ultra-fluide."
+    description: "Du Val d’Argent aux Coteaux, nous étudions les accès propres à votre adresse, le type de logement et le trajet jusqu’au véhicule."
   },
   {
     icon: Building,
     title: "Maîtrise Urbaine",
-    description: "Experts des zones denses, nous gérons les accès en immeubles et résidences avec des solutions de monte-meubles dédiées."
+    description: "Pour les immeubles et résidences, nous vérifions les ascenseurs, escaliers et possibilités de manutention par l’extérieur selon les conditions d’accès."
   },
   {
     icon: Route,
@@ -52,15 +51,16 @@ const WHY_US_ITEMS = [
   {
     icon: ShieldCheck,
     title: "Sérénité Administrative",
-    description: "Nous gérons pour vous les demandes d'autorisation de stationnement et d'arrêtés municipaux auprès de la mairie d'Argenteuil."
+    description: "Nous déterminons les besoins de réservation ou d’autorisation de stationnement et précisons les démarches à prévoir avant l’intervention."
   }
 ];
 
 const FAQS = [
   { question: "Le stationnement est-il compliqué pour un déménagement à Argenteuil ?", answer: "Le stationnement peut être un défi à Argenteuil. Nous pouvons anticiper avec vous la demande d'autorisation municipale nécessaire, sous réserve de l'accord de la commune." },
-  { question: "Déménagez-vous les appartements dans les grands ensembles ?", answer: "Oui, c'est notre quotidien. La clé est une visite technique pour évaluer l'accès des camions, la résistance des ascenseurs ou la nécessité d'un monte-meubles extérieur pour les étages élevés." },
+  { question: "Déménagez-vous les appartements dans les grands ensembles ?", answer: "Oui. Nous étudions l’accès du camion, les dimensions de l’ascenseur et les escaliers. Un monte-meubles extérieur peut être envisagé après vérification de son emplacement et des passages disponibles." },
   { question: "Quelles sont vos formules pour un petit budget ?", answer: "Nous proposons la formule 'Économique'. Elle est idéale pour maîtriser vos coûts : vous emballez vos cartons, et nos professionnels assurent la manutention lourde, le calage en camion et le transport sécurisé." },
-  { question: "Comment protégez-vous les parties communes de mon immeuble ?", answer: "Nous protégeons systématiquement les zones de passage (ascenseurs, sols, couloirs) avec des tapis et protections adaptées pour éviter toute dégradation et respecter scrupuleusement le règlement de votre copropriété." }
+  { question: "Comment protégez-vous les parties communes de mon immeuble ?", answer: "Les protections des zones de passage sont définies selon la configuration et le règlement de la résidence. Précisez les consignes du gestionnaire dès la préparation du devis." },
+  { question: "Combien coûte un déménagement à Argenteuil ?", answer: "Le prix dépend du volume, de la distance, des étages, des accès aux deux adresses et de la formule choisie. Un devis personnalisé permet de comparer ces prestations après avoir décrit votre projet." }
 ];
 
 const faqStructuredData = {
@@ -73,10 +73,32 @@ const faqStructuredData = {
   }))
 };
 
+const serviceStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Déménagement à Argenteuil (95100)",
+  serviceType: "Service de déménagement",
+  url: "https://demenagementduvexin.fr/demenagement-argenteuil-95100",
+  areaServed: { "@type": "City", name: "Argenteuil" },
+  provider: { "@type": "MovingCompany", name: "Déménagement du Vexin", url: "https://demenagementduvexin.fr/" },
+};
+
+const breadcrumbStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://demenagementduvexin.fr/" },
+    { "@type": "ListItem", position: 2, name: "Val-d’Oise (95)", item: "https://demenagementduvexin.fr/demenagement-val-d-oise-95" },
+    { "@type": "ListItem", position: 3, name: "Argenteuil", item: "https://demenagementduvexin.fr/demenagement-argenteuil-95100" },
+  ],
+};
+
 export default function ArgenteuilPage() {
   return (
     <main className="bg-slate-50 min-h-screen selection:bg-[#00ad9f]/20 selection:text-[#00ad9f]">
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="argenteuil-service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
+      <script id="argenteuil-breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
       
       {/* --- HERO SECTION --- */}
       <section className="relative min-h-[70vh] flex flex-col justify-center bg-[#0b0f19] text-white pt-32 lg:pt-40 pb-20 overflow-hidden">
@@ -110,12 +132,12 @@ export default function ArgenteuilPage() {
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1]">
               Votre déménagement <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ad9f] to-teal-200">
-                à Argenteuil.
+                à Argenteuil (95100).
               </span>
             </h1>
             
             <p className="text-lg md:text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl font-light">
-              La solution logistique experte pour les particuliers et les entreprises dans la ville la plus dynamique du Val-d'Oise.
+              Depuis Méry-sur-Oise, Déménagement du Vexin prépare votre déménagement de maison, d’appartement ou de bureaux à Argenteuil. Le devis tient compte du volume, des accès et de la formule choisie.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-5">
@@ -135,14 +157,14 @@ export default function ArgenteuilPage() {
           <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
             <div className="space-y-8 relative z-10">
               <h2 className="text-3xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
-                Relever les défis <br/> <u className="decoration-[#00ad9f] decoration-4 underline-offset-4">d'une ville majeure</u>.
+                Préparer les accès <br/> <u className="decoration-[#00ad9f] decoration-4 underline-offset-4">à Argenteuil</u>.
               </h2>
               <div className="space-y-5 text-lg text-slate-500 font-light leading-relaxed">
                 <p>
-                  Argenteuil, de par sa taille et sa densité, impose une rigueur logistique de premier plan. Entre les quartiers pavillonnaires des hauteurs et l'effervescence du centre-ville, chaque déménagement est unique.
+                  Pour un appartement dans le Val d’Argent ou en centre-ville, renseignez les étages, l’ascenseur, les badges et les éventuels créneaux d’accès à la résidence. Vérifiez aussi l’espace disponible pour le véhicule et la distance de portage.
                 </p>
                 <p>
-                  Nos équipes spécialisées maîtrisent les flux de circulation locaux et les contraintes techniques des grands ensembles. Nous planifions chaque étape pour transformer ce défi en une expérience sereine, rapide et efficace.
+                  Pour une maison aux Coteaux ou à Orgemont, pensez au volume du garage, de la cave et du jardin. Une photo du portail, des marches ou de l’allée facilite l’étude des moyens de manutention au départ comme à l’arrivée.
                 </p>
               </div>
               
@@ -151,8 +173,8 @@ export default function ArgenteuilPage() {
                     <Building className="h-8 w-8 text-[#00ad9f]" />
                  </div>
                  <div>
-                   <h3 className="text-xl font-bold text-slate-900 mb-1">Expertise Urbaine</h3>
-                   <p className="text-slate-500 font-light">Une maîtrise totale des accès complexes et des résidences denses du 95.</p>
+                   <h3 className="text-xl font-bold text-slate-900 mb-1">Accès difficiles et stationnement</h3>
+                   <p className="text-slate-500 font-light">Signalez les limitations de hauteur, les barrières et les emplacements de stationnement. Les autorisations nécessaires sont examinées en amont.</p>
                  </div>
               </div>
             </div>
@@ -223,22 +245,22 @@ export default function ArgenteuilPage() {
                 <li className="flex items-start gap-6">
                   <div className="p-4 bg-slate-50 border border-slate-100 shadow-sm rounded-2xl text-[#00ad9f] shrink-0"><Building className="h-7 w-7"/></div>
                   <div>
-                    <h4 className="text-xl font-bold text-slate-900 mb-2">Appartements & Résidences</h4>
-                    <p className="text-slate-500 font-light leading-relaxed">Protection totale des parties communes et déploiement de monte-meubles pour les étages élevés des grands ensembles.</p>
+                    <h3 className="text-xl font-bold text-slate-900 mb-2">Appartements et résidences</h3>
+                    <p className="text-slate-500 font-light leading-relaxed">La protection des parties communes et le recours éventuel à un monte-meubles sont définis après examen de la configuration de l’immeuble.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-6">
                   <div className="p-4 bg-slate-50 border border-slate-100 shadow-sm rounded-2xl text-[#00ad9f] shrink-0"><Home className="h-7 w-7"/></div>
                   <div>
-                    <h4 className="text-xl font-bold text-slate-900 mb-2">Maisons et Pavillons</h4>
+                    <h3 className="text-xl font-bold text-slate-900 mb-2">Maisons et pavillons</h3>
                     <p className="text-slate-500 font-light leading-relaxed">Logistique adaptée pour les gros volumes des Coteaux ou du quartier d'Orgemont, avec respect de vos extérieurs.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-6">
                   <div className="p-4 bg-slate-50 border border-slate-100 shadow-sm rounded-2xl text-[#00ad9f] shrink-0"><CheckCircle2 className="h-7 w-7"/></div>
                   <div>
-                    <h4 className="text-xl font-bold text-slate-900 mb-2">Formules Modulables</h4>
-                    <p className="text-slate-500 font-light leading-relaxed">De la formule "Économique" au service clé en main, vous choisissez votre degré d'implication et votre budget.</p>
+                    <h3 className="text-xl font-bold text-slate-900 mb-2">Formules de déménagement</h3>
+                    <p className="text-slate-500 font-light leading-relaxed">De la formule Économique à Prestige, choisissez les tâches à effectuer vous-même et celles à confier à l’équipe. Consultez nos <Link href="/demenagement-particuliers" className="font-semibold underline underline-offset-4">prestations de déménagement pour particuliers</Link>.</p>
                   </div>
                 </li>
               </ul>
@@ -250,6 +272,19 @@ export default function ArgenteuilPage() {
             </div>
 
           </div>
+        </div>
+      </section>
+
+      <section className="py-16 md:py-20 bg-slate-50" aria-labelledby="argenteuil-price">
+        <div className="container mx-auto max-w-4xl px-4 md:px-6">
+          <h2 id="argenteuil-price" className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Quel prix pour votre déménagement à Argenteuil ?</h2>
+          <p className="mt-5 text-lg leading-relaxed text-slate-600">Pour établir un devis, indiquez vos deux adresses, la date souhaitée, le volume, les étages et les conditions de stationnement. Le coût évolue selon la distance de transport et les prestations d’emballage et de démontage retenues.</p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <Button asChild className="h-auto min-h-11 whitespace-normal rounded-full py-3"><Link href="/demande-devis">Demander mon devis gratuit à Argenteuil <ArrowRight className="ml-2 h-4 w-4 shrink-0" /></Link></Button>
+            <Link href="/calculateur-volume" className="font-semibold underline underline-offset-4">Estimer mon volume</Link>
+            <Link href="/tarif-demenagement" className="font-semibold underline underline-offset-4">Comprendre les tarifs</Link>
+          </div>
+          <p className="mt-5 text-slate-600">Vous déménagez aussi dans une commune voisine ? Consultez notre <Link href="/demenagement-val-d-oise-95" className="font-semibold underline underline-offset-4">service de déménagement dans le Val-d’Oise</Link>.</p>
         </div>
       </section>
 

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -21,8 +20,8 @@ import { realReviews } from "@/lib/reviews-data";
 
 // --- SEO METADATA ---
 export const metadata: Metadata = {
-  title: "Déménagement Particulier | Formules sur-mesure & Devis Gratuit",
-  description: "Déménagement de particuliers en Île-de-France et Normandie. Découvrez nos formules Économique, Standard et Confort. Devis gratuit et visite technique selon vos disponibilités.",
+  title: "Déménagement pour particuliers | Devis gratuit",
+  description: "Déménagez votre maison ou appartement en Île-de-France ou Normandie. Comparez les formules Économique, Standard et Prestige. Devis gratuit sans engagement.",
   alternates: {
     canonical: "https://demenagementduvexin.fr/demenagement-particuliers",
   }
@@ -49,8 +48,8 @@ const FORMULAS = [
   {
     icon: Sparkles,
     title: "Prestige",
-    description: "Déléguez absolument tout. La tranquillité d'esprit totale pour vous et votre famille.",
-    features: ["Emballage de TOUT votre logement", "Déballage du fragile à l'arrivée", "Mise en penderie des vêtements", "Protection premium (caisserie sur-mesure)"],
+    description: "Confiez à notre équipe un emballage plus complet de vos effets, du fragile aux objets courants.",
+    features: ["Emballage des objets non fragiles", "Déballage du fragile à l'arrivée", "Mise en penderie des vêtements", "Protections adaptées au mobilier"],
     priceIndication: "Sérénité absolue",
     highlighted: false,
   }
@@ -59,7 +58,7 @@ const FORMULAS = [
 const PROCESS_STEPS = [
   { step: 1, icon: MessageSquare, title: "1. Contact", description: "Évaluation rapide de vos besoins et prise de rendez-vous." },
   { step: 2, icon: Search, title: "2. Visite", description: "Audit technique (physique ou visio) pour estimer le volume précis." },
-  { step: 3, icon: Handshake, title: "3. Devis", description: "Envoi de votre devis détaillé, fixe et définitif dans les meilleurs délais." },
+  { step: 3, icon: Handshake, title: "3. Devis", description: "Préparation d’un devis détaillé selon le volume, les accès et les prestations retenues." },
   { step: 4, icon: Package, title: "4. Préparation", description: "Livraison de vos cartons à domicile bien avant le jour J." },
   { step: 5, icon: Truck, title: "5. Le Jour J", description: "Intervention experte de notre équipe salariée." },
 ];
@@ -74,14 +73,33 @@ const ZONES = [
 const FAQS = [
   { question: "Quand dois-je commencer à organiser mon déménagement ?", answer: "Nous conseillons de nous contacter 1 à 2 mois à l'avance, surtout pour les périodes de mai à septembre. Pour un petit volume ou en basse saison, 2 à 3 semaines peuvent suffire." },
   { question: "Comment est calculé le prix de mon déménagement ?", answer: "Il est calculé sur mesure en fonction du volume (en m³), de la distance à parcourir, de la formule choisie (Éco, Standard, Prestige) et des complexités d'accès (étages, absence d'ascenseur, distance de portage)." },
-  { question: "La visite technique est-elle payante ?", answer: "Non, la visite technique est 100% gratuite et sans engagement. Elle est indispensable pour vous garantir un prix ferme et définitif, sans aucune mauvaise surprise le jour du déménagement." },
-  { question: "Dois-je faire les démarches pour garer le camion ?", answer: "Non. Si le stationnement public est nécessaire, nous nous occupons de déposer les demandes d'arrêté municipal auprès de la mairie de votre commune de départ et d'arrivée." },
+  { question: "La visite technique est-elle payante ?", answer: "La visite technique est gratuite et sans engagement. Elle permet d'évaluer le volume, les accès et les prestations à préciser dans le devis." },
+  { question: "Dois-je faire les démarches pour garer le camion ?", answer: "Si une réservation de stationnement ou une autorisation municipale est nécessaire, nous vérifions les conditions aux deux adresses et précisons les démarches à prévoir avant l’intervention." },
 ];
+
+const serviceStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Déménagement pour particuliers",
+  serviceType: "Déménagement résidentiel",
+  url: "https://demenagementduvexin.fr/demenagement-particuliers",
+  areaServed: ["Île-de-France", "Normandie", "France"],
+  provider: { "@type": "MovingCompany", name: "Déménagement du Vexin", url: "https://demenagementduvexin.fr/" },
+};
+
+const breadcrumbStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://demenagementduvexin.fr/" },
+    { "@type": "ListItem", position: 2, name: "Particuliers", item: "https://demenagementduvexin.fr/demenagement-particuliers" },
+  ],
+};
 
 export default function DemenagementParticuliersPage() {
   return (
     <main className="bg-slate-50 min-h-screen selection:bg-[#00ad9f]/20 selection:text-[#00ad9f]">
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+      <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": FAQS.map(item => ({
@@ -90,6 +108,8 @@ export default function DemenagementParticuliersPage() {
           "acceptedAnswer": { "@type": "Answer", "text": item.answer }
         }))
       })}} />
+      <script id="particuliers-service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
+      <script id="particuliers-breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
       
       {/* --- HERO SECTION --- */}
       <section className="relative min-h-[70vh] flex flex-col justify-center bg-[#0b0f19] text-white pt-32 lg:pt-40 pb-20 overflow-hidden">
@@ -117,14 +137,14 @@ export default function DemenagementParticuliersPage() {
             </div>
             
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1]">
-              Votre déménagement, <br className="hidden sm:block" />
+              Déménagement pour particuliers, <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ad9f] to-teal-200">
                 en toute sérénité.
               </span>
             </h1>
             
             <p className="text-lg md:text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl font-light">
-              Changer de vie est une grande étape. Nous transformons le transport de votre patrimoine en une expérience simple, humaine et hautement sécurisée.
+              Depuis Méry-sur-Oise, nous accompagnons votre changement de maison ou d’appartement en Île-de-France, en Normandie et pour les trajets longue distance. Choisissez vos prestations et demandez un devis personnalisé selon le volume, les accès et les deux adresses.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-5">
@@ -165,12 +185,33 @@ export default function DemenagementParticuliersPage() {
                 </div>
                 <div>
                   <h3 className="font-bold text-slate-900">Besoin d'une estimation ?</h3>
-                  <p className="text-sm text-slate-500 font-light">Simulez votre budget en 2 minutes.</p>
+                  <p className="text-sm text-slate-500 font-light">Comprenez les critères qui déterminent le prix.</p>
                 </div>
               </div>
               <ChevronRight className="h-5 w-5 text-slate-300 group-hover:text-amber-500 transition-colors" />
             </Link>
           </div>
+        </div>
+      </section>
+
+      <section className="py-16 md:py-20 bg-slate-50" aria-labelledby="residentiel-projet">
+        <div className="container mx-auto max-w-6xl px-4 md:px-6">
+          <h2 id="residentiel-projet" className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Préparer le déménagement de votre logement</h2>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            <article className="rounded-2xl border border-slate-200 bg-white p-6">
+              <h3 className="text-xl font-bold text-slate-900">Studio ou appartement</h3>
+              <p className="mt-3 leading-relaxed text-slate-600">Indiquez les étages, les dimensions de l’ascenseur et la distance entre l’entrée et le camion. Pour un petit volume, choisissez les tâches que vous souhaitez effectuer vous-même.</p>
+            </article>
+            <article className="rounded-2xl border border-slate-200 bg-white p-6">
+              <h3 className="text-xl font-bold text-slate-900">Maison ou pavillon</h3>
+              <p className="mt-3 leading-relaxed text-slate-600">Inventoriez les meubles, cartons, dépendances et objets encombrants. Signalez les passages étroits et les meubles à démonter dès la préparation du devis.</p>
+            </article>
+            <article className="rounded-2xl border border-slate-200 bg-white p-6">
+              <h3 className="text-xl font-bold text-slate-900">Départ vers une autre région</h3>
+              <p className="mt-3 leading-relaxed text-slate-600">Précisez la date de remise des clés, la souplesse de votre planning et vos deux adresses. Consultez nos <Link href="/demenagement-national" className="font-semibold underline underline-offset-4">prestations de déménagement longue distance</Link>.</p>
+            </article>
+          </div>
+          <p className="mt-6 leading-relaxed text-slate-600">Rassemblez ces informations dans une <Link href="/demande-devis" className="font-semibold underline underline-offset-4">demande de devis de déménagement gratuite</Link> pour obtenir une proposition adaptée au logement et aux prestations souhaitées.</p>
         </div>
       </section>
 
@@ -231,7 +272,7 @@ export default function DemenagementParticuliersPage() {
               Une présence <span className="text-[#00ad9f]">locale forte.</span>
             </h2>
             <p className="text-lg text-slate-400 font-light leading-relaxed">
-              Nous intervenons quotidiennement dans vos départements. Découvrez nos expertises locales :
+              Pour un déménagement dans le Val-d’Oise, consultez aussi nos conseils pour <Link href="/demenagement-argenteuil-95100" className="font-semibold text-teal-200 underline underline-offset-4">déménager à Argenteuil</Link> et découvrez les zones d’intervention de notre équipe.
             </p>
           </div>
           

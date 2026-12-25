@@ -149,7 +149,7 @@ export default function ServicesPage() {
                   Chez <strong>Déménagement du Vexin</strong>, nous transformons une étape de vie souvent stressante en une expérience fluide et maîtrisée. Notre approche repose sur trois piliers : la technicité de nos équipes, la qualité de nos équipements et un interlocuteur dédié pour chaque projet.
                 </p>
                 <p>
-                  Que vous emménagiez à deux rues d'ici ou à l'autre bout de la France, nous appliquons la même rigueur et le même soin à la protection de votre patrimoine.
+                  Vous préparez un changement de logement ? Découvrez nos <Link href="/demenagement-particuliers" className="font-semibold text-primary underline underline-offset-4">prestations de déménagement pour particuliers</Link>, les formules disponibles et les points à vérifier avant de demander un devis.
                 </p>
               </div>
 
