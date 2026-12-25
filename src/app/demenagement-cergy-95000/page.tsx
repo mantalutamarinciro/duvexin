@@ -28,7 +28,7 @@ import {
 // --- SEO METADATA ---
 export const metadata: Metadata = {
   title: "Déménageur à Cergy (95) | Devis personnalisé",
-  description: "Déménageur à Cergy pour studios, appartements, maisons et entreprises : volume, accès, stationnement et prestations étudiés avant votre devis.",
+  description: "Déménageur à Cergy (95000) pour studios, appartements, maisons et bureaux. Comparez nos formules et demandez un devis gratuit adapté à votre projet.",
   alternates: {
     canonical: "https://demenagementduvexin.fr/demenagement-cergy-95000",
   }

@@ -284,9 +284,9 @@ export function LandingPageClient({
 
       <section className="py-12 bg-white dark:bg-slate-950" aria-labelledby="local-moving-title">
         <div className="container max-w-5xl">
-          <h2 id="local-moving-title" className="text-2xl md:text-3xl font-bold">Préparer votre déménagement près de chez vous</h2>
+          <h2 id="local-moving-title" className="text-2xl md:text-3xl font-bold">Préparer votre déménagement à Cergy-Pontoise et près de chez vous</h2>
           <p className="mt-4 text-slate-600 dark:text-slate-400 leading-relaxed">
-            Un devis dépend du volume à transporter, des accès aux deux logements et de la préparation que vous souhaitez nous confier. Retrouvez les points à vérifier pour votre commune.
+            Vous changez de logement à Cergy, à Pontoise ou dans une commune voisine ? Depuis Méry-sur-Oise, notre équipe étudie les accès au départ et à l’arrivée, que vous déménagiez un studio, une maison ou des bureaux.
           </p>
           <nav aria-label="Déménagements dans le Val-d’Oise" className="mt-6 flex flex-wrap gap-x-8 gap-y-4">
             <Link className="underline underline-offset-4 font-semibold" href="/demenagement-val-d-oise-95">Déménageur dans le Val-d’Oise (95)</Link>
@@ -295,6 +295,19 @@ export function LandingPageClient({
             <Link className="underline underline-offset-4" href="/demenagement-pontoise-95300">Déménagement à Pontoise</Link>
             <Link className="underline underline-offset-4" href="/formules-de-demenagement">Comparer nos formules</Link>
           </nav>
+          <div className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8">
+            <h3 className="text-xl font-bold">Quel est le coût d’un déménagement à Cergy-Pontoise ?</h3>
+            <p className="mt-3 text-slate-600 dark:text-slate-400 leading-relaxed">
+              Le prix dépend du volume de mobilier, de la distance, des étages, de l’ascenseur, du stationnement et de la formule choisie. Pour comparer nos prestations, consultez le <Link className="font-semibold underline underline-offset-4" href="/tarif-demenagement">guide des tarifs de déménagement</Link> ou demandez une estimation adaptée à vos deux adresses.
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Button asChild className="h-auto min-h-11 whitespace-normal rounded-xl py-3 text-left">
+                <Link href="/demande-devis">Obtenir mon devis gratuit <ArrowRight className="ml-2 h-4 w-4 shrink-0" /></Link>
+              </Button>
+              <Link className="font-semibold underline underline-offset-4" href="/calculateur-volume">Estimer mon volume</Link>
+            </div>
+            <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">Demande gratuite et sans engagement.</p>
+          </div>
         </div>
       </section>
 

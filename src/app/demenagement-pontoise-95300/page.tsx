@@ -30,7 +30,7 @@ import {
 // --- SEO METADATA ---
 export const metadata: Metadata = {
   title: "Déménageur à Pontoise (95) | Devis personnalisé",
-  description: "Déménageur à Pontoise : étude des rues étroites, étages, stationnement et distance de portage dans le centre ancien comme les autres quartiers.",
+  description: "Déménageur à Pontoise (95300) pour appartements et maisons. Accès au centre ancien, stationnement et portage étudiés. Demandez votre devis gratuit.",
   alternates: {
     canonical: "https://demenagementduvexin.fr/demenagement-pontoise-95300",
   }
@@ -347,7 +347,7 @@ export default function PontoisePage() {
                  <div className="flex flex-col sm:flex-row justify-center gap-6 pt-6">
                     <Button size="lg" className="rounded-full h-16 px-10 text-lg font-bold bg-[#00ad9f] text-white hover:bg-[#009286] hover:scale-105 transition-all shadow-[0_20px_40px_-10px_rgba(0,173,159,0.4)]" asChild>
                        <Link href="/demande-devis">
-                          Mon devis gratuit <ArrowRight className="ml-2 h-5 w-5" />
+                          Mon devis gratuit à Pontoise <ArrowRight className="ml-2 h-5 w-5" />
                        </Link>
                     </Button>
                  </div>

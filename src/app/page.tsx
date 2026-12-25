@@ -8,7 +8,7 @@ import { reviewSummary } from "@/lib/review-summary";
 export const metadata: Metadata = {
   title: "Déménagement du Vexin | Déménageur à Méry-sur-Oise",
   description:
-    "Déménageur à Méry-sur-Oise, près de Cergy et Pontoise. Comparez nos 3 formules pour votre déménagement dans le Val-d’Oise (95) et demandez votre devis.",
+    "Vous déménagez à Cergy-Pontoise ou Méry-sur-Oise ? Comparez nos 3 formules de déménagement dans le Val-d’Oise et demandez un devis gratuit, sans engagement.",
   alternates: { canonical: "https://demenagementduvexin.fr" },
   openGraph: {
     title: "Déménagement du Vexin | Déménageur à Méry-sur-Oise",
