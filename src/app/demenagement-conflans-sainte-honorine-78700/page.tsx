@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -27,8 +26,8 @@ import {
 
 // --- SEO METADATA ---
 export const metadata: Metadata = {
-  title: "Déménagement Conflans-Sainte-Honorine (78) | Expert Local & Devis Gratuit",
-  description: "Déménageur de confiance à Conflans (78700). Spécialiste des quais de Seine, du centre ancien et des hauts de Conflans. Devis gratuit personnalisé.",
+  title: "Déménageur Conflans-Sainte-Honorine (78700) | Devis gratuit",
+  description: "Déménagement à Conflans-Sainte-Honorine : quais, vieux centre, maisons et bureaux. Préparez les accès et obtenez un devis gratuit personnalisé.",
   alternates: {
     canonical: "https://demenagementduvexin.fr/demenagement-conflans-sainte-honorine-78700",
   }
@@ -87,10 +86,32 @@ const faqStructuredData = {
   }))
 };
 
+const serviceStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Déménagement à Conflans-Sainte-Honorine",
+  serviceType: "Service de déménagement",
+  url: "https://demenagementduvexin.fr/demenagement-conflans-sainte-honorine-78700",
+  areaServed: { "@type": "City", name: "Conflans-Sainte-Honorine" },
+  provider: { "@type": "MovingCompany", name: "Déménagement du Vexin", url: "https://demenagementduvexin.fr/" },
+};
+
+const breadcrumbStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://demenagementduvexin.fr/" },
+    { "@type": "ListItem", position: 2, name: "Yvelines (78)", item: "https://demenagementduvexin.fr/demenagement-yvelines-78" },
+    { "@type": "ListItem", position: 3, name: "Conflans-Sainte-Honorine", item: "https://demenagementduvexin.fr/demenagement-conflans-sainte-honorine-78700" },
+  ],
+};
+
 export default function ConflansPage() {
   return (
     <main className="bg-slate-50 min-h-screen selection:bg-[#00ad9f]/20 selection:text-[#00ad9f]">
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="city-service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
+      <script id="city-breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
       
       {/* --- HERO SECTION --- */}
       <section className="relative min-h-[70vh] flex flex-col justify-center bg-[#0b0f19] text-white pt-32 lg:pt-40 pb-20 overflow-hidden">
@@ -122,14 +143,14 @@ export default function ConflansPage() {
             </div>
             
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1]">
-              Votre déménagement <br className="hidden sm:block" />
+              Votre déménageur <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ad9f] to-teal-200">
-                à Conflans.
+                à Conflans-Sainte-Honorine (78700).
               </span>
             </h1>
             
             <p className="text-lg md:text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl font-light">
-              La solution logistique experte pour votre projet à Conflans-Sainte-Honorine (78700). Une maîtrise parfaite des accès fluviaux et urbains pour une transition sereine.
+              Préparez votre déménagement à Conflans-Sainte-Honorine (78700), des quais aux quartiers résidentiels. Nous étudions les accès, le volume, la formule et le trajet avant de chiffrer votre projet.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-5">
@@ -264,6 +285,17 @@ export default function ConflansPage() {
             </div>
 
           </div>
+        </div>
+      </section>
+
+      <section id="prix-demenagement-local" className="py-16 md:py-24 bg-slate-50">
+        <div className="container mx-auto max-w-4xl px-4 md:px-6 space-y-6">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Quel prix pour un déménagement à Conflans-Sainte-Honorine ?</h2>
+          <p className="text-lg leading-relaxed text-slate-600">Sur les quais et dans le vieux Conflans, relevez les dénivelés, les escaliers extérieurs, les restrictions de circulation et la distance de portage. Pour une maison dans les Hautes Roches, indiquez la largeur du portail et l’espace disponible devant l’entrée.</p>
+          <p className="text-lg leading-relaxed text-slate-600">Pour un départ vers Poissy ou Cergy-Pontoise, précisez la destination, les horaires d’accès et les contraintes aux deux logements. Si un monte-meubles est envisagé, l’installation doit être vérifiée selon la façade et l’espace disponible.</p>
+          <p className="text-slate-600 leading-relaxed">Pour comparer les devis, vérifiez les prestations incluses, le volume, les protections, les éventuels frais de stationnement et les options de manutention. Utilisez notre <Link href="/calculateur-volume" className="font-semibold underline underline-offset-4">calculateur de volume</Link> et consultez les <Link href="/tarif-demenagement" className="font-semibold underline underline-offset-4">critères de tarification</Link> avant de choisir votre <Link href="/formules-de-demenagement" className="font-semibold underline underline-offset-4">formule de déménagement</Link>.</p>
+          <p className="text-slate-600 leading-relaxed">Pour un projet à proximité, retrouvez également nos pages dédiées à <Link href="/demenagement-poissy-78300" className="font-semibold underline underline-offset-4">Poissy</Link> et <Link href="/demenagement-mantes-la-jolie-78200" className="font-semibold underline underline-offset-4">Mantes-la-Jolie</Link>, ainsi que nos <Link href="/demenagement-particuliers" className="font-semibold underline underline-offset-4">prestations pour particuliers</Link> et nos <Link href="/demenagement-entreprise-bureau" className="font-semibold underline underline-offset-4">transferts de bureaux</Link>.</p>
+          <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal rounded-full py-3 bg-[#00ad9f] hover:bg-[#009286] text-white"><Link href="/demande-devis">Demander un devis gratuit à Conflans-Sainte-Honorine <ArrowRight className="ml-2 h-4 w-4 shrink-0" /></Link></Button>
         </div>
       </section>
 

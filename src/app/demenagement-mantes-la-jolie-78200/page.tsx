@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -27,8 +26,8 @@ import {
 
 // --- SEO METADATA ---
 export const metadata: Metadata = {
-  title: "Déménagement Mantes-la-Jolie (78) | Expert Mantois & Devis Gratuit",
-  description: "Déménageur de confiance à Mantes-la-Jolie (78200). Spécialiste du centre historique, du Val Fourré et des zones d'activités. Devis gratuit personnalisé.",
+  title: "Déménageur Mantes-la-Jolie (78200) | Devis gratuit",
+  description: "Déménagement à Mantes-la-Jolie : centre-ville, Val Fourré, maisons et entreprises. Préparez les accès et demandez un devis adapté à votre projet.",
   alternates: {
     canonical: "https://demenagementduvexin.fr/demenagement-mantes-la-jolie-78200",
   }
@@ -61,7 +60,7 @@ const WHY_US_ITEMS = [
 const FAQS = [
   { 
     question: "Comment gérez-vous un déménagement dans le centre historique de Mantes ?", 
-    answer: "Le centre ancien possède des rues étroites et parfois piétonnes. Nous réalisons systématiquement une étude d'accès pour choisir le véhicule idéal. Nous gérons l'arrêté municipal de stationnement 15 jours en amont pour sécuriser l'emplacement au pied de votre domicile." 
+    answer: "Le centre ancien possède des rues étroites et parfois piétonnes. Nous réalisons systématiquement une étude d'accès pour choisir le véhicule idéal. Les délais et conditions d’autorisation de stationnement doivent être vérifiés auprès de la commune avant la date du déménagement."
   },
   { 
     question: "Intervenez-vous pour des transferts d'entreprises ?", 
@@ -69,7 +68,7 @@ const FAQS = [
   },
   { 
     question: "Proposez-vous la location de monte-meubles à Mantes-la-Jolie ?", 
-    answer: "Absolument. Pour les appartements en étage sans ascenseur large, le monte-meubles est indispensable. Il sécurise votre mobilier, protège les parties communes et accélère l'opération." 
+    answer: "Absolument. Pour les appartements en étage sans ascenseur large, un monte-meubles peut être envisagé après étude des accès. Il sécurise votre mobilier, protège les parties communes et accélère l'opération."
   },
   { 
     question: "Quelles sont les garanties pour mes objets fragiles ?", 
@@ -87,16 +86,38 @@ const faqStructuredData = {
   }))
 };
 
+const serviceStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Déménagement à Mantes-la-Jolie",
+  serviceType: "Service de déménagement",
+  url: "https://demenagementduvexin.fr/demenagement-mantes-la-jolie-78200",
+  areaServed: { "@type": "City", name: "Mantes-la-Jolie" },
+  provider: { "@type": "MovingCompany", name: "Déménagement du Vexin", url: "https://demenagementduvexin.fr/" },
+};
+
+const breadcrumbStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://demenagementduvexin.fr/" },
+    { "@type": "ListItem", position: 2, name: "Yvelines (78)", item: "https://demenagementduvexin.fr/demenagement-yvelines-78" },
+    { "@type": "ListItem", position: 3, name: "Mantes-la-Jolie", item: "https://demenagementduvexin.fr/demenagement-mantes-la-jolie-78200" },
+  ],
+};
+
 export default function MantesLaJoliePage() {
   return (
     <main className="bg-slate-50 min-h-screen selection:bg-[#00ad9f]/20 selection:text-[#00ad9f]">
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="city-service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
+      <script id="city-breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
       
       {/* --- HERO SECTION --- */}
       <section className="relative min-h-[60vh] flex flex-col justify-center bg-[#0b0f19] text-white pt-24 pb-16 overflow-hidden">
         <Image 
-          src="https://picsum.photos/seed/mantes-collegiale/1920/1080"
-          alt="Vue sur la Collégiale de Mantes-la-Jolie"
+          src="/images/entete-pages.webp"
+          alt="Déménageur professionnel préparant une intervention"
           fill
           priority
           sizes="100vw"
@@ -120,14 +141,14 @@ export default function MantesLaJoliePage() {
             </div>
             
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-[1.1]">
-              Votre déménagement <br className="hidden sm:block" />
+              Votre déménageur <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ad9f] to-teal-200">
-                à Mantes-la-Jolie.
+                à Mantes-la-Jolie (78200).
               </span>
             </h1>
             
             <p className="text-lg md:text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl font-light">
-              L'excellence logistique pour vos projets résidentiels et professionnels au 78200. Une maîtrise parfaite des accès en bord de Seine et du centre historique.
+              Déménagement de particuliers et d’entreprises à Mantes-la-Jolie (78200). Notre équipe prépare les accès, le transport et la protection du mobilier selon votre projet.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4">
@@ -170,8 +191,8 @@ export default function MantesLaJoliePage() {
               <div className="absolute -inset-4 bg-slate-100 rounded-[3rem] rotate-3 transform-gpu -z-10 transition-transform duration-700 hover:rotate-6" />
               <div className="relative aspect-[4/3] rounded-[2rem] overflow-hidden shadow-2xl border border-slate-100">
                 <Image
-                  src="https://picsum.photos/seed/mantes-team/800/600"
-                  alt="Équipe de déménagement professionnelle en intervention à Mantes-la-Jolie"
+                  src="/images/zones/demenagement-yvelines.webp"
+                  alt="Équipe de déménagement intervenant dans les Yvelines"
                   fill
                   className="object-cover"
                 />
@@ -216,8 +237,8 @@ export default function MantesLaJoliePage() {
               <div className="absolute inset-0 bg-[#00ad9f] transform -translate-x-4 translate-y-4 rounded-[2rem] opacity-10 -z-10" />
               <div className="relative aspect-[4/3] rounded-[2rem] overflow-hidden shadow-xl border border-slate-100">
                 <Image
-                  src="https://picsum.photos/seed/mantes-packing/800/600"
-                  alt="Déménageur protégeant du mobilier de valeur à Mantes"
+                  src="/images/services/emballage-demenagement.webp"
+                  alt="Emballage de mobilier pour un déménagement"
                   fill
                   className="object-cover"
                 />
@@ -259,6 +280,17 @@ export default function MantesLaJoliePage() {
             </div>
 
           </div>
+        </div>
+      </section>
+
+      <section id="prix-demenagement-local" className="py-16 md:py-24 bg-slate-50">
+        <div className="container mx-auto max-w-4xl px-4 md:px-6 space-y-6">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Quel prix pour un déménagement à Mantes-la-Jolie ?</h2>
+          <p className="text-lg leading-relaxed text-slate-600">Près de la Collégiale, renseignez les accès depuis la rue, les escaliers et le stationnement. Au Val Fourré, vérifiez la capacité de l’ascenseur et les règles de la résidence. Pour une maison, ajoutez garage, cave et mobilier extérieur à l’inventaire.</p>
+          <p className="text-lg leading-relaxed text-slate-600">Pour un trajet vers Poissy, Paris ou la Normandie, les tarifs dépendent notamment du kilométrage et des conditions aux deux adresses. Pour les bureaux, précisez l’inventaire des postes, les archives et les créneaux de chargement.</p>
+          <p className="text-slate-600 leading-relaxed">Pour comparer les devis, vérifiez les prestations incluses, le volume, les protections, les éventuels frais de stationnement et les options de manutention. Utilisez notre <Link href="/calculateur-volume" className="font-semibold underline underline-offset-4">calculateur de volume</Link> et consultez les <Link href="/tarif-demenagement" className="font-semibold underline underline-offset-4">critères de tarification</Link> avant de choisir votre <Link href="/formules-de-demenagement" className="font-semibold underline underline-offset-4">formule de déménagement</Link>.</p>
+          <p className="text-slate-600 leading-relaxed">Pour un projet à proximité, retrouvez également nos pages dédiées à <Link href="/demenagement-poissy-78300" className="font-semibold underline underline-offset-4">Poissy</Link> et <Link href="/demenagement-conflans-sainte-honorine-78700" className="font-semibold underline underline-offset-4">Conflans-Sainte-Honorine</Link>, ainsi que nos <Link href="/demenagement-particuliers" className="font-semibold underline underline-offset-4">prestations pour particuliers</Link> et nos <Link href="/demenagement-entreprise-bureau" className="font-semibold underline underline-offset-4">transferts de bureaux</Link>.</p>
+          <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal rounded-full py-3 bg-[#00ad9f] hover:bg-[#009286] text-white"><Link href="/demande-devis">Demander un devis gratuit à Mantes-la-Jolie <ArrowRight className="ml-2 h-4 w-4 shrink-0" /></Link></Button>
         </div>
       </section>
 

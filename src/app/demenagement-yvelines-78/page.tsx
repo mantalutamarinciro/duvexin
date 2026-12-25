@@ -174,7 +174,7 @@ export default function YvelinesPage() {
               </h2>
               <div className="space-y-5 text-lg text-slate-500 font-light leading-relaxed">
                 <p>
-                  Les conditions diffèrent entre les centres historiques de Versailles ou Saint-Germain-en-Laye, les secteurs urbains de la vallée de la Seine et les communes rurales autour de Rambouillet.
+                  Les conditions diffèrent entre les centres historiques de Versailles ou Saint-Germain-en-Laye, les secteurs urbains de la vallée de la Seine et les communes rurales autour de Rambouillet. Retrouvez nos conseils d’accès et de préparation pour un déménagement à <Link href="/demenagement-poissy-78300" className="font-semibold underline underline-offset-4">Poissy</Link>, <Link href="/demenagement-conflans-sainte-honorine-78700" className="font-semibold underline underline-offset-4">Conflans-Sainte-Honorine</Link> ou <Link href="/demenagement-mantes-la-jolie-78200" className="font-semibold underline underline-offset-4">Mantes-la-Jolie</Link>.
                 </p>
                 <p>
                   Étages, ascenseur, largeur de voie, portail, distance de portage et stationnement doivent être signalés dès la demande. Selon le projet, les démarches de stationnement sont à anticiper auprès de la commune concernée.
