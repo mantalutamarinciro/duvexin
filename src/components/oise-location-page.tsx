@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 import {
   ArrowRight,
   Building2,
@@ -101,8 +100,8 @@ function buildJsonLd(location: OiseLocation) {
         telephone: "+33130751235",
       },
       areaServed: {
-        "@type": "AdministrativeArea",
-        name: location.kind === "department" ? "Oise (60)" : `${location.name}, Oise`,
+        "@type": location.kind === "department" ? "AdministrativeArea" : "City",
+        name: location.kind === "department" ? "Oise (60)" : location.name,
       },
       url: `${BASE_URL}${location.route}`,
     },
@@ -142,7 +141,7 @@ export function OiseLocationPage({ location }: OiseLocationPageProps) {
 
   return (
     <main className="min-h-screen bg-white text-slate-900 selection:bg-primary/20 selection:text-primary">
-      <Script
+      <script
         id={`oise-jsonld-${location.id}`}
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd(location)) }}
@@ -242,6 +241,16 @@ export function OiseLocationPage({ location }: OiseLocationPageProps) {
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
+            {isDepartment && (
+              <p className="mt-6 text-lg leading-relaxed text-slate-600">
+                Pour préparer un déménagement de maison à <Link href="/demenagement-meru-60110" className="font-semibold underline underline-offset-4">Méru</Link>, un projet avec mobilier fragile à <Link href="/demenagement-chantilly-60500" className="font-semibold underline underline-offset-4">Chantilly</Link> ou des accès étroits à <Link href="/demenagement-senlis-60300" className="font-semibold underline underline-offset-4">Senlis</Link>, consultez les conseils propres à chaque commune.
+              </p>
+            )}
+            {location.id === "meru" && (
+              <p className="mt-6 text-lg leading-relaxed text-slate-600">
+                Pour un trajet vers le département voisin, consultez également nos conseils de <Link href="/demenagement-val-d-oise-95" className="font-semibold underline underline-offset-4">déménagement dans le Val-d’Oise</Link> et notre page <Link href="/demenagement-mery-sur-oise-95540" className="font-semibold underline underline-offset-4">Méry-sur-Oise</Link>.
+              </p>
+            )}
             <div className="mt-8 rounded-3xl border border-primary/15 bg-primary/5 p-6">
               <div className="flex gap-4">
                 <ShieldCheck className="mt-1 h-6 w-6 shrink-0 text-primary" />
@@ -342,6 +351,14 @@ export function OiseLocationPage({ location }: OiseLocationPageProps) {
             <h2 className="mt-4 text-3xl font-black tracking-tight text-slate-950 md:text-5xl">
               {location.conversionTitle}
             </h2>
+            {location.priceGuide && (
+              <div id="prix-demenagement-local" className="mt-6 space-y-4 text-lg font-light leading-relaxed text-slate-600">
+                <p>{location.priceGuide}</p>
+                <p>
+                  Utilisez notre <Link href="/calculateur-volume" className="font-semibold underline underline-offset-4">calculateur de volume</Link>, consultez les <Link href="/tarif-demenagement" className="font-semibold underline underline-offset-4">critères de tarification</Link> et comparez les <Link href="/formules-de-demenagement" className="font-semibold underline underline-offset-4">formules de déménagement</Link> sur la base du même inventaire.
+                </p>
+              </div>
+            )}
             <p className="mt-6 text-lg font-light leading-relaxed text-slate-600">
               {location.conversionText}
             </p>

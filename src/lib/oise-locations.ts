@@ -43,6 +43,7 @@ export type OiseLocation = {
   localProof: string;
   accessTitle: string;
   accessPoints: string[];
+  priceGuide?: string;
   conversionTitle: string;
   conversionText: string;
   nearby: OiseLocationId[];
@@ -284,20 +285,20 @@ export const OISE_LOCATIONS: OiseLocation[] = [
     name: "Senlis",
     route: "/demenagement-senlis-60300",
     postalCode: "60300",
-    title: "Déménagement Senlis (60300) | Centre ancien, maisons, devis personnalisé",
+    title: "Déménageur Senlis (60300) | Devis gratuit",
     description:
-      "Déménageur à Senlis (60300) : centre médiéval, maisons, appartements, mobilier fragile, accès difficiles et devis gratuit personnalisé.",
+      "Déménagement à Senlis : centre historique, maisons, appartements et bureaux. Anticipez les accès et demandez un devis gratuit personnalisé.",
     eyebrow: "Sud de l'Oise",
-    h1: "Déménagement à Senlis",
+    h1: "Votre déménageur à Senlis (60300)",
     heroLead:
-      "Une prestation soignée pour déménager à Senlis, avec une attention particulière aux accès du centre historique et aux biens de valeur.",
-    introTitle: "Senlis exige soin, discrétion et précision",
+      "Déménagement du Vexin prépare votre déménagement à Senlis, du centre ancien aux quartiers résidentiels. La proposition est établie selon les accès, le volume, la distance et les prestations retenues.",
+    introTitle: "Préparer les accès du centre historique de Senlis",
     intro: [
-      "Le centre historique de Senlis impose une vraie préparation : rues anciennes, stationnement limité, bâti sensible et portage parfois technique. Les quartiers résidentiels demandent aussi une protection rigoureuse des sols, escaliers et extérieurs.",
-      "Nos équipes adaptent les emballages, le camion et la manutention au niveau d'exigence du logement, qu'il s'agisse d'un appartement, d'une maison familiale ou d'un transfert professionnel.",
+      "Dans les rues du centre historique, photographiez les accès depuis la rue, les escaliers et les zones de chargement possibles. Vérifiez les restrictions de circulation et les conditions d’autorisation de stationnement auprès de la commune avant la date retenue.",
+      "Pour une maison, indiquez les marches, les caves, les portails et les sols à protéger. Pour un transfert professionnel ou un départ vers l’Île-de-France par l’A1, précisez les créneaux de chargement et les contraintes de livraison aux deux adresses.",
     ],
     localProof:
-      "Nous intervenons dans le sud de l'Oise avec une logique premium : anticipation, protection renforcée, équipe stable et planning maîtrisé.",
+      "Une analyse des accès et de l’inventaire aide à définir la taille du véhicule, les protections et les moyens de manutention.",
     accessTitle: "Points sensibles à Senlis",
     accessPoints: [
       "Centre médiéval : accès étroits et stationnement à prévoir.",
@@ -305,9 +306,10 @@ export const OISE_LOCATIONS: OiseLocation[] = [
       "Objets de valeur : emballage renforcé et manutention dédiée.",
       "A1 et trajets IDF : organisation efficace pour les mutations.",
     ],
-    conversionTitle: "Un devis calibré pour un déménagement soigné",
+    priceGuide: "Le prix dépend notamment du volume, du kilométrage, des distances de portage et de la formule choisie. Lorsque les accès sont étroits, décrivez les ouvertures et les dimensions des meubles pour déterminer si un équipement complémentaire est nécessaire.",
+    conversionTitle: "Quel prix pour un déménagement à Senlis ?",
     conversionText:
-      "Nous intégrons les besoins de protection, les contraintes de voirie et le niveau de service attendu pour vous proposer une solution fiable.",
+      "Communiquez les deux adresses, votre inventaire et votre calendrier pour recevoir une proposition précisant les prestations, les protections et les éventuelles options.",
     nearby: ["chantilly", "creil", "pont-sainte-maxence", "lamorlaye"],
     faqs: [
       commonFaqs.quote,
@@ -392,20 +394,20 @@ export const OISE_LOCATIONS: OiseLocation[] = [
     name: "Méru",
     route: "/demenagement-meru-60110",
     postalCode: "60110",
-    title: "Déménagement Méru (60110) | Déménageur Oise, devis personnalisé",
+    title: "Déménageur Méru (60110) | Devis gratuit",
     description:
-      "Déménageur à Méru (60110) : maisons, appartements, mutations vers Paris, accès A16, emballage, protection et devis gratuit personnalisé.",
+      "Déménagement à Méru : maisons, appartements et trajets vers le Val-d’Oise ou Paris. Préparez votre inventaire et demandez un devis gratuit.",
     eyebrow: "Pays des Sablons",
-    h1: "Déménagement à Méru",
+    h1: "Votre déménageur à Méru (60110)",
     heroLead:
-      "Une solution pratique pour déménager à Méru, sur l'axe A16, entre Oise, Val-d'Oise et Île-de-France.",
-    introTitle: "Méru, une ville de passage et d'installation familiale",
+      "Déménagement du Vexin prépare les départs et les arrivées à Méru, dans le Pays des Sablons. Chaque proposition tient compte des deux adresses, du volume, des accès et de la formule souhaitée.",
+    introTitle: "Organiser un déménagement entre Méru et le Val-d’Oise",
     intro: [
-      "Méru est un secteur stratégique pour les familles et actifs qui cherchent un équilibre entre Oise et région parisienne. Les déménagements y concernent souvent maisons, appartements et changements professionnels.",
-      "Nous adaptons l'organisation au volume, au stationnement, aux escaliers et au trajet, notamment pour les départs ou arrivées depuis le Val-d'Oise, Paris ou le Beauvaisis.",
+      "Pour une maison, relevez la largeur du portail, la distance entre l’entrée et la rue et les accès à la cave ou au garage. Ajoutez le mobilier de jardin et les outils à l’inventaire. Pour un appartement, précisez l’étage, la taille de l’ascenseur et l’emplacement possible du camion.",
+      "Pour un départ vers Chambly, Méry-sur-Oise ou Paris, communiquez les deux adresses et les dates souhaitées. La distance, les conditions de circulation sur l’axe A16 et les contraintes de chargement permettent d’établir le trajet et les prestations.",
     ],
     localProof:
-      "Nous savons optimiser les tournées sur l'A16, le sud de l'Oise et les communes voisines du Pays des Sablons.",
+      "Un volume complet et des photos des accès facilitent la préparation du véhicule et des protections nécessaires pour votre projet.",
     accessTitle: "À prévoir à Méru",
     accessPoints: [
       "Pavillons : accès, garage, cave, mobilier familial.",
@@ -413,11 +415,15 @@ export const OISE_LOCATIONS: OiseLocation[] = [
       "Trajets vers l'IDF : horaires et temps de route.",
       "Petits volumes : solution adaptée et économique.",
     ],
-    conversionTitle: "Un devis rapide et exploitable",
+    priceGuide: "Le prix dépend du volume, du trajet et du temps de manutention aux deux adresses. Pour un petit déménagement, indiquez quels cartons vous préparez et quels meubles nécessitent un démontage. Pour une maison, incluez toutes les dépendances avant de comparer les devis.",
+    conversionTitle: "Quel prix pour un déménagement à Méru ?",
     conversionText:
-      "Nous construisons une estimation claire pour comparer facilement les formules et réserver une date avec visibilité.",
+      "Communiquez les deux adresses, votre inventaire et votre calendrier pour recevoir une proposition précisant les prestations, les protections et les éventuelles options.",
     nearby: ["beauvais", "chambly", "lamorlaye", "creil"],
-    faqs: [commonFaqs.quote, commonFaqs.parking, commonFaqs.services],
+    faqs: [
+      { question: "Comment préparer un déménagement de Méru vers le Val-d’Oise ?", answer: "Indiquez les dates, les deux adresses et le volume à transporter, ainsi que l’étage, les accès et les contraintes de chargement. Le devis précise le trajet, les prestations et les moyens nécessaires." },
+      commonFaqs.quote, commonFaqs.parking, commonFaqs.services,
+    ],
   },
   {
     id: "noyon",
@@ -491,20 +497,20 @@ export const OISE_LOCATIONS: OiseLocation[] = [
     name: "Chantilly",
     route: "/demenagement-chantilly-60500",
     postalCode: "60500",
-    title: "Déménagement Chantilly (60500) | Mobilier fragile, devis premium",
+    title: "Déménageur Chantilly (60500) | Devis gratuit",
     description:
-      "Déménageur à Chantilly (60500) : maisons, appartements, objets fragiles, mobilier de valeur, accès soignés et devis gratuit personnalisé.",
+      "Déménagement à Chantilly : maisons, appartements et mobilier fragile. Préparez les accès et les protections, puis demandez un devis gratuit.",
     eyebrow: "Aire cantilienne",
-    h1: "Déménagement à Chantilly",
+    h1: "Votre déménageur à Chantilly (60500)",
     heroLead:
-      "Une prestation soignée pour déménager à Chantilly, avec une attention particulière au mobilier fragile, aux biens de valeur et aux accès résidentiels.",
-    introTitle: "Chantilly appelle une approche hautement soignée",
+      "Déménagement du Vexin accompagne les particuliers et les entreprises à Chantilly. Le devis précise les prestations selon le mobilier, l’inventaire et les conditions d’accès.",
+    introTitle: "Préparer le transport de votre mobilier à Chantilly",
     intro: [
-      "Entre patrimoine, appartements de centre-ville, maisons familiales et propriétés résidentielles, Chantilly demande une manutention précise, discrète et protectrice.",
-      "Nous renforçons les emballages, adaptons les moyens humains et sécurisons les accès pour protéger le mobilier, les oeuvres, les miroirs, les luminaires et les objets délicats.",
+      "Près du centre-ville et de la gare, relevez les dimensions des portes, escaliers et ascenseurs ainsi que la distance entre l’entrée et le véhicule. Pour une propriété résidentielle, signalez les sols à protéger et la largeur du portail.",
+      "Listez à part les tableaux, miroirs, luminaires et meubles anciens, avec leurs dimensions, leur état et leur fragilité. Les éventuelles caisses, protections et modalités de démontage sont étudiées avec vous selon les caractéristiques des objets.",
     ],
     localProof:
-      "Nous intervenons dans l'aire cantilienne avec une logique de service premium et une préparation très détaillée.",
+      "Les photos et les dimensions des objets sensibles permettent de déterminer les protections et moyens de manutention adaptés.",
     accessTitle: "Points sensibles à Chantilly",
     accessPoints: [
       "Mobilier de valeur : emballage renforcé et manutention dédiée.",
@@ -512,9 +518,10 @@ export const OISE_LOCATIONS: OiseLocation[] = [
       "Maisons : sols, escaliers, extérieurs, objets lourds.",
       "Trajets IDF : coordination depuis ou vers Paris et Val-d'Oise.",
     ],
-    conversionTitle: "Un devis qui valorise la protection",
+    priceGuide: "Le tarif tient compte du volume, du trajet, des accès et des protections nécessaires. Lorsque votre inventaire comprend du mobilier ancien ou des objets de valeur, faites préciser au devis les moyens d’emballage et de manutention retenus.",
+    conversionTitle: "Quel prix pour un déménagement à Chantilly ?",
     conversionText:
-      "Nous intégrons les protections indispensables et les options utiles pour éviter les risques, pas seulement pour déplacer vite.",
+      "Communiquez les deux adresses, votre inventaire et votre calendrier pour recevoir une proposition précisant les prestations, les protections et les éventuelles options.",
     nearby: ["lamorlaye", "gouvieux", "senlis", "creil"],
     faqs: [
       commonFaqs.quote,
