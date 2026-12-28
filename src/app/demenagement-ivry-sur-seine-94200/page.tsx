@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -27,8 +26,8 @@ import {
 
 // --- SEO METADATA ---
 export const metadata: Metadata = {
-  title: "Déménagement Ivry-sur-Seine (94) | Expert Local & Devis Gratuit",
-  description: "Déménageur de confiance à Ivry-sur-Seine (94200). Spécialiste des accès urbains denses, transferts de bureaux et ateliers. Devis gratuit personnalisé.",
+  title: "Déménageur Ivry-sur-Seine (94200) | Devis gratuit",
+  description: "Déménagement à Ivry-sur-Seine : appartements, lofts et bureaux. Anticipez les accès et le stationnement, puis demandez votre devis gratuit.",
   alternates: {
     canonical: "https://demenagementduvexin.fr/demenagement-ivry-sur-seine-94200",
   }
@@ -61,19 +60,19 @@ const WHY_US_ITEMS = [
 const FAQS = [
   { 
     question: "Comment organisez-vous un déménagement dans le centre d'Ivry ?", 
-    answer: "Ivry est une ville en pleine mutation avec de nombreux chantiers. Nous réalisons une analyse préalable pour choisir le véhicule adapté. Nous gérons l'arrêté municipal de stationnement 15 jours en amont pour garantir une place au pied de votre porte." 
+    answer: "Ivry est une ville en pleine mutation avec de nombreux chantiers. Nous réalisons une analyse préalable pour choisir le véhicule adapté. Les délais et conditions d’autorisation de stationnement doivent être confirmés auprès de la commune avant la date du déménagement."
   },
   { 
     question: "Déménagez-vous les entreprises et ateliers ?", 
-    answer: "Oui, c'est l'un de nos points forts. Nous accompagnons les professionnels pour des transferts de bureaux ou d'ateliers de production. Nous pouvons intervenir le week-end pour minimiser l'impact sur votre activité." 
+    answer: "Oui, c'est l'un de nos points forts. Nous accompagnons les professionnels pour des transferts de bureaux ou d'ateliers de production. Nous pouvons intervenir le week-end pour minimiser l'impact sur votre activité."
   },
   { 
     question: "Comment protégez-vous les parties communes de mon immeuble ?", 
-    answer: "Nous utilisons des protections spécifiques : capitonnage des ascenseurs, protections de sols et de cadres de portes. Nous veillons à ce qu'aucune trace ne soit laissée dans les parties communes après notre passage." 
+    answer: "Nous utilisons des protections spécifiques : capitonnage des ascenseurs, protections de sols et de cadres de portes. Les protections sont adaptées aux surfaces et aux contraintes des lieux."
   },
   { 
     question: "Proposez-vous des formules pour les petits appartements ?", 
-    answer: "Absolument. Notre formule 'Économique' est parfaite pour les studios ou petits T2. Vous emballez vos cartons, et nos professionnels assurent la manutention lourde et le transport sécurisé." 
+    answer: "Absolument. Notre formule 'Économique' est parfaite pour les studios ou petits T2. Vous emballez vos cartons, et nos professionnels assurent la manutention lourde et le transport sécurisé."
   }
 ];
 
@@ -87,16 +86,38 @@ const faqStructuredData = {
   }))
 };
 
+const serviceStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Déménagement à Ivry-sur-Seine",
+  serviceType: "Service de déménagement",
+  url: "https://demenagementduvexin.fr/demenagement-ivry-sur-seine-94200",
+  areaServed: { "@type": "City", name: "Ivry-sur-Seine" },
+  provider: { "@type": "MovingCompany", name: "Déménagement du Vexin", url: "https://demenagementduvexin.fr/" },
+};
+
+const breadcrumbStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://demenagementduvexin.fr/" },
+    { "@type": "ListItem", position: 2, name: "Val-de-Marne (94)", item: "https://demenagementduvexin.fr/demenagement-val-de-marne-94" },
+    { "@type": "ListItem", position: 3, name: "Ivry-sur-Seine", item: "https://demenagementduvexin.fr/demenagement-ivry-sur-seine-94200" },
+  ],
+};
+
 export default function IvrySurSeinePage() {
   return (
     <main className="bg-slate-50 min-h-screen selection:bg-[#00ad9f]/20 selection:text-[#00ad9f]">
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="city-service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
+      <script id="city-breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
       
       {/* --- HERO SECTION --- */}
       <section className="relative min-h-[60vh] flex flex-col justify-center bg-[#0b0f19] text-white pt-24 pb-16 overflow-hidden">
         <Image 
-          src="https://picsum.photos/seed/ivry-sur-seine/1920/1080"
-          alt="Vue urbaine d'Ivry-sur-Seine"
+          src="/images/entete-pages.webp"
+          alt="Déménageur professionnel préparant une intervention"
           fill
           priority
           sizes="100vw"
@@ -120,14 +141,14 @@ export default function IvrySurSeinePage() {
             </div>
             
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-[1.1]">
-              Déménager à <br className="hidden sm:block" />
+              Votre déménageur <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ad9f] to-teal-200">
-                Ivry-sur-Seine.
+                à Ivry-sur-Seine (94200).
               </span>
             </h1>
             
             <p className="text-lg md:text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl font-light">
-              La solution logistique de référence pour les lofts, les résidences et les entreprises d'Ivry (94200). Réactivité, technique et proximité immédiate de Paris.
+              Déménagement du Vexin prépare les départs et les arrivées à Ivry-sur-Seine, pour les logements comme pour les locaux professionnels. Chaque proposition est établie selon le volume, la distance et les conditions d’accès.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4">
@@ -170,8 +191,8 @@ export default function IvrySurSeinePage() {
               <div className="absolute -inset-4 bg-slate-100 rounded-[3rem] rotate-3 transform-gpu -z-10 transition-transform duration-700 hover:rotate-6" />
               <div className="relative aspect-[4/3] rounded-[2rem] overflow-hidden shadow-2xl border border-slate-100">
                 <Image
-                  src="https://picsum.photos/seed/ivry-move-professional/800/600"
-                  alt="Équipe de déménagement professionnelle en intervention à Ivry"
+                  src="/images/accueil/equipe-demenagement-du-vexin.webp"
+                  alt="Équipe de Déménagement du Vexin"
                   fill
                   className="object-cover"
                 />
@@ -216,8 +237,8 @@ export default function IvrySurSeinePage() {
               <div className="absolute inset-0 bg-[#00ad9f] transform -translate-x-4 translate-y-4 rounded-[2rem] opacity-10 -z-10" />
               <div className="relative aspect-[4/3] rounded-[2rem] overflow-hidden shadow-xl border border-slate-100">
                 <Image
-                  src="https://picsum.photos/seed/ivry-packing-box/800/600"
-                  alt="Déménageur protégeant du matériel professionnel à Ivry"
+                  src="/images/services/emballage-demenagement.webp"
+                  alt="Emballage de matériel pour un déménagement"
                   fill
                   className="object-cover"
                 />
@@ -290,6 +311,17 @@ export default function IvrySurSeinePage() {
               ))}
             </nav>
           </div>
+        </div>
+      </section>
+
+      <section id="prix-demenagement-local" className="py-16 md:py-24 bg-slate-50">
+        <div className="container mx-auto max-w-4xl px-4 md:px-6 space-y-6">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Quel prix pour un déménagement à Ivry-sur-Seine ?</h2>
+          <p className="text-lg leading-relaxed text-slate-600">Dans les résidences d’Ivry Confluences et les immeubles du centre-ville, renseignez les dimensions des accès, les éventuels travaux à proximité et l’emplacement possible du camion. Lorsque le logement est en étage, vérifiez les dimensions de l’ascenseur et des ouvertures.</p>
+          <p className="text-lg leading-relaxed text-slate-600">Pour les lofts et anciens ateliers, signalez le mobilier encombrant et les équipements lourds ou fragiles. Pour un transfert vers Paris ou une autre commune du Val-de-Marne, précisez les horaires d’accès et les contraintes de livraison aux deux adresses.</p>
+          <p className="text-slate-600 leading-relaxed">Le prix est établi selon le volume, la distance, les accès et les prestations retenues. Utilisez notre <Link href="/calculateur-volume" className="font-semibold underline underline-offset-4">calculateur de volume</Link>, consultez les <Link href="/tarif-demenagement" className="font-semibold underline underline-offset-4">critères de tarification</Link> et comparez les <Link href="/formules-de-demenagement" className="font-semibold underline underline-offset-4">formules de déménagement</Link> pour obtenir une proposition adaptée.</p>
+          <p className="text-slate-600 leading-relaxed">Pour un déménagement entre communes, consultez nos pages dédiées à <Link href="/demenagement-creteil-94000" className="font-semibold underline underline-offset-4">Créteil</Link> et <Link href="/demenagement-vitry-sur-seine-94400" className="font-semibold underline underline-offset-4">Vitry-sur-Seine</Link> et notre <Link href="/demenagement-val-de-marne-94" className="font-semibold underline underline-offset-4">zone d’intervention dans le Val-de-Marne</Link>. Retrouvez aussi nos services pour <Link href="/demenagement-particuliers" className="font-semibold underline underline-offset-4">les particuliers</Link> et <Link href="/demenagement-entreprise-bureau" className="font-semibold underline underline-offset-4">les transferts de bureaux</Link>.</p>
+          <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal rounded-full py-3 bg-[#00ad9f] hover:bg-[#009286] text-white"><Link href="/demande-devis">Demander un devis gratuit à Ivry-sur-Seine <ArrowRight className="ml-2 h-4 w-4 shrink-0" /></Link></Button>
         </div>
       </section>
 

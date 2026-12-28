@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -24,8 +23,8 @@ import {
 
 // --- SEO METADATA ---
 export const metadata: Metadata = {
-  title: "Déménagement Vitry-sur-Seine (94) | Devis Gratuit & Rapide",
-  description: "Organisez votre déménagement à Vitry-sur-Seine (94400) : accès en résidence, inventaire et protection du mobilier. Comparez les formules et demandez un devis gratuit.",
+  title: "Déménageur Vitry-sur-Seine (94400) | Devis gratuit",
+  description: "Déménagement à Vitry-sur-Seine : accès en résidence, maisons, ateliers et objets fragiles. Estimez votre volume et demandez un devis gratuit.",
   alternates: {
     canonical: "https://demenagementduvexin.fr/demenagement-vitry-sur-seine-94400",
   }
@@ -72,10 +71,32 @@ const faqStructuredData = {
   }))
 };
 
+const serviceStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Déménagement à Vitry-sur-Seine",
+  serviceType: "Service de déménagement",
+  url: "https://demenagementduvexin.fr/demenagement-vitry-sur-seine-94400",
+  areaServed: { "@type": "City", name: "Vitry-sur-Seine" },
+  provider: { "@type": "MovingCompany", name: "Déménagement du Vexin", url: "https://demenagementduvexin.fr/" },
+};
+
+const breadcrumbStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://demenagementduvexin.fr/" },
+    { "@type": "ListItem", position: 2, name: "Val-de-Marne (94)", item: "https://demenagementduvexin.fr/demenagement-val-de-marne-94" },
+    { "@type": "ListItem", position: 3, name: "Vitry-sur-Seine", item: "https://demenagementduvexin.fr/demenagement-vitry-sur-seine-94400" },
+  ],
+};
+
 export default function VitrySurSeinePage() {
   return (
     <main className="bg-slate-50 min-h-screen selection:bg-[#00ad9f]/20 selection:text-[#00ad9f]">
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="city-service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
+      <script id="city-breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
       
       {/* --- HERO SECTION --- */}
       <section className="relative min-h-[70vh] flex flex-col justify-center bg-[#0b0f19] text-white pt-32 lg:pt-40 pb-20 overflow-hidden">
@@ -107,14 +128,14 @@ export default function VitrySurSeinePage() {
             </div>
             
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1]">
-              Votre déménagement <br className="hidden sm:block" />
+              Votre déménageur <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ad9f] to-teal-200">
-                à Vitry-sur-Seine.
+                à Vitry-sur-Seine (94400).
               </span>
             </h1>
             
             <p className="text-lg md:text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl font-light">
-              La solution logistique efficace, locale et professionnelle pour votre projet à Vitry (94400), ville de dynamisme et de grands ensembles.
+              Notre équipe organise les déménagements à Vitry-sur-Seine, des appartements aux maisons et locaux professionnels. Le devis tient compte de l’inventaire, des accès et de la formule choisie.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-5">
@@ -249,6 +270,17 @@ export default function VitrySurSeinePage() {
             </div>
 
           </div>
+        </div>
+      </section>
+
+      <section id="prix-demenagement-local" className="py-16 md:py-24 bg-slate-50">
+        <div className="container mx-auto max-w-4xl px-4 md:px-6 space-y-6">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Quel prix pour un déménagement à Vitry-sur-Seine ?</h2>
+          <p className="text-lg leading-relaxed text-slate-600">Dans les grandes résidences du Plateau et du centre-ville, indiquez le bâtiment, l’étage, les badges nécessaires et la capacité de l’ascenseur. Pour une maison, précisez la largeur du portail, les marches et la distance de portage.</p>
+          <p className="text-lg leading-relaxed text-slate-600">Pour un atelier ou du matériel artistique, joignez un inventaire détaillant dimensions, poids et fragilité. Les protections, le démontage éventuel et les moyens de manutention seront précisés dans le devis en fonction de ces informations.</p>
+          <p className="text-slate-600 leading-relaxed">Le prix est établi selon le volume, la distance, les accès et les prestations retenues. Utilisez notre <Link href="/calculateur-volume" className="font-semibold underline underline-offset-4">calculateur de volume</Link>, consultez les <Link href="/tarif-demenagement" className="font-semibold underline underline-offset-4">critères de tarification</Link> et comparez les <Link href="/formules-de-demenagement" className="font-semibold underline underline-offset-4">formules de déménagement</Link> pour obtenir une proposition adaptée.</p>
+          <p className="text-slate-600 leading-relaxed">Pour un déménagement entre communes, consultez nos pages dédiées à <Link href="/demenagement-creteil-94000" className="font-semibold underline underline-offset-4">Créteil</Link> et <Link href="/demenagement-ivry-sur-seine-94200" className="font-semibold underline underline-offset-4">Ivry-sur-Seine</Link> et notre <Link href="/demenagement-val-de-marne-94" className="font-semibold underline underline-offset-4">zone d’intervention dans le Val-de-Marne</Link>. Retrouvez aussi nos services pour <Link href="/demenagement-particuliers" className="font-semibold underline underline-offset-4">les particuliers</Link> et <Link href="/demenagement-entreprise-bureau" className="font-semibold underline underline-offset-4">les transferts de bureaux</Link>.</p>
+          <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal rounded-full py-3 bg-[#00ad9f] hover:bg-[#009286] text-white"><Link href="/demande-devis">Demander un devis gratuit à Vitry-sur-Seine <ArrowRight className="ml-2 h-4 w-4 shrink-0" /></Link></Button>
         </div>
       </section>
 

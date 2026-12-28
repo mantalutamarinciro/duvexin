@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -27,8 +26,8 @@ import {
 
 // --- SEO METADATA ---
 export const metadata: Metadata = {
-  title: "Déménagement Créteil (94) | Expert Préfecture | Devis Gratuit",
-  description: "Déménageur de confiance à Créteil (94000). Spécialiste des accès au Lac, quartiers administratifs et grands ensembles. Devis gratuit personnalisé.",
+  title: "Déménageur Créteil (94000) | Devis gratuit",
+  description: "Déménagement à Créteil : appartement, maison, studio ou transfert de bureaux. Préparez les accès et obtenez un devis gratuit adapté à votre projet.",
   alternates: {
     canonical: "https://demenagementduvexin.fr/demenagement-creteil-94000",
   }
@@ -61,7 +60,7 @@ const WHY_US_ITEMS = [
 const FAQS = [
   { 
     question: "Comment organisez-vous un déménagement dans un grand immeuble à Créteil ?", 
-    answer: "La clé est la préparation. Nous effectuons une visite technique, et nous nous coordonnons si besoin avec le gardien pour les horaires et l'accès aux ascenseurs/monte-charges. Pour les étages élevés sans accès adapté, nous déployons un monte-meubles extérieur pour garantir rapidité et sécurité." 
+    answer: "La clé est la préparation. Nous effectuons une visite technique, et nous nous coordonnons si besoin avec le gardien pour les horaires et l'accès aux ascenseurs/monte-charges. Pour les étages élevés sans accès adapté, nous étudions la possibilité d’un monte-meubles extérieur selon les conditions d’accès."
   },
   { 
     question: "Déménagez-vous les administrations et tribunaux à Créteil ?", 
@@ -69,11 +68,11 @@ const FAQS = [
   },
   { 
     question: "Prenez-vous en charge l'autorisation de stationnement ?", 
-    answer: "Absolument. Créteil possède des zones de stationnement très réglementées. Nous déposons la demande d'arrêté municipal en mairie bien en amont pour réserver l'emplacement exact au pied de votre adresse et balisons la zone la veille du jour J." 
+    answer: "Absolument. Créteil possède des zones de stationnement très réglementées. Les modalités, délais et responsabilités de la demande d’autorisation sont précisés avant l’intervention, selon les conditions de la commune."
   },
   { 
     question: "Avez-vous des solutions pour les petits budgets ou les étudiants ?", 
-    answer: "Oui, nous proposons la formule 'Économique'. Elle est idéale pour les studios (autour de l'UPEC) ou les petits appartements : nos déménageurs s'occupent de la manutention lourde, de la protection du mobilier et du transport, pendant que vous gérez la mise en carton." 
+    answer: "Oui, nous proposons la formule 'Économique'. Elle est idéale pour les studios (autour de l'UPEC) ou les petits appartements : nos déménageurs s'occupent de la manutention lourde, de la protection du mobilier et du transport, pendant que vous gérez la mise en carton."
   }
 ];
 
@@ -87,10 +86,32 @@ const faqStructuredData = {
   }))
 };
 
+const serviceStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Déménagement à Créteil",
+  serviceType: "Service de déménagement",
+  url: "https://demenagementduvexin.fr/demenagement-creteil-94000",
+  areaServed: { "@type": "City", name: "Créteil" },
+  provider: { "@type": "MovingCompany", name: "Déménagement du Vexin", url: "https://demenagementduvexin.fr/" },
+};
+
+const breadcrumbStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://demenagementduvexin.fr/" },
+    { "@type": "ListItem", position: 2, name: "Val-de-Marne (94)", item: "https://demenagementduvexin.fr/demenagement-val-de-marne-94" },
+    { "@type": "ListItem", position: 3, name: "Créteil", item: "https://demenagementduvexin.fr/demenagement-creteil-94000" },
+  ],
+};
+
 export default function CreteilPage() {
   return (
     <main className="bg-slate-50 min-h-screen selection:bg-[#00ad9f]/20 selection:text-[#00ad9f]">
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="city-service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
+      <script id="city-breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
       
       {/* --- HERO SECTION --- */}
       <section className="relative min-h-[70vh] flex flex-col justify-center bg-[#0b0f19] text-white pt-32 lg:pt-40 pb-20 overflow-hidden">
@@ -122,14 +143,14 @@ export default function CreteilPage() {
             </div>
             
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1]">
-              Votre déménagement <br className="hidden sm:block" />
+              Votre déménageur <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ad9f] to-teal-200">
-                à Créteil.
+                à Créteil (94000).
               </span>
             </h1>
             
             <p className="text-lg md:text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl font-light">
-              La solution logistique de référence pour les particuliers, les entreprises et les administrations de Créteil (94000). Maîtrise totale des accès urbains.
+              Déménageur à Créteil pour les particuliers et les entreprises. À partir du volume, des deux adresses et des contraintes d’accès, nous préparons les moyens nécessaires à votre déménagement.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-5">
@@ -264,6 +285,17 @@ export default function CreteilPage() {
             </div>
 
           </div>
+        </div>
+      </section>
+
+      <section id="prix-demenagement-local" className="py-16 md:py-24 bg-slate-50">
+        <div className="container mx-auto max-w-4xl px-4 md:px-6 space-y-6">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Quel prix pour un déménagement à Créteil ?</h2>
+          <p className="text-lg leading-relaxed text-slate-600">Dans les résidences de l’Échat et du Mont-Mesly, relevez les dimensions de l’ascenseur, les règles de réservation et la distance entre l’entrée et le camion. Autour du lac, vérifiez l’accessibilité des voies et des places de stationnement aux deux adresses.</p>
+          <p className="text-lg leading-relaxed text-slate-600">Pour un studio proche de l’UPEC, établissez la liste des cartons et des meubles à démonter. Pour des bureaux, détaillez les postes de travail, les archives et les créneaux de chargement. Un monte-meubles peut être étudié lorsque les dimensions des passages le justifient.</p>
+          <p className="text-slate-600 leading-relaxed">Le prix est établi selon le volume, la distance, les accès et les prestations retenues. Utilisez notre <Link href="/calculateur-volume" className="font-semibold underline underline-offset-4">calculateur de volume</Link>, consultez les <Link href="/tarif-demenagement" className="font-semibold underline underline-offset-4">critères de tarification</Link> et comparez les <Link href="/formules-de-demenagement" className="font-semibold underline underline-offset-4">formules de déménagement</Link> pour obtenir une proposition adaptée.</p>
+          <p className="text-slate-600 leading-relaxed">Pour un déménagement entre communes, consultez nos pages dédiées à <Link href="/demenagement-vitry-sur-seine-94400" className="font-semibold underline underline-offset-4">Vitry-sur-Seine</Link> et <Link href="/demenagement-ivry-sur-seine-94200" className="font-semibold underline underline-offset-4">Ivry-sur-Seine</Link> et notre <Link href="/demenagement-val-de-marne-94" className="font-semibold underline underline-offset-4">zone d’intervention dans le Val-de-Marne</Link>. Retrouvez aussi nos services pour <Link href="/demenagement-particuliers" className="font-semibold underline underline-offset-4">les particuliers</Link> et <Link href="/demenagement-entreprise-bureau" className="font-semibold underline underline-offset-4">les transferts de bureaux</Link>.</p>
+          <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal rounded-full py-3 bg-[#00ad9f] hover:bg-[#009286] text-white"><Link href="/demande-devis">Demander un devis gratuit à Créteil <ArrowRight className="ml-2 h-4 w-4 shrink-0" /></Link></Button>
         </div>
       </section>
 
