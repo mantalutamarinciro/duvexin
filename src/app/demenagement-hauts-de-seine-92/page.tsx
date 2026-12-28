@@ -192,7 +192,7 @@ export default function HautsDeSeinePage() {
                   Les tours de La Défense, les rues denses de Levallois et Boulogne ou les résidences de Neuilly imposent des contraintes différentes. Accès de livraison, ascenseur, monte-charge, portage et stationnement doivent être vérifiés.
                 </p>
                 <p>
-                  Pour un logement à <Link href="/demenagement-asnieres-sur-seine-92600" className="font-semibold underline underline-offset-4">Asnières-sur-Seine</Link> ou un transfert de bureaux à <Link href="/demenagement-clichy-92110" className="font-semibold underline underline-offset-4">Clichy</Link> ou <Link href="/demenagement-issy-les-moulineaux-92130" className="font-semibold underline underline-offset-4">Issy-les-Moulineaux</Link>, les deux adresses, le volume, les créneaux disponibles et les règles du bâtiment permettent de définir les moyens à inclure dans la proposition.
+                  Pour une maison ou un transfert professionnel à <Link href="/demenagement-rueil-malmaison-92500" className="font-semibold underline underline-offset-4">Rueil-Malmaison</Link>, un logement à <Link href="/demenagement-asnieres-sur-seine-92600" className="font-semibold underline underline-offset-4">Asnières-sur-Seine</Link> ou un transfert de bureaux à <Link href="/demenagement-clichy-92110" className="font-semibold underline underline-offset-4">Clichy</Link> ou <Link href="/demenagement-issy-les-moulineaux-92130" className="font-semibold underline underline-offset-4">Issy-les-Moulineaux</Link>, les deux adresses, le volume, les créneaux disponibles et les règles du bâtiment permettent de définir les moyens à inclure dans la proposition.
                 </p>
               </div>
               

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -25,8 +24,8 @@ import {
 
 // --- SEO METADATA ---
 export const metadata: Metadata = {
-  title: "Déménagement Versailles (78) | Service Prestige & Devis Gratuit",
-  description: "Déménageur expert à Versailles (78000). Nous maîtrisons les accès historiques (Saint-Louis, Notre-Dame) et protégeons votre patrimoine. Devis dans les meilleurs délais.",
+  title: "Déménageur Versailles (78000) | Devis gratuit",
+  description: "Déménagement à Versailles : appartements, maisons et mobilier ancien. Préparez les accès, choisissez votre formule et demandez un devis gratuit.",
   alternates: {
     canonical: "https://demenagementduvexin.fr/demenagement-versailles-78000",
   }
@@ -47,7 +46,7 @@ const WHY_US_ITEMS = [
   {
     icon: Truck,
     title: "Gestion des Accès",
-    description: "Nous maîtrisons la logistique pour les rues étroites et le déploiement de monte-meubles, indispensables dans la Cité Royale."
+    description: "Nous maîtrisons la logistique pour les rues étroites et l’utilisation éventuelle d’un monte-meubles selon les accès."
   },
   {
     icon: ShieldCheck,
@@ -58,9 +57,9 @@ const WHY_US_ITEMS = [
 
 const FAQS = [
   { question: "Comment gérez-vous un déménagement dans le quartier historique de Saint-Louis ?", answer: "C'est un secteur que nous connaissons très bien pour ses accès qui peuvent être compliqués. Nous effectuons toujours une visite technique en amont pour définir la meilleure stratégie. Nous utilisons des véhicules de taille adaptée et nous nous chargeons de la demande d'autorisation de stationnement." },
-  { question: "Le monte-meubles est-il souvent nécessaire pour un déménagement à Versailles ?", answer: "Oui, c'est une solution que nous utilisons fréquemment. Beaucoup d'immeubles versaillais, bien que magnifiques, n'ont pas d'ascenseur ou des cages d'escalier très étroites. Le monte-meubles garantit un déménagement rapide, sécurisé pour vos biens et respectueux des parties communes." },
+  { question: "Le monte-meubles est-il souvent nécessaire pour un déménagement à Versailles ?", answer: "Un monte-meubles peut être envisagé après étude des accès. Beaucoup d'immeubles versaillais, bien que magnifiques, n'ont pas d'ascenseur ou des cages d'escalier très étroites. La faisabilité dépend des ouvertures, des conditions d’installation et des autorisations nécessaires." },
   { question: "Déménagez-vous les objets d'art et les meubles anciens ?", answer: "Nous pouvons étudier le transport d'objets de valeur et de mobilier ancien. Les protections nécessaires, comme une caisse sur mesure ou du bullkraft, sont définies après inventaire et visite technique." },
-  { question: "Quels sont les délais pour organiser un déménagement à Versailles ?", answer: "Compte tenu des démarches administratives pour le stationnement, nous recommandons de nous contacter au moins 3 à 4 semaines à l'avance. Cependant, n'hésitez pas à nous appeler pour des besoins plus urgents, nous ferons notre possible pour débloquer une solution." }
+  { question: "Quels sont les délais pour organiser un déménagement à Versailles ?", answer: "Compte tenu des démarches administratives pour le stationnement, nous recommandons de nous contacter au moins 3 à 4 semaines à l'avance. Cependant, n'hésitez pas à nous appeler pour des besoins plus urgents, nous étudierons les disponibilités et les contraintes de votre projet." }
 ];
 
 const faqStructuredData = {
@@ -73,10 +72,32 @@ const faqStructuredData = {
   }))
 };
 
+const serviceStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Déménagement à Versailles",
+  serviceType: "Service de déménagement",
+  url: "https://demenagementduvexin.fr/demenagement-versailles-78000",
+  areaServed: { "@type": "City", name: "Versailles" },
+  provider: { "@type": "MovingCompany", name: "Déménagement du Vexin", url: "https://demenagementduvexin.fr/" },
+};
+
+const breadcrumbStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://demenagementduvexin.fr/" },
+    { "@type": "ListItem", position: 2, name: "Yvelines (78)", item: "https://demenagementduvexin.fr/demenagement-yvelines-78" },
+    { "@type": "ListItem", position: 3, name: "Versailles", item: "https://demenagementduvexin.fr/demenagement-versailles-78000" },
+  ],
+};
+
 export default function VersaillesPage() {
   return (
     <main className="bg-slate-50 min-h-screen selection:bg-[#00ad9f]/20 selection:text-[#00ad9f]">
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="city-service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
+      <script id="city-breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
       
       {/* --- HERO SECTION --- */}
       <section className="relative min-h-[70vh] flex flex-col justify-center bg-[#0b0f19] text-white pt-32 lg:pt-40 pb-20 overflow-hidden">
@@ -108,14 +129,14 @@ export default function VersaillesPage() {
             </div>
             
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1]">
-              Votre déménagement <br className="hidden sm:block" />
+              Votre déménageur <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ad9f] to-teal-200">
-                à Versailles.
+                à Versailles (78000).
               </span>
             </h1>
             
             <p className="text-lg md:text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl font-light">
-              L'expertise d'un professionnel pour un déménagement d'exception dans la Cité Royale. Un service haut de gamme, discret et sur-mesure.
+              Déménagement du Vexin organise les déménagements à Versailles pour les particuliers et les entreprises. Nous étudions les accès aux deux adresses et les protections du mobilier avant de chiffrer les prestations.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-5">
@@ -250,6 +271,17 @@ export default function VersaillesPage() {
             </div>
 
           </div>
+        </div>
+      </section>
+
+      <section id="prix-demenagement-local" className="py-16 md:py-24 bg-slate-50">
+        <div className="container mx-auto max-w-4xl px-4 md:px-6 space-y-6">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Quel prix pour un déménagement à Versailles ?</h2>
+          <p className="text-lg leading-relaxed text-slate-600">À Notre-Dame et Saint-Louis, relevez les dimensions des portes, des cages d’escalier et des paliers. Selon l’adresse, la largeur de la rue et les restrictions de circulation peuvent influencer le chargement.</p>
+          <p className="text-lg leading-relaxed text-slate-600">Pour une maison ou un appartement contenant du mobilier ancien, joignez des photos et les dimensions des meubles fragiles. Indiquez les sols ou moulures à protéger et le démontage éventuellement nécessaire.</p>
+          <p className="text-slate-600 leading-relaxed">Le prix dépend du volume, de la distance, des accès et des prestations retenues. Utilisez notre <Link href="/calculateur-volume" className="font-semibold underline underline-offset-4">calculateur de volume</Link>, consultez les <Link href="/tarif-demenagement" className="font-semibold underline underline-offset-4">critères de tarification</Link> et comparez les <Link href="/formules-de-demenagement" className="font-semibold underline underline-offset-4">formules de déménagement</Link> sur la base du même inventaire.</p>
+          <p className="text-slate-600 leading-relaxed">Pour un trajet entre communes, retrouvez nos pages dédiées à <Link href="/demenagement-rueil-malmaison-92500" className="font-semibold underline underline-offset-4">Rueil-Malmaison</Link> et <Link href="/demenagement-le-chesnay-rocquencourt-78150" className="font-semibold underline underline-offset-4">Le Chesnay-Rocquencourt</Link> et notre <Link href="/demenagement-yvelines-78" className="font-semibold underline underline-offset-4">zone d’intervention dans les Yvelines (78)</Link>. Nos services couvrent le <Link href="/demenagement-particuliers" className="font-semibold underline underline-offset-4">déménagement de particuliers</Link> et le <Link href="/demenagement-entreprise-bureau" className="font-semibold underline underline-offset-4">transfert de bureaux</Link>.</p>
+          <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal rounded-full py-3 bg-[#00ad9f] hover:bg-[#009286] text-white"><Link href="/demande-devis">Demander un devis gratuit à Versailles <ArrowRight className="ml-2 h-4 w-4 shrink-0" /></Link></Button>
         </div>
       </section>
 

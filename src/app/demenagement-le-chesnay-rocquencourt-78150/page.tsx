@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -27,8 +26,8 @@ import {
 
 // --- SEO METADATA ---
 export const metadata: Metadata = {
-  title: "Déménagement Le Chesnay-Rocquencourt (78) | Expert Local & Devis Gratuit",
-  description: "Déménageur de confiance au Chesnay-Rocquencourt (78150). Spécialiste Parly 2, résidences de standing et transferts médicaux. Devis gratuit personnalisé.",
+  title: "Déménageur Le Chesnay-Rocquencourt (78150) | Devis gratuit",
+  description: "Déménagement au Chesnay-Rocquencourt : appartements à Parly 2, maisons et bureaux. Préparez les accès et demandez un devis gratuit.",
   alternates: {
     canonical: "https://demenagementduvexin.fr/demenagement-le-chesnay-rocquencourt-78150",
   }
@@ -61,19 +60,19 @@ const WHY_US_ITEMS = [
 const FAQS = [
   { 
     question: "Comment gérez-vous un déménagement à Parly 2 ?", 
-    answer: "Parly 2 est une résidence que nous pratiquons chaque semaine. Nous anticipons les contraintes de hauteur des parkings et de distance de portage. Si nécessaire, nous utilisons des véhicules légers ou des monte-meubles adaptés pour respecter les jardins et les accès piétons." 
+    answer: "À Parly 2, les conditions d’accès varient selon le bâtiment et la copropriété. Nous anticipons les contraintes de hauteur des parkings et de distance de portage. Si nécessaire, nous utilisons des véhicules légers ou des monte-meubles adaptés pour respecter les jardins et les accès piétons."
   },
   { 
     question: "Intervenez-vous pour des transferts de bureaux ou cabinets ?", 
-    answer: "Oui, nous accompagnons les entreprises et les professions libérales (médecins, avocats) du Chesnay. Nous proposons des interventions discrètes et rapides pour minimiser l'impact sur votre activité." 
+    answer: "Oui, nous accompagnons les entreprises et les professions libérales (médecins, avocats) du Chesnay. Nous proposons des interventions discrètes et rapides pour minimiser l'impact sur votre activité."
   },
   { 
     question: "Quel est le délai pour obtenir un devis ?", 
-    answer: "Nous sommes très réactifs dans les Yvelines. Après une visite technique (sur place ou en visio), vous recevez votre devis détaillé dans les meilleurs délais. Nous conseillons de réserver 4 à 6 semaines à l'avance pour les périodes de forte affluence."
+    answer: "Après une évaluation du volume, des accès et des prestations, nous préparons votre devis détaillé. Les disponibilités sont confirmées selon la date et les contraintes de votre projet."
   },
   { 
     question: "Comment protégez-vous mon mobilier de valeur ?", 
-    answer: "Pour les résidences de standing, nous utilisons un matériel de protection premium : couvertures lourdes, housses matelassées pour canapés et literie, et protection spécifique pour les parquets et encadrements de porte." 
+    answer: "Pour les résidences de standing, nous utilisons un matériel de protection premium : couvertures lourdes, housses matelassées pour canapés et literie, et protection spécifique pour les parquets et encadrements de porte."
   }
 ];
 
@@ -87,16 +86,38 @@ const faqStructuredData = {
   }))
 };
 
+const serviceStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Déménagement au Chesnay-Rocquencourt",
+  serviceType: "Service de déménagement",
+  url: "https://demenagementduvexin.fr/demenagement-le-chesnay-rocquencourt-78150",
+  areaServed: { "@type": "City", name: "Le Chesnay-Rocquencourt" },
+  provider: { "@type": "MovingCompany", name: "Déménagement du Vexin", url: "https://demenagementduvexin.fr/" },
+};
+
+const breadcrumbStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://demenagementduvexin.fr/" },
+    { "@type": "ListItem", position: 2, name: "Yvelines (78)", item: "https://demenagementduvexin.fr/demenagement-yvelines-78" },
+    { "@type": "ListItem", position: 3, name: "Le Chesnay-Rocquencourt", item: "https://demenagementduvexin.fr/demenagement-le-chesnay-rocquencourt-78150" },
+  ],
+};
+
 export default function LeChesnayRocquencourtPage() {
   return (
     <main className="bg-slate-50 min-h-screen selection:bg-[#00ad9f]/20 selection:text-[#00ad9f]">
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="city-service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
+      <script id="city-breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
       
       {/* --- HERO SECTION --- */}
       <section className="relative min-h-[60vh] flex flex-col justify-center bg-[#0b0f19] text-white pt-24 pb-16 overflow-hidden">
         <Image 
-          src="https://picsum.photos/seed/lechesnay/1920/1080"
-          alt="Quartier résidentiel du Chesnay-Rocquencourt"
+          src="/images/entete-pages.webp"
+          alt="Déménageur professionnel préparant une intervention"
           fill
           priority
           sizes="100vw"
@@ -120,14 +141,14 @@ export default function LeChesnayRocquencourtPage() {
             </div>
             
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-[1.1]">
-              Votre déménagement <br className="hidden sm:block" />
+              Votre déménageur <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ad9f] to-teal-200">
-                au Chesnay-Rocquencourt.
+                au Chesnay-Rocquencourt (78150).
               </span>
             </h1>
             
             <p className="text-lg md:text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl font-light">
-              L'excellence logistique pour vos projets au Chesnay et à Rocquencourt (78150). Une maîtrise parfaite des résidences Parly 2 et du pavillonnaire de standing.
+              Notre équipe prépare les déménagements au Chesnay-Rocquencourt selon le volume, le logement, les contraintes d’accès et la destination. Les prestations sont définies à partir de votre inventaire.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4">
@@ -170,8 +191,8 @@ export default function LeChesnayRocquencourtPage() {
               <div className="absolute -inset-4 bg-slate-100 rounded-[3rem] rotate-3 transform-gpu -z-10 transition-transform duration-700 hover:rotate-6" />
               <div className="relative aspect-[4/3] rounded-[2rem] overflow-hidden shadow-2xl border border-slate-100">
                 <Image
-                  src="https://picsum.photos/seed/lechesnay-team/800/600"
-                  alt="Équipe de déménagement professionnelle en intervention au Chesnay"
+                  src="/images/accueil/equipe-demenagement-du-vexin.webp"
+                  alt="Équipe de Déménagement du Vexin"
                   fill
                   className="object-cover"
                 />
@@ -216,7 +237,7 @@ export default function LeChesnayRocquencourtPage() {
               <div className="absolute inset-0 bg-[#00ad9f] transform -translate-x-4 translate-y-4 rounded-[2rem] opacity-10 -z-10" />
               <div className="relative aspect-[4/3] rounded-[2rem] overflow-hidden shadow-xl border border-slate-100">
                 <Image
-                  src="https://picsum.photos/seed/lechesnay-packing/800/600"
+                  src="/images/services/emballage-demenagement.webp"
                   alt="Déménageur protégeant du mobilier de standing"
                   fill
                   className="object-cover"
@@ -259,6 +280,17 @@ export default function LeChesnayRocquencourtPage() {
             </div>
 
           </div>
+        </div>
+      </section>
+
+      <section id="prix-demenagement-local" className="py-16 md:py-24 bg-slate-50">
+        <div className="container mx-auto max-w-4xl px-4 md:px-6 space-y-6">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Quel prix pour un déménagement au Chesnay-Rocquencourt ?</h2>
+          <p className="text-lg leading-relaxed text-slate-600">À Parly 2, précisez le bâtiment, la hauteur du parking, la distance de portage et les règles de la copropriété. Avant de réserver un véhicule, confirmez les conditions d’accès et d’utilisation de l’ascenseur.</p>
+          <p className="text-lg leading-relaxed text-slate-600">Pour les maisons de Rocquencourt, indiquez les accès au garage et aux dépendances. Pour un transfert de cabinet ou de bureaux, listez les équipements et les archives, puis précisez les créneaux souhaités.</p>
+          <p className="text-slate-600 leading-relaxed">Le prix dépend du volume, de la distance, des accès et des prestations retenues. Utilisez notre <Link href="/calculateur-volume" className="font-semibold underline underline-offset-4">calculateur de volume</Link>, consultez les <Link href="/tarif-demenagement" className="font-semibold underline underline-offset-4">critères de tarification</Link> et comparez les <Link href="/formules-de-demenagement" className="font-semibold underline underline-offset-4">formules de déménagement</Link> sur la base du même inventaire.</p>
+          <p className="text-slate-600 leading-relaxed">Pour un trajet entre communes, retrouvez nos pages dédiées à <Link href="/demenagement-rueil-malmaison-92500" className="font-semibold underline underline-offset-4">Rueil-Malmaison</Link> et <Link href="/demenagement-versailles-78000" className="font-semibold underline underline-offset-4">Versailles</Link> et notre <Link href="/demenagement-yvelines-78" className="font-semibold underline underline-offset-4">zone d’intervention dans les Yvelines (78)</Link>. Nos services couvrent le <Link href="/demenagement-particuliers" className="font-semibold underline underline-offset-4">déménagement de particuliers</Link> et le <Link href="/demenagement-entreprise-bureau" className="font-semibold underline underline-offset-4">transfert de bureaux</Link>.</p>
+          <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal rounded-full py-3 bg-[#00ad9f] hover:bg-[#009286] text-white"><Link href="/demande-devis">Demander un devis gratuit au Chesnay-Rocquencourt <ArrowRight className="ml-2 h-4 w-4 shrink-0" /></Link></Button>
         </div>
       </section>
 

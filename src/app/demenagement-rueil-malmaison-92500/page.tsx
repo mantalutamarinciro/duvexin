@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -28,8 +27,8 @@ import {
 
 // --- SEO METADATA ---
 export const metadata: Metadata = {
-  title: "Déménagement Rueil-Malmaison (92) | Expert local & Devis Gratuit",
-  description: "Déménageur de confiance à Rueil-Malmaison (92500). Spécialiste Rueil 2000, Arsenal et centre historique. Devis gratuit personnalisé, monte-meubles et garanties.",
+  title: "Déménageur Rueil-Malmaison (92500) | Devis gratuit",
+  description: "Déménagement à Rueil-Malmaison : maisons, appartements et bureaux. Préparez votre inventaire, les accès et demandez un devis gratuit.",
   alternates: {
     canonical: "https://demenagementduvexin.fr/demenagement-rueil-malmaison-92500",
   }
@@ -50,7 +49,7 @@ const WHY_US_ITEMS = [
   {
     icon: Truck,
     title: "Logistique A86 & Arsenal",
-    description: "Une organisation rodée sur les grands axes pour garantir une planning préparé en amont, y compris dans le nouvel éco-quartier."
+    description: "Le trajet et les accès sont préparés en fonction des deux adresses et des contraintes de circulation."
   },
   {
     icon: ShieldCheck,
@@ -62,15 +61,15 @@ const WHY_US_ITEMS = [
 const FAQS = [
   { 
     question: "Comment gérez-vous un déménagement dans le centre historique de Rueil ?", 
-    answer: "Le centre ancien possède des rues parfois très étroites. Nous réalisons une étude d'accès pour choisir le véhicule idéal (petit porteur agile) et nous gérons l'arrêté municipal pour privatiser les places de stationnement nécessaires devant votre porte." 
+    answer: "Le centre ancien possède des rues parfois très étroites. Nous réalisons une étude d'accès pour choisir le véhicule idéal (petit porteur agile) Les modalités de stationnement et les démarches éventuelles sont à confirmer avant l’intervention."
   },
   { 
     question: "Intervenez-vous pour des transferts de sièges sociaux à Rueil 2000 ?", 
-    answer: "Oui, c'est l'un de nos points forts. Nous accompagnons les entreprises de Rueil 2000 pour des transferts de bureaux, de parcs informatiques ou d'archives, avec une planification sur-mesure souvent réalisée le week-end pour éviter toute interruption d'activité." 
+    answer: "Oui, c'est l'un de nos points forts. Nous accompagnons les entreprises de Rueil 2000 pour des transferts de bureaux, de parcs informatiques ou d'archives, avec une planification adaptée aux créneaux disponibles et à l’activité de l’entreprise."
   },
   { 
     question: "Utilisez-vous un monte-meubles pour les résidences modernes ?", 
-    answer: "Absolument. Que ce soit à l'Arsenal ou à Plaine-Gare, le monte-meubles extérieur sécurise votre mobilier volumineux, préserve les ascenseurs ou les parties communes des résidences neuves, et accélère considérablement l'opération." 
+    answer: "Un monte-meubles peut être étudié lorsque les passages intérieurs sont insuffisants, selon les ouvertures, l’espace disponible et les autorisations."
   },
   { 
     question: "Quel est le délai pour obtenir une visite technique à Rueil ?", 
@@ -88,10 +87,32 @@ const faqStructuredData = {
   }))
 };
 
+const serviceStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Déménagement à Rueil-Malmaison",
+  serviceType: "Service de déménagement",
+  url: "https://demenagementduvexin.fr/demenagement-rueil-malmaison-92500",
+  areaServed: { "@type": "City", name: "Rueil-Malmaison" },
+  provider: { "@type": "MovingCompany", name: "Déménagement du Vexin", url: "https://demenagementduvexin.fr/" },
+};
+
+const breadcrumbStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://demenagementduvexin.fr/" },
+    { "@type": "ListItem", position: 2, name: "Hauts-de-Seine (92)", item: "https://demenagementduvexin.fr/demenagement-hauts-de-seine-92" },
+    { "@type": "ListItem", position: 3, name: "Rueil-Malmaison", item: "https://demenagementduvexin.fr/demenagement-rueil-malmaison-92500" },
+  ],
+};
+
 export default function RueilMalmaisonPage() {
   return (
     <main className="bg-slate-50 min-h-screen selection:bg-[#00ad9f]/20 selection:text-[#00ad9f]">
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="city-service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
+      <script id="city-breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
       
       {/* --- HERO SECTION --- */}
       <section className="relative min-h-[70vh] flex flex-col justify-center bg-[#0b0f19] text-white pt-32 lg:pt-40 pb-20 overflow-hidden">
@@ -111,7 +132,7 @@ export default function RueilMalmaisonPage() {
           <nav className="flex items-center text-[11px] font-black uppercase tracking-[0.2em] text-white/50 mb-8" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-white transition-colors">Accueil</Link>
             <ChevronRight className="h-3 w-3 mx-3 opacity-50" />
-            <Link href="/zones-intervention" className="hover:text-white transition-colors">Hauts-de-Seine (92)</Link>
+            <Link href="/demenagement-hauts-de-seine-92" className="hover:text-white transition-colors">Hauts-de-Seine (92)</Link>
             <ChevronRight className="h-3 w-3 mx-3 opacity-50" />
             <span className="text-[#00ad9f]">Rueil-Malmaison</span>
           </nav>
@@ -123,14 +144,14 @@ export default function RueilMalmaisonPage() {
             </div>
             
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1]">
-              Votre déménagement <br className="hidden sm:block" />
+              Votre déménageur <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ad9f] to-teal-200">
-                à Rueil-Malmaison.
+                à Rueil-Malmaison (92500).
               </span>
             </h1>
             
             <p className="text-lg md:text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl font-light">
-              L'excellence logistique au service du cadre de vie rueillois (92500). Une maîtrise parfaite des pôles tertiaires et du pavillonnaire de standing.
+              Déménagement du Vexin prépare les départs et les arrivées à Rueil-Malmaison. Pour une maison, une résidence ou des bureaux, le devis est établi selon le volume, les deux adresses et les prestations choisies.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-5">
@@ -265,6 +286,17 @@ export default function RueilMalmaisonPage() {
             </div>
 
           </div>
+        </div>
+      </section>
+
+      <section id="prix-demenagement-local" className="py-16 md:py-24 bg-slate-50">
+        <div className="container mx-auto max-w-4xl px-4 md:px-6 space-y-6">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Quel prix pour un déménagement à Rueil-Malmaison ?</h2>
+          <p className="text-lg leading-relaxed text-slate-600">À Buzenval, décrivez le portail, les marches, les caves et le mobilier de jardin. Dans les résidences de l’Arsenal, indiquez les dimensions de l’ascenseur et les conditions d’accès au parking.</p>
+          <p className="text-lg leading-relaxed text-slate-600">Pour un transfert de bureaux à Rueil 2000, recensez les postes de travail, les archives et les équipements fragiles. Précisez les créneaux de chargement, l’accès au monte-charge et les consignes du gestionnaire.</p>
+          <p className="text-slate-600 leading-relaxed">Le prix dépend du volume, de la distance, des accès et des prestations retenues. Utilisez notre <Link href="/calculateur-volume" className="font-semibold underline underline-offset-4">calculateur de volume</Link>, consultez les <Link href="/tarif-demenagement" className="font-semibold underline underline-offset-4">critères de tarification</Link> et comparez les <Link href="/formules-de-demenagement" className="font-semibold underline underline-offset-4">formules de déménagement</Link> sur la base du même inventaire.</p>
+          <p className="text-slate-600 leading-relaxed">Pour un trajet entre communes, retrouvez nos pages dédiées à <Link href="/demenagement-versailles-78000" className="font-semibold underline underline-offset-4">Versailles</Link> et <Link href="/demenagement-le-chesnay-rocquencourt-78150" className="font-semibold underline underline-offset-4">Le Chesnay-Rocquencourt</Link> et notre <Link href="/demenagement-hauts-de-seine-92" className="font-semibold underline underline-offset-4">zone d’intervention dans les Hauts-de-Seine (92)</Link>. Nos services couvrent le <Link href="/demenagement-particuliers" className="font-semibold underline underline-offset-4">déménagement de particuliers</Link> et le <Link href="/demenagement-entreprise-bureau" className="font-semibold underline underline-offset-4">transfert de bureaux</Link>.</p>
+          <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal rounded-full py-3 bg-[#00ad9f] hover:bg-[#009286] text-white"><Link href="/demande-devis">Demander un devis gratuit à Rueil-Malmaison <ArrowRight className="ml-2 h-4 w-4 shrink-0" /></Link></Button>
         </div>
       </section>
 
