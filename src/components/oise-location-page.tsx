@@ -246,6 +246,11 @@ export function OiseLocationPage({ location }: OiseLocationPageProps) {
                 Pour préparer un déménagement de maison à <Link href="/demenagement-meru-60110" className="font-semibold underline underline-offset-4">Méru</Link>, un projet avec mobilier fragile à <Link href="/demenagement-chantilly-60500" className="font-semibold underline underline-offset-4">Chantilly</Link> ou des accès étroits à <Link href="/demenagement-senlis-60300" className="font-semibold underline underline-offset-4">Senlis</Link>, consultez les conseils propres à chaque commune.
               </p>
             )}
+            {isDepartment && (
+              <p className="mt-4 text-lg leading-relaxed text-slate-600">
+                Pour des bureaux à <Link href="/demenagement-compiegne-60200" className="font-semibold underline underline-offset-4">Compiègne</Link>, un appartement en résidence à <Link href="/demenagement-nogent-sur-oise-60180" className="font-semibold underline underline-offset-4">Nogent-sur-Oise</Link> ou une maison à <Link href="/demenagement-clermont-60600" className="font-semibold underline underline-offset-4">Clermont</Link>, retrouvez les informations utiles aux accès et à la préparation du devis.
+              </p>
+            )}
             {location.id === "meru" && (
               <p className="mt-6 text-lg leading-relaxed text-slate-600">
                 Pour un trajet vers le département voisin, consultez également nos conseils de <Link href="/demenagement-val-d-oise-95" className="font-semibold underline underline-offset-4">déménagement dans le Val-d’Oise</Link> et notre page <Link href="/demenagement-mery-sur-oise-95540" className="font-semibold underline underline-offset-4">Méry-sur-Oise</Link>.
