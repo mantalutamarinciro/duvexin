@@ -53,7 +53,7 @@ const WHY_US_ITEMS = [
   {
     icon: FileText,
     title: "Ingénierie Douanière",
-    description: "Nous gérons l'intégralité des formalités d'export et d'import (UK, Suisse, Andorre) pour vous assurer une franchise de taxes totale."
+    description: "Les formalités et documents requis sont étudiés selon la destination, les biens transportés et la situation du client."
   },
   {
     icon: Scale,
@@ -75,7 +75,7 @@ const WHY_US_ITEMS = [
 const FAQS = [
   { 
     question: "Quels sont les documents nécessaires pour un déménagement international ?", 
-    answer: "Pour l'UE, un inventaire détaillé et vos justificatifs de changement de domicile suffisent. Pour les pays hors UE (UK, Suisse, Andorre), nous montons un dossier complet incluant les formulaires de douane spécifiques pour obtenir l'exonération des taxes d'importation." 
+    answer: "Préparez un inventaire détaillé et les informations relatives à votre changement de domicile. Les documents et conditions applicables sont à confirmer selon le pays et votre situation."
   },
   { 
     question: "Comment est calculé le prix d'un déménagement en Europe ?", 
@@ -168,6 +168,9 @@ export default function InternationalHubPage() {
                 </p>
                 <p>
                   Chez <strong>Déménagement du Vexin</strong>, nous étudions l’inventaire, les accès et les prestations selon votre destination. Consultez nos conseils pour un projet <Link href="/demenagement-france-italie" className="font-semibold underline underline-offset-4">France–Italie</Link>, <Link href="/demenagement-france-belgique" className="font-semibold underline underline-offset-4">France–Belgique</Link> ou <Link href="/demenagement-france-royaume-uni" className="font-semibold underline underline-offset-4">France–Royaume-Uni</Link>.
+                </p>
+                <p>
+                  Pour un projet vers le <Link href="/demenagement-france-luxembourg" className="font-semibold underline underline-offset-4">Luxembourg</Link>, <Link href="/demenagement-france-monaco" className="font-semibold underline underline-offset-4">Monaco</Link> ou <Link href="/demenagement-france-andorre" className="font-semibold underline underline-offset-4">Andorre</Link>, retrouvez les critères propres aux accès, au trajet et à la préparation de votre devis.
                 </p>
               </div>
               

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -30,6 +29,14 @@ import {
 } from "lucide-react";
 
 
+export const metadata: Metadata = {
+  title: "Déménagement France–Andorre | Devis gratuit",
+  description: "Déménagement entre la France et Andorre : logements, mobilier et transferts professionnels. Anticipez les accès et demandez un devis gratuit.",
+  alternates: {
+    canonical: "https://demenagementduvexin.fr/demenagement-france-andorre",
+  },
+};
+
 const ANDORRA_PARISHES = [
   { name: "Andorre-la-Vieille", desc: "La capitale et son centre commercial et administratif dynamique." },
   { name: "Escaldes-Engordany", desc: "Gestion logistique du pôle thermal et résidentiel moderne." },
@@ -44,7 +51,7 @@ const WHY_US_ITEMS = [
   {
     icon: FileText,
     title: "Ingénierie Douanière",
-    description: "Nous gérons l'intégralité de votre dossier de dédouanement (Franchise de déménagement) pour un passage fluide à la frontière franco-andorrane."
+    description: "Les documents et formalités à prévoir sont étudiés selon votre situation et le trajet."
   },
   {
     icon: Mountain,
@@ -66,7 +73,7 @@ const WHY_US_ITEMS = [
 const FAQS = [
   { 
     question: "Andorre ne fait pas partie de l'UE, quelles sont les conséquences pour mon déménagement ?", 
-    answer: "C'est le point crucial : tout déménagement vers Andorre est considéré comme une exportation. Vous devez fournir un inventaire détaillé chiffré, un justificatif de changement de résidence et le formulaire de douane. Nous gérons pour vous l'intégralité du dossier pour obtenir l'exonération des taxes d'importation (franchise)." 
+    answer: "Préparez un inventaire détaillé et les pièces relatives à votre changement de résidence. Les formalités et les conditions applicables doivent être confirmées auprès des autorités compétentes selon votre situation avant le transport."
   },
   { 
     question: "Comment se déroule le passage à la frontière (Pas de la Case) ?", 
@@ -74,13 +81,36 @@ const FAQS = [
   },
   { 
     question: "Déménagez-vous en hiver malgré la neige ?", 
-    answer: "Oui, nous sommes équipés pour les conditions hivernales pyrénéennes. Nos camions disposent des équipements obligatoires et nos chauffeurs ont l'expérience des cols. Nous surveillons météo et état des routes pour garantir une livraison sécurisée." 
+    answer: "Oui, nous sommes équipés pour les conditions hivernales pyrénéennes. Nos camions disposent des équipements obligatoires et nos chauffeurs ont l'expérience des cols. La météo et l’état des routes doivent être pris en compte pour confirmer le calendrier."
   },
   { 
     question: "Proposez-vous le groupage vers Andorre ?", 
-    answer: "Oui, pour les volumes inférieurs à 15m³, nous organisons des tournées groupées. C'est une solution très économique qui permet de partager les frais de route et de douane, tout en bénéficiant d'un service professionnel." 
+    answer: "Un transport groupé peut être étudié lorsque les volumes et calendriers sont compatibles. Le devis précise les modalités et le coût."
   }
 ];
+
+const serviceStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Déménagement France–Andorre",
+  serviceType: "Service de déménagement international",
+  url: "https://demenagementduvexin.fr/demenagement-france-andorre",
+  areaServed: [
+    { "@type": "Country", name: "France" },
+    { "@type": "Country", name: "Andorre" },
+  ],
+  provider: { "@type": "MovingCompany", name: "Déménagement du Vexin", url: "https://demenagementduvexin.fr/" },
+};
+
+const breadcrumbStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://demenagementduvexin.fr/" },
+    { "@type": "ListItem", position: 2, name: "Déménagement international", item: "https://demenagementduvexin.fr/demenagement-international" },
+    { "@type": "ListItem", position: 3, name: "France–Andorre", item: "https://demenagementduvexin.fr/demenagement-france-andorre" },
+  ],
+};
 
 export default function AndorraPage() {
   const faqStructuredData = {
@@ -95,13 +125,15 @@ export default function AndorraPage() {
 
   return (
     <main className="bg-slate-50 min-h-screen selection:bg-[#00ad9f]/20 selection:text-[#00ad9f]">
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="international-service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
+      <script id="international-breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
       
       {/* --- HERO SECTION --- */}
       <section className="relative min-h-[70vh] flex flex-col justify-center bg-[#0b0f19] text-white pt-32 lg:pt-40 pb-20 overflow-hidden">
         <Image 
-          src="https://images.unsplash.com/photo-1549144511-f099e773c147?q=80&w=1920"
-          alt="Vue des montagnes d'Andorre et de la principauté"
+          src="/images/entete-pages.webp"
+          alt="Déménageur professionnel préparant une intervention"
           fill
           priority
           sizes="100vw"
@@ -114,7 +146,7 @@ export default function AndorraPage() {
           <nav className="flex items-center text-[11px] font-black uppercase tracking-[0.2em] text-white/50 mb-8" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-white transition-colors">Accueil</Link>
             <ChevronRight className="h-3 w-3 mx-3 opacity-50" />
-            <Link href="/services" className="hover:text-white transition-colors">Services</Link>
+            <Link href="/demenagement-international" className="hover:text-white transition-colors">International</Link>
             <ChevronRight className="h-3 w-3 mx-3 opacity-50" />
             <span className="text-[#00ad9f]">France - Andorre</span>
           </nav>
@@ -128,12 +160,12 @@ export default function AndorraPage() {
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1]">
               Votre déménagement <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ad9f] to-teal-200 text-shadow-sm">
-                en Principauté.
+                France–Andorre.
               </span>
             </h1>
             
             <p className="text-lg md:text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl font-light">
-              Mettez le cap vers les Pyrénées en toute sérénité. Profitez d'une expertise douanière pointue et d'une logistique de montagne rodée pour votre installation en Andorre.
+              Notre équipe prépare les déménagements entre la France et Andorre en tenant compte du volume, de la destination, des conditions de trajet et des formalités à vérifier avant le transport.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-5">
@@ -169,8 +201,8 @@ export default function AndorraPage() {
                     <BadgeCheck className="h-8 w-8 text-[#00ad9f]" />
                  </div>
                  <div>
-                   <h3 className="text-xl font-bold text-slate-900 mb-1">Dédouanement Garanti</h3>
-                   <p className="text-slate-500 font-light">Nous préparons chaque document pour vous assurer un passage de frontière sans attente ni taxes imprévues.</p>
+                   <h3 className="text-xl font-bold text-slate-900 mb-1">Préparation des formalités</h3>
+                   <p className="text-slate-500 font-light">Le calendrier tient compte des documents à préparer et des formalités applicables.</p>
                  </div>
               </div>
             </div>
@@ -179,8 +211,8 @@ export default function AndorraPage() {
               <div className="absolute -inset-4 bg-slate-100 rounded-[3rem] rotate-3 transform-gpu -z-10 transition-transform duration-700 group-hover:-rotate-1" />
               <div className="relative aspect-[4/3] rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white bg-slate-100">
                 <Image
-                  src="https://images.unsplash.com/photo-1549144511-f099e773c147?q=80&w=800"
-                  alt="Déménagement en montagne vers l'Andorre"
+                  src="/images/services/demenagement-international.webp"
+                  alt="Préparation d’un déménagement international"
                   fill
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
@@ -283,7 +315,7 @@ export default function AndorraPage() {
                   <div className="p-4 bg-slate-50 border border-slate-100 shadow-sm rounded-2xl text-[#00ad9f] shrink-0"><CheckCircle2 className="h-7 w-7"/></div>
                   <div>
                     <h4 className="text-xl font-bold text-slate-900 mb-2">Inventaires de Douane</h4>
-                    <p className="text-slate-500 font-light leading-relaxed">Réalisation d'inventaires ultra-précis selon les normes andorranes pour garantir une importation en toute conformité légale.</p>
+                    <p className="text-slate-500 font-light leading-relaxed">Préparation d’un inventaire détaillé et confirmation des documents nécessaires avant le départ.</p>
                   </div>
                 </li>
               </ul>
@@ -295,6 +327,17 @@ export default function AndorraPage() {
             </div>
 
           </div>
+        </div>
+      </section>
+
+      <section id="prix-demenagement-international" className="py-16 md:py-24 bg-slate-50">
+        <div className="container mx-auto max-w-4xl px-4 md:px-6 space-y-6">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Quel prix pour un déménagement France–Andorre ?</h2>
+          <p className="text-lg leading-relaxed text-slate-600">À Andorre-la-Vieille, Escaldes-Engordany ou dans une commune d’altitude, décrivez la largeur des voies, les pentes, l’accès au parking et les horaires de livraison. Avant de fixer les dates, les conditions de circulation et la météo doivent être prises en compte.</p>
+          <p className="text-lg leading-relaxed text-slate-600">Le coût dépend de la distance, du volume, de la manutention, des protections et de l’accompagnement administratif prévu. Préparez un inventaire détaillé et faites confirmer les formalités applicables selon votre situation et les biens transportés.</p>
+          <p className="text-slate-600 leading-relaxed">Pour comparer les devis à prestations équivalentes, utilisez notre <Link href="/calculateur-volume" className="font-semibold underline underline-offset-4">calculateur de volume</Link>, consultez les <Link href="/tarif-demenagement" className="font-semibold underline underline-offset-4">critères de tarification</Link> et découvrez nos <Link href="/formules-de-demenagement" className="font-semibold underline underline-offset-4">formules de déménagement</Link>.</p>
+          <p className="text-slate-600 leading-relaxed">Retrouvez notre service de <Link href="/demenagement-international" className="font-semibold underline underline-offset-4">déménagement international</Link> et nos informations pour les trajets <Link href="/demenagement-france-luxembourg" className="font-semibold underline underline-offset-4">France–Luxembourg</Link> et <Link href="/demenagement-france-monaco" className="font-semibold underline underline-offset-4">France–Monaco</Link>. Nous étudions les projets des <Link href="/demenagement-particuliers" className="font-semibold underline underline-offset-4">particuliers</Link> et les <Link href="/demenagement-entreprise-bureau" className="font-semibold underline underline-offset-4">transferts de bureaux</Link>.</p>
+          <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal rounded-full py-3 bg-[#00ad9f] hover:bg-[#009286] text-white"><Link href="/demande-devis">Demander un devis France–Andorre <ArrowRight className="ml-2 h-4 w-4 shrink-0" /></Link></Button>
         </div>
       </section>
 

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -30,6 +29,14 @@ import {
 } from "lucide-react";
 
 
+export const metadata: Metadata = {
+  title: "Déménagement France–Monaco | Devis gratuit",
+  description: "Déménagement entre la France et Monaco : résidences, immeubles en hauteur et mobilier fragile. Décrivez vos accès et demandez un devis gratuit.",
+  alternates: {
+    canonical: "https://demenagementduvexin.fr/demenagement-france-monaco",
+  },
+};
+
 const MONACO_DISTRICTS = [
   { name: "Monte-Carlo", desc: "Le cœur battant, ses résidences de luxe et ses accès prestigieux." },
   { name: "Fontvieille", desc: "Gestion logistique du quartier d'affaires et résidentiel sur la mer." },
@@ -53,7 +60,7 @@ const WHY_US_ITEMS = [
   {
     icon: Navigation,
     title: "Maîtrise de la Voirie",
-    description: "Nous gérons en direct avec la Direction de l'Aménagement Urbain les arrêtés de stationnement et les autorisations de levage."
+    description: "Les conditions de stationnement et de levage sont étudiées avec les intervenants concernés."
   },
   {
     icon: Gem,
@@ -65,21 +72,44 @@ const WHY_US_ITEMS = [
 const FAQS = [
   { 
     question: "Comment gérez-vous le stationnement très complexe à Monaco ?", 
-    answer: "À Monaco, le stationnement est un défi majeur. Nous déposons les demandes d'autorisation auprès de la Sûreté Publique et de la voirie au minimum 3 semaines avant l'intervention. Nous balisons l'emplacement pour garantir que le camion puisse stationner au plus proche de votre entrée, souvent dès l'aube." 
+    answer: "Les modalités de stationnement, de chargement et de réservation doivent être vérifiées auprès des autorités et du gestionnaire de l’immeuble. Les démarches et leur prise en charge sont précisées avant le déménagement."
   },
   { 
     question: "Déménagez-vous dans les étages élevés des tours ?", 
-    answer: "C'est l'une de nos spécialités. Nous coordonnons l'utilisation des ascenseurs de service avec les conciergeries et, si nécessaire, nous installons des monte-meubles capables d'atteindre des hauteurs importantes, tout en protégeant scrupuleusement les parties communes." 
+    answer: "C'est l'une de nos spécialités. Nous coordonnons l'utilisation des ascenseurs de service avec les conciergeries et, si nécessaire, nous installons des monte-meubles capables d'atteindre des hauteurs importantes, tout en protégeant scrupuleusement les parties communes."
   },
   { 
     question: "Quelles sont les formalités douanières pour Monaco ?", 
-    answer: "Bien que Monaco ne soit pas dans l'UE, il existe une union douanière avec la France. Il n'y a donc pas de droits de douane pour un déménagement de résidence principale. Il nous faudra cependant établir un inventaire détaillé et vous demander vos justificatifs de changement de domicile pour les contrôles de police frontaliers." 
+    answer: "Préparez un inventaire des biens et les informations relatives à votre changement de résidence. Les documents et formalités applicables doivent être confirmés auprès des autorités compétentes selon votre situation."
   },
   { 
     question: "Proposez-vous un service de déballage complet ?", 
-    answer: "Oui, notre formule 'Prestige' est la plus plébiscitée vers Monaco. Elle inclut l'emballage complet du fragile et des livres, ainsi que le déballage et la remise en place de votre intérieur selon vos souhaits pour un emménagement sans aucun effort." 
+    answer: "Oui, notre formule 'Prestige' est la plus plébiscitée vers Monaco. Elle inclut l'emballage complet du fragile et des livres, ainsi que le déballage et la remise en place de votre intérieur selon vos souhaits pour un emménagement sans aucun effort."
   }
 ];
+
+const serviceStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Déménagement France–Monaco",
+  serviceType: "Service de déménagement international",
+  url: "https://demenagementduvexin.fr/demenagement-france-monaco",
+  areaServed: [
+    { "@type": "Country", name: "France" },
+    { "@type": "Country", name: "Monaco" },
+  ],
+  provider: { "@type": "MovingCompany", name: "Déménagement du Vexin", url: "https://demenagementduvexin.fr/" },
+};
+
+const breadcrumbStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://demenagementduvexin.fr/" },
+    { "@type": "ListItem", position: 2, name: "Déménagement international", item: "https://demenagementduvexin.fr/demenagement-international" },
+    { "@type": "ListItem", position: 3, name: "France–Monaco", item: "https://demenagementduvexin.fr/demenagement-france-monaco" },
+  ],
+};
 
 export default function MonacoPage() {
   const faqStructuredData = {
@@ -94,7 +124,9 @@ export default function MonacoPage() {
 
   return (
     <main className="bg-slate-50 min-h-screen selection:bg-[#00ad9f]/20 selection:text-[#00ad9f]">
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="international-service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
+      <script id="international-breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
       
       {/* --- HERO SECTION --- */}
       <section className="relative min-h-[70vh] flex flex-col justify-center bg-[#0b0f19] text-white pt-32 lg:pt-40 pb-20 overflow-hidden">
@@ -113,7 +145,7 @@ export default function MonacoPage() {
           <nav className="flex items-center text-[11px] font-black uppercase tracking-[0.2em] text-white/50 mb-8" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-white transition-colors">Accueil</Link>
             <ChevronRight className="h-3 w-3 mx-3 opacity-50" />
-            <Link href="/services" className="hover:text-white transition-colors">Services</Link>
+            <Link href="/demenagement-international" className="hover:text-white transition-colors">International</Link>
             <ChevronRight className="h-3 w-3 mx-3 opacity-50" />
             <span className="text-[#00ad9f]">France - Monaco</span>
           </nav>
@@ -127,12 +159,12 @@ export default function MonacoPage() {
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1]">
               Votre déménagement <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ad9f] to-teal-200 text-shadow-sm">
-                sur le Rocher.
+                France–Monaco.
               </span>
             </h1>
             
             <p className="text-lg md:text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl font-light">
-              Une logistique adaptée à votre installation en Principauté, avec une attention particulière aux accès, aux monte-charges et au mobilier fragile.
+              Déménagement du Vexin étudie les départs et les arrivées entre la France et Monaco. Nous préparons le transport et les moyens de manutention selon les accès, l’inventaire et les contraintes du bâtiment.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-5">
@@ -294,6 +326,17 @@ export default function MonacoPage() {
             </div>
 
           </div>
+        </div>
+      </section>
+
+      <section id="prix-demenagement-international" className="py-16 md:py-24 bg-slate-50">
+        <div className="container mx-auto max-w-4xl px-4 md:px-6 space-y-6">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Quel prix pour un déménagement France–Monaco ?</h2>
+          <p className="text-lg leading-relaxed text-slate-600">Pour une résidence à Monte-Carlo, Fontvieille ou au Larvotto, renseignez la hauteur de passage du véhicule, les dimensions du monte-charge, les créneaux de livraison et les consignes du gestionnaire. Indiquez la distance entre l’emplacement possible du camion et l’entrée.</p>
+          <p className="text-lg leading-relaxed text-slate-600">Listez à part les tableaux, miroirs, meubles anciens et objets volumineux, avec leurs dimensions et particularités. Le devis précise le trajet, les protections et l’éventuel matériel de levage, dont la faisabilité dépend de l’adresse et des autorisations nécessaires.</p>
+          <p className="text-slate-600 leading-relaxed">Pour comparer les devis à prestations équivalentes, utilisez notre <Link href="/calculateur-volume" className="font-semibold underline underline-offset-4">calculateur de volume</Link>, consultez les <Link href="/tarif-demenagement" className="font-semibold underline underline-offset-4">critères de tarification</Link> et découvrez nos <Link href="/formules-de-demenagement" className="font-semibold underline underline-offset-4">formules de déménagement</Link>.</p>
+          <p className="text-slate-600 leading-relaxed">Retrouvez notre service de <Link href="/demenagement-international" className="font-semibold underline underline-offset-4">déménagement international</Link> et nos informations pour les trajets <Link href="/demenagement-france-luxembourg" className="font-semibold underline underline-offset-4">France–Luxembourg</Link> et <Link href="/demenagement-france-andorre" className="font-semibold underline underline-offset-4">France–Andorre</Link>. Nous étudions les projets des <Link href="/demenagement-particuliers" className="font-semibold underline underline-offset-4">particuliers</Link> et les <Link href="/demenagement-entreprise-bureau" className="font-semibold underline underline-offset-4">transferts de bureaux</Link>.</p>
+          <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal rounded-full py-3 bg-[#00ad9f] hover:bg-[#009286] text-white"><Link href="/demande-devis">Demander un devis France–Monaco <ArrowRight className="ml-2 h-4 w-4 shrink-0" /></Link></Button>
         </div>
       </section>
 

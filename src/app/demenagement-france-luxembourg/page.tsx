@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -30,11 +29,11 @@ import {
 
 // --- SEO METADATA ---
 export const metadata: Metadata = {
-  title: "Déménagement France → Luxembourg | Devis Gratuit & Sécurisé",
-  description: "Déménageur expert sur l'axe France-Luxembourg. Liaisons régulières, groupage et transfert de bureaux (Kirchberg). Devis gratuit personnalisé.",
+  title: "Déménagement France–Luxembourg | Devis gratuit",
+  description: "Déménagement entre la France et le Luxembourg : particuliers, expatriés et bureaux. Préparez votre inventaire et demandez un devis personnalisé.",
   alternates: {
     canonical: "https://demenagementduvexin.fr/demenagement-france-luxembourg",
-  }
+  },
 };
 
 
@@ -53,7 +52,7 @@ const WHY_US_ITEMS = [
   {
     icon: Route,
     title: "Liaison A4 / A31",
-    description: "Nous assurons des navettes régulières entre l'Île-de-France et le Grand-Duché, garantissant des délais courts et extrêmement fiables."
+    description: "Le trajet entre l’Île-de-France et le Luxembourg est étudié selon les deux adresses et les créneaux disponibles."
   },
   {
     icon: Building2,
@@ -63,12 +62,12 @@ const WHY_US_ITEMS = [
   {
     icon: Scale,
     title: "Groupage Économique",
-    description: "Optimisez vos coûts en mutualisant le transport avec d'autres clients pour vos volumes compris entre 5 et 15m³."
+    description: "Une mutualisation du trajet peut être étudiée lorsque les volumes, dates et destinations sont compatibles."
   },
   {
     icon: ShieldCheck,
     title: "Sécurité & Assurance",
-    description: "Une protection juridique et financière totale via notre assurance Ad Valorem incluse pour vos biens durant le transit."
+    description: "Les protections et conditions de couverture des biens sont précisées dans la proposition."
   }
 ];
 
@@ -79,17 +78,40 @@ const FAQS = [
   },
   { 
     question: "Gérez-vous le stationnement à Luxembourg-Ville ?", 
-    answer: "Absolument. Le stationnement est très réglementé au Luxembourg. Nous nous chargeons de déposer les demandes d'autorisation auprès du Service de la Circulation de la Ville de Luxembourg (ou des communes concernées) au moins 10 jours à l'avance pour réserver l'espace nécessaire au camion." 
+    answer: "Les règles, délais et démarches de stationnement sont à confirmer auprès de la commune concernée. Leur prise en charge est précisée au devis."
   },
   { 
     question: "Proposez-vous des services pour les transferts de bureaux ?", 
-    answer: "Oui, le Luxembourg étant un centre financier majeur, nous accompagnons de nombreuses entreprises pour des transferts de bureaux, d'archives et de parcs informatiques, avec une planification optimisée le week-end pour éviter toute interruption d'activité." 
+    answer: "Nous étudions les transferts de bureaux, d’archives et de matériel informatique selon les créneaux et les besoins de l’entreprise."
   },
   { 
     question: "Comment sont protégés mes meubles fragiles ?", 
-    answer: "Pour les trajets internationaux, nous utilisons un emballage renforcé. Vos meubles sont systématiquement protégés sous couvertures de déménagement de fort grammage, et nous proposons du bullkraft ou des caisses en bois sur-mesure pour vos œuvres d'art ou pièces les plus précieuses." 
+    answer: "Pour les trajets internationaux, nous utilisons un emballage renforcé. Vos meubles sont systématiquement protégés sous couvertures de déménagement de fort grammage, et nous proposons du bullkraft ou des caisses en bois sur-mesure pour vos œuvres d'art ou pièces les plus précieuses."
   }
 ];
+
+const serviceStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Déménagement France–Luxembourg",
+  serviceType: "Service de déménagement international",
+  url: "https://demenagementduvexin.fr/demenagement-france-luxembourg",
+  areaServed: [
+    { "@type": "Country", name: "France" },
+    { "@type": "Country", name: "Luxembourg" },
+  ],
+  provider: { "@type": "MovingCompany", name: "Déménagement du Vexin", url: "https://demenagementduvexin.fr/" },
+};
+
+const breadcrumbStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://demenagementduvexin.fr/" },
+    { "@type": "ListItem", position: 2, name: "Déménagement international", item: "https://demenagementduvexin.fr/demenagement-international" },
+    { "@type": "ListItem", position: 3, name: "France–Luxembourg", item: "https://demenagementduvexin.fr/demenagement-france-luxembourg" },
+  ],
+};
 
 export default function LuxembourgPage() {
   const faqStructuredData = {
@@ -104,7 +126,9 @@ export default function LuxembourgPage() {
 
   return (
     <main className="bg-slate-50 min-h-screen selection:bg-[#00ad9f]/20 selection:text-[#00ad9f]">
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="international-service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
+      <script id="international-breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
       
       {/* --- HERO SECTION --- */}
       <section className="relative min-h-[70vh] flex flex-col justify-center bg-[#0b0f19] text-white pt-32 lg:pt-40 pb-20 overflow-hidden">
@@ -124,7 +148,7 @@ export default function LuxembourgPage() {
           <nav className="flex items-center text-[11px] font-black uppercase tracking-[0.2em] text-white/50 mb-8" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-white transition-colors">Accueil</Link>
             <ChevronRight className="h-3 w-3 mx-3 opacity-50" />
-            <Link href="/services" className="hover:text-white transition-colors">International</Link>
+            <Link href="/demenagement-international" className="hover:text-white transition-colors">International</Link>
             <ChevronRight className="h-3 w-3 mx-3 opacity-50" />
             <span className="text-[#00ad9f]">France - Luxembourg</span>
           </nav>
@@ -138,12 +162,12 @@ export default function LuxembourgPage() {
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1]">
               Votre déménagement <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ad9f] to-teal-200 text-shadow-sm">
-                vers le Grand-Duché.
+                France–Luxembourg.
               </span>
             </h1>
             
             <p className="text-lg md:text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl font-light">
-              Mettez le cap vers le Luxembourg en toute sérénité. De la France vers Luxembourg-Ville, Esch ou le Nord, profitez d'une logistique rodée et d'un service premium sécurisé.
+              Déménagement du Vexin prépare les départs et les arrivées entre la France et le Luxembourg. Le devis tient compte du volume, des accès aux deux adresses, du trajet et des prestations souhaitées.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-5">
@@ -305,6 +329,17 @@ export default function LuxembourgPage() {
             </div>
 
           </div>
+        </div>
+      </section>
+
+      <section id="prix-demenagement-international" className="py-16 md:py-24 bg-slate-50">
+        <div className="container mx-auto max-w-4xl px-4 md:px-6 space-y-6">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Quel prix pour un déménagement France–Luxembourg ?</h2>
+          <p className="text-lg leading-relaxed text-slate-600">Pour un logement à Luxembourg-Ville, Esch-sur-Alzette ou une autre commune, indiquez l’étage, la taille de l’ascenseur, les accès au parking et la distance de portage. Vérifiez les conditions de stationnement et les horaires de livraison propres à chaque adresse.</p>
+          <p className="text-lg leading-relaxed text-slate-600">Pour un transfert de bureaux à Kirchberg ou ailleurs, listez les postes informatiques, les archives et le mobilier. Le prix dépend notamment du volume, du kilométrage, du niveau d’emballage et de la manutention. Les dates et éventuelles possibilités de groupage sont précisées au devis.</p>
+          <p className="text-slate-600 leading-relaxed">Pour comparer les devis à prestations équivalentes, utilisez notre <Link href="/calculateur-volume" className="font-semibold underline underline-offset-4">calculateur de volume</Link>, consultez les <Link href="/tarif-demenagement" className="font-semibold underline underline-offset-4">critères de tarification</Link> et découvrez nos <Link href="/formules-de-demenagement" className="font-semibold underline underline-offset-4">formules de déménagement</Link>.</p>
+          <p className="text-slate-600 leading-relaxed">Retrouvez notre service de <Link href="/demenagement-international" className="font-semibold underline underline-offset-4">déménagement international</Link> et nos informations pour les trajets <Link href="/demenagement-france-monaco" className="font-semibold underline underline-offset-4">France–Monaco</Link> et <Link href="/demenagement-france-andorre" className="font-semibold underline underline-offset-4">France–Andorre</Link>. Nous étudions les projets des <Link href="/demenagement-particuliers" className="font-semibold underline underline-offset-4">particuliers</Link> et les <Link href="/demenagement-entreprise-bureau" className="font-semibold underline underline-offset-4">transferts de bureaux</Link>.</p>
+          <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal rounded-full py-3 bg-[#00ad9f] hover:bg-[#009286] text-white"><Link href="/demande-devis">Demander un devis France–Luxembourg <ArrowRight className="ml-2 h-4 w-4 shrink-0" /></Link></Button>
         </div>
       </section>
 
