@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -27,8 +26,8 @@ import {
 
 // --- SEO METADATA ---
 export const metadata: Metadata = {
-  title: "Déménagement Issy-les-Moulineaux (92) | Expert Local & Devis Gratuit",
-  description: "Déménageur de confiance à Issy-les-Moulineaux (92130). Spécialiste des transferts de bureaux (médias/tech) et des éco-quartiers. Devis gratuit personnalisé.",
+  title: "Déménageur Issy-les-Moulineaux (92130) | Devis gratuit",
+  description: "Déménagement à Issy-les-Moulineaux : résidences, maisons et transferts de bureaux. Décrivez vos accès et demandez un devis gratuit.",
   alternates: {
     canonical: "https://demenagementduvexin.fr/demenagement-issy-les-moulineaux-92130",
   }
@@ -61,19 +60,19 @@ const WHY_US_ITEMS = [
 const FAQS = [
   { 
     question: "Comment organisez-vous un déménagement au Fort d'Issy ?", 
-    answer: "Ces éco-quartiers modernes ont des règles de circulation et de stationnement strictes. Nous coordonnons l'intervention en amont avec les syndics ou gestionnaires pour réserver les accès logistiques et optimiser l'utilisation des monte-charges." 
+    answer: "Ces éco-quartiers modernes ont des règles de circulation et de stationnement strictes. Nous coordonnons l'intervention en amont avec les syndics ou gestionnaires pour réserver les accès logistiques et optimiser l'utilisation des monte-charges."
   },
   { 
     question: "Proposez-vous des services de transfert informatique ?", 
-    answer: "Oui, c'est notre spécialité pour les entreprises isséennes. Nous utilisons des emballages antistatiques, des bacs de transport sécurisés et du personnel formé à la manipulation de serveurs et postes de travail." 
+    answer: "Nous étudions le transfert de postes de travail et d’équipements informatiques selon leur inventaire, leur fragilité et les conditions de manutention."
   },
   { 
     question: "Le stationnement est-il complexe à Issy-les-Moulineaux ?", 
-    answer: "La ville est dense. Nous incluons systématiquement la demande d'arrêté municipal dans nos prestations pour bloquer les places nécessaires au pied de votre immeuble, évitant ainsi tout retard logistique." 
+    answer: "La ville est dense. Les conditions et délais d’autorisation de stationnement doivent être confirmés auprès de la commune, et la prise en charge précisée au devis."
   },
   { 
     question: "Peut-on utiliser un monte-meubles sur les berges de Seine ?", 
-    answer: "Absolument. Nous déployons des monte-meubles auto-portés adaptés aux balcons des résidences des quais de Seine, ce qui permet de sécuriser la manutention des objets lourds tout en protégeant les parties communes." 
+    answer: "Un monte-meubles peut être étudié selon les ouvertures, l’espace disponible et les autorisations nécessaires."
   }
 ];
 
@@ -87,16 +86,38 @@ const faqStructuredData = {
   }))
 };
 
+const serviceStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Déménagement à Issy-les-Moulineaux",
+  serviceType: "Service de déménagement",
+  url: "https://demenagementduvexin.fr/demenagement-issy-les-moulineaux-92130",
+  areaServed: { "@type": "City", name: "Issy-les-Moulineaux" },
+  provider: { "@type": "MovingCompany", name: "Déménagement du Vexin", url: "https://demenagementduvexin.fr/" },
+};
+
+const breadcrumbStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://demenagementduvexin.fr/" },
+    { "@type": "ListItem", position: 2, name: "Hauts-de-Seine (92)", item: "https://demenagementduvexin.fr/demenagement-hauts-de-seine-92" },
+    { "@type": "ListItem", position: 3, name: "Issy-les-Moulineaux", item: "https://demenagementduvexin.fr/demenagement-issy-les-moulineaux-92130" },
+  ],
+};
+
 export default function IssyLesMoulineauxPage() {
   return (
     <main className="bg-slate-50 min-h-screen selection:bg-[#00ad9f]/20 selection:text-[#00ad9f]">
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="city-service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
+      <script id="city-breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
       
       {/* --- HERO SECTION --- */}
       <section className="relative min-h-[60vh] flex flex-col justify-center bg-[#0b0f19] text-white pt-24 pb-16 overflow-hidden">
         <Image 
-          src="https://picsum.photos/seed/issy-les-moulineaux/1920/1080"
-          alt="Skyline moderne d'Issy-les-Moulineaux"
+          src="/images/entete-pages.webp"
+          alt="Déménageur professionnel préparant une intervention"
           fill
           priority
           sizes="100vw"
@@ -108,7 +129,7 @@ export default function IssyLesMoulineauxPage() {
           <nav className="flex items-center text-xs font-medium text-slate-400 mb-8" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-white transition-colors">Accueil</Link>
             <ChevronRight className="h-3 w-3 mx-2" />
-            <Link href="/zones-intervention" className="hover:text-white transition-colors">Hauts-de-Seine (92)</Link>
+            <Link href="/demenagement-hauts-de-seine-92" className="hover:text-white transition-colors">Hauts-de-Seine (92)</Link>
             <ChevronRight className="h-3 w-3 mx-2" />
             <span className="text-white">Issy-les-Moulineaux</span>
           </nav>
@@ -120,14 +141,14 @@ export default function IssyLesMoulineauxPage() {
             </div>
             
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-[1.1]">
-              Déménager à <br className="hidden sm:block" />
+              Votre déménageur <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ad9f] to-teal-200">
-                Issy-les-Moulineaux.
+                à Issy-les-Moulineaux (92130).
               </span>
             </h1>
             
             <p className="text-lg md:text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl font-light">
-              La solution logistique de référence pour les éco-quartiers et les pôles médias d'Issy (92130). Performance, sécurité et expertise technologique.
+              Déménagement du Vexin organise les déménagements à Issy-les-Moulineaux pour les particuliers et les entreprises. La prestation est déterminée selon les accès, l’inventaire, la distance et les contraintes horaires.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4">
@@ -170,8 +191,8 @@ export default function IssyLesMoulineauxPage() {
               <div className="absolute -inset-4 bg-slate-100 rounded-[3rem] rotate-3 transform-gpu -z-10 transition-transform duration-700 hover:rotate-6" />
               <div className="relative aspect-[4/3] rounded-[2rem] overflow-hidden shadow-2xl border border-slate-100">
                 <Image
-                  src="https://picsum.photos/seed/issy-move-pro/800/600"
-                  alt="Équipe de déménagement professionnelle en intervention à Issy"
+                  src="/images/accueil/equipe-demenagement-du-vexin.webp"
+                  alt="Équipe de Déménagement du Vexin"
                   fill
                   className="object-cover"
                 />
@@ -216,8 +237,8 @@ export default function IssyLesMoulineauxPage() {
               <div className="absolute inset-0 bg-[#00ad9f] transform -translate-x-4 translate-y-4 rounded-[2rem] opacity-10 -z-10" />
               <div className="relative aspect-[4/3] rounded-[2rem] overflow-hidden shadow-xl border border-slate-100">
                 <Image
-                  src="https://picsum.photos/seed/issy-packing/800/600"
-                  alt="Déménageur protégeant du matériel informatique à Issy"
+                  src="/images/services/emballage-demenagement.webp"
+                  alt="Emballage de matériel pour un déménagement"
                   fill
                   className="object-cover"
                 />
@@ -259,6 +280,17 @@ export default function IssyLesMoulineauxPage() {
             </div>
 
           </div>
+        </div>
+      </section>
+
+      <section id="prix-demenagement-local" className="py-16 md:py-24 bg-slate-50">
+        <div className="container mx-auto max-w-4xl px-4 md:px-6 space-y-6">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Quel prix pour un déménagement à Issy-les-Moulineaux ?</h2>
+          <p className="text-lg leading-relaxed text-slate-600">Au Fort d’Issy et dans les résidences récentes, vérifiez les modalités d’accès aux parkings, la hauteur limite des véhicules et la réservation éventuelle de l’ascenseur. Sur les quais, précisez la distance entre l’entrée et l’emplacement possible du camion.</p>
+          <p className="text-lg leading-relaxed text-slate-600">Pour un transfert professionnel dans les quartiers tertiaires, détaillez le matériel informatique, les postes de travail, les archives et les créneaux de remise en service. Les équipements sensibles nécessitent une étude préalable des protections et de la manutention.</p>
+          <p className="text-slate-600 leading-relaxed">Le prix dépend du volume, de la distance, des accès et des prestations retenues. Utilisez notre <Link href="/calculateur-volume" className="font-semibold underline underline-offset-4">calculateur de volume</Link>, consultez les <Link href="/tarif-demenagement" className="font-semibold underline underline-offset-4">critères de tarification</Link> et comparez les <Link href="/formules-de-demenagement" className="font-semibold underline underline-offset-4">formules de déménagement</Link> sur la base du même inventaire.</p>
+          <p className="text-slate-600 leading-relaxed">Pour un déménagement entre communes, retrouvez nos pages dédiées à <Link href="/demenagement-clichy-92110" className="font-semibold underline underline-offset-4">Clichy</Link> et <Link href="/demenagement-asnieres-sur-seine-92600" className="font-semibold underline underline-offset-4">Asnières-sur-Seine</Link> et notre <Link href="/demenagement-hauts-de-seine-92" className="font-semibold underline underline-offset-4">zone d’intervention dans les Hauts-de-Seine</Link>. Nos services couvrent le <Link href="/demenagement-particuliers" className="font-semibold underline underline-offset-4">déménagement de particuliers</Link> et le <Link href="/demenagement-entreprise-bureau" className="font-semibold underline underline-offset-4">transfert de bureaux</Link>.</p>
+          <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal rounded-full py-3 bg-[#00ad9f] hover:bg-[#009286] text-white"><Link href="/demande-devis">Demander un devis gratuit à Issy-les-Moulineaux <ArrowRight className="ml-2 h-4 w-4 shrink-0" /></Link></Button>
         </div>
       </section>
 

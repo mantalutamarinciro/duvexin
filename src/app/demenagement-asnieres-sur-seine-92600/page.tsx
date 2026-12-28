@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -25,8 +24,8 @@ import {
 
 // --- SEO METADATA ---
 export const metadata: Metadata = {
-  title: "Déménagement Asnières-sur-Seine (92) | Expert Local & Devis Gratuit",
-  description: "Déménageur de confiance à Asnières (92600). Spécialiste des quais de Seine et du centre-ville. Logistique adaptée et devis gratuit personnalisé.",
+  title: "Déménageur Asnières-sur-Seine (92600) | Devis gratuit",
+  description: "Déménagement à Asnières-sur-Seine : appartements, maisons et petits volumes. Anticipez les accès et obtenez votre devis gratuit.",
   alternates: {
     canonical: "https://demenagementduvexin.fr/demenagement-asnieres-sur-seine-92600",
   }
@@ -57,8 +56,8 @@ const WHY_US_ITEMS = [
 ];
 
 const FAQS = [
-  { question: "Comment se passe un déménagement dans une rue étroite à Asnières ?", answer: "Nous réalisons une étude d'accès précise en amont. Nous choisissons le véhicule le plus adapté (camionnette ou petit porteur) pour ne pas bloquer la circulation. La réservation de stationnement est gérée par nos soins pour garantir notre emplacement." },
-  { question: "Déménager près des quais de Seine pose-t-il un problème ?", answer: "Non, c'est un secteur que nous pratiquons quotidiennement. Nous planifions les interventions en dehors des heures de pointe et sécurisons la zone de chargement pour assurer une protection maximale de vos biens et de vos voisins." },
+  { question: "Comment se passe un déménagement dans une rue étroite à Asnières ?", answer: "Nous réalisons une étude d'accès précise en amont. Nous choisissons le véhicule le plus adapté (camionnette ou petit porteur) pour ne pas bloquer la circulation. Les démarches et les délais de stationnement sont précisés lors de la préparation du devis." },
+  { question: "Déménager près des quais de Seine pose-t-il un problème ?", answer: "Les conditions de circulation et de chargement varient selon le quai et le bâtiment. Nous planifions les interventions en dehors des heures de pointe et sécurisons la zone de chargement pour assurer une protection maximale de vos biens et de vos voisins." },
   { question: "Proposez-vous des formules pour les petits volumes ?", answer: "Oui. Pour un studio ou un T2, nous étudions une formule adaptée au volume, aux accès et à la souplesse des dates. Le devis précise les prestations retenues et les conditions de transport." },
   { question: "Comment sont protégés mes meubles ?", answer: "Chaque meuble est emballé sous couvertures de déménagement épaisses. Pour le fragile (canapés, matelas), nous utilisons des housses spécifiques. La vaisselle et les objets précieux bénéficient de cartons renforcés et de calage (bullkraft)." }
 ];
@@ -73,10 +72,32 @@ const faqStructuredData = {
   }))
 };
 
+const serviceStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Déménagement à Asnières-sur-Seine",
+  serviceType: "Service de déménagement",
+  url: "https://demenagementduvexin.fr/demenagement-asnieres-sur-seine-92600",
+  areaServed: { "@type": "City", name: "Asnières-sur-Seine" },
+  provider: { "@type": "MovingCompany", name: "Déménagement du Vexin", url: "https://demenagementduvexin.fr/" },
+};
+
+const breadcrumbStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://demenagementduvexin.fr/" },
+    { "@type": "ListItem", position: 2, name: "Hauts-de-Seine (92)", item: "https://demenagementduvexin.fr/demenagement-hauts-de-seine-92" },
+    { "@type": "ListItem", position: 3, name: "Asnières-sur-Seine", item: "https://demenagementduvexin.fr/demenagement-asnieres-sur-seine-92600" },
+  ],
+};
+
 export default function AsnieresPage() {
   return (
     <main className="bg-slate-50 min-h-screen selection:bg-[#00ad9f]/20 selection:text-[#00ad9f]">
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="city-service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
+      <script id="city-breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
       
       {/* --- HERO SECTION --- */}
       <section className="relative min-h-[70vh] flex flex-col justify-center bg-[#0b0f19] text-white pt-32 lg:pt-40 pb-20 overflow-hidden">
@@ -108,14 +129,14 @@ export default function AsnieresPage() {
             </div>
             
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1]">
-              Votre déménagement <br className="hidden sm:block" />
+              Votre déménageur <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ad9f] to-teal-200">
-                à Asnières-sur-Seine.
+                à Asnières-sur-Seine (92600).
               </span>
             </h1>
             
             <p className="text-lg md:text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl font-light">
-              La solution logistique de confiance pour les résidents et entreprises d'Asnières. Maîtrise totale des accès en centre-ville et sur les quais de Seine.
+              Notre équipe prépare votre déménagement à Asnières-sur-Seine, des résidences proches de la gare aux logements en bord de Seine. Chaque devis tient compte de l’inventaire, des accès et de la formule choisie.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-5">
@@ -250,6 +271,17 @@ export default function AsnieresPage() {
             </div>
 
           </div>
+        </div>
+      </section>
+
+      <section id="prix-demenagement-local" className="py-16 md:py-24 bg-slate-50">
+        <div className="container mx-auto max-w-4xl px-4 md:px-6 space-y-6">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Quel prix pour un déménagement à Asnières-sur-Seine ?</h2>
+          <p className="text-lg leading-relaxed text-slate-600">Dans les immeubles anciens proches de la gare, mesurez la cage d’escalier, les paliers et la taille de l’ascenseur. Pour une résidence en bord de Seine ou près du quartier des Grésillons, vérifiez l’accès des véhicules et les horaires de livraison.</p>
+          <p className="text-lg leading-relaxed text-slate-600">Pour un studio, renseignez le volume de cartons et le mobilier à transporter. Pour une maison, incluez les dépendances et le mobilier extérieur. Les besoins de démontage et l’éventuel monte-meubles sont définis après examen des accès.</p>
+          <p className="text-slate-600 leading-relaxed">Le prix dépend du volume, de la distance, des accès et des prestations retenues. Utilisez notre <Link href="/calculateur-volume" className="font-semibold underline underline-offset-4">calculateur de volume</Link>, consultez les <Link href="/tarif-demenagement" className="font-semibold underline underline-offset-4">critères de tarification</Link> et comparez les <Link href="/formules-de-demenagement" className="font-semibold underline underline-offset-4">formules de déménagement</Link> sur la base du même inventaire.</p>
+          <p className="text-slate-600 leading-relaxed">Pour un déménagement entre communes, retrouvez nos pages dédiées à <Link href="/demenagement-clichy-92110" className="font-semibold underline underline-offset-4">Clichy</Link> et <Link href="/demenagement-issy-les-moulineaux-92130" className="font-semibold underline underline-offset-4">Issy-les-Moulineaux</Link> et notre <Link href="/demenagement-hauts-de-seine-92" className="font-semibold underline underline-offset-4">zone d’intervention dans les Hauts-de-Seine</Link>. Nos services couvrent le <Link href="/demenagement-particuliers" className="font-semibold underline underline-offset-4">déménagement de particuliers</Link> et le <Link href="/demenagement-entreprise-bureau" className="font-semibold underline underline-offset-4">transfert de bureaux</Link>.</p>
+          <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal rounded-full py-3 bg-[#00ad9f] hover:bg-[#009286] text-white"><Link href="/demande-devis">Demander un devis gratuit à Asnières-sur-Seine <ArrowRight className="ml-2 h-4 w-4 shrink-0" /></Link></Button>
         </div>
       </section>
 

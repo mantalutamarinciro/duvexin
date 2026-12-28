@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -26,8 +25,8 @@ import {
 
 // --- SEO METADATA ---
 export const metadata: Metadata = {
-  title: "Déménagement Clichy (92) | Particuliers & Bureaux | Devis Gratuit",
-  description: "Déménageur de confiance à Clichy (92110). Spécialiste des accès urbains denses, bords de Seine et transferts de sièges sociaux. Devis gratuit personnalisé.",
+  title: "Déménageur Clichy (92110) | Devis gratuit",
+  description: "Déménagement à Clichy : appartements, bureaux et accès urbains. Préparez votre inventaire et demandez un devis gratuit adapté.",
   alternates: {
     canonical: "https://demenagementduvexin.fr/demenagement-clichy-92110",
   }
@@ -48,7 +47,7 @@ const WHY_US_ITEMS = [
   {
     icon: Briefcase,
     title: "Pôle Tertiaire",
-    description: "Spécialistes reconnus des transferts de sièges sociaux et de bureaux pour les nombreuses entreprises clichoises en plein développement."
+    description: "Préparation des transferts de bureaux selon l’inventaire, les accès et les créneaux disponibles."
   },
   {
     icon: ShieldCheck,
@@ -60,19 +59,19 @@ const WHY_US_ITEMS = [
 const FAQS = [
   { 
     question: "Le stationnement est-il complexe pour déménager à Clichy ?", 
-    answer: "Clichy est une ville à très forte densité. C'est pourquoi nous prenons en charge la demande d'arrêté municipal pour réserver l'emplacement exact de notre camion. Cela évite les blocages de rue et garantit une manutention au plus près de votre porte pour un gain de temps maximal et un stress minimal." 
+    answer: "Clichy est une ville à très forte densité. C'est pourquoi nous prenons en charge la demande d'arrêté municipal pour réserver l'emplacement exact de notre camion. Les conditions de réservation, délais et responsabilités sont à confirmer avant l’intervention."
   },
   { 
     question: "Gérez-vous les transferts de bureaux d'entreprises ?", 
-    answer: "Oui, c'est l'un de nos grands points forts. Clichy accueille de nombreux groupes internationaux. Nous proposons des transferts clé en main : inventaire, étiquetage, emballage informatique sécurisé, transfert d'archives confidentielles et remise en place selon vos plans (space planning)." 
+    answer: "Oui, c'est l'un de nos grands points forts. Clichy accueille de nombreux groupes internationaux. Nous proposons des transferts clé en main : inventaire, étiquetage, emballage informatique sécurisé, transfert d'archives confidentielles et remise en place selon vos plans (space planning)."
   },
   { 
     question: "Peut-on utiliser un monte-meubles dans les rues étroites ?", 
-    answer: "C'est notre spécialité. Lors de la visite technique préalable, nous vérifions avec précision le passage pour nos échelles ou monte-meubles autoportés. Cet équipement permet de contourner des cages d'escalier trop exiguës et de sécuriser la descente de vos meubles volumineux (canapés, pianos)." 
+    answer: "C'est notre spécialité. Lors de la visite technique préalable, nous vérifions avec précision le passage pour nos échelles ou monte-meubles autoportés. Cet équipement permet de contourner des cages d'escalier trop exiguës et de sécuriser la descente de vos meubles volumineux (canapés, pianos)."
   },
   { 
     question: "Proposez-vous des formules pour les petits appartements ?", 
-    answer: "Absolument. Notre formule 'Économique' est parfaitement adaptée aux studios et T2. Le principe : vous gérez l'emballage de vos cartons, et nos déménageurs professionnels s'occupent du plus lourd (protection du mobilier, manutention complexe, chargement et transport)." 
+    answer: "Absolument. Notre formule 'Économique' est parfaitement adaptée aux studios et T2. Le principe : vous gérez l'emballage de vos cartons, et nos déménageurs professionnels s'occupent du plus lourd (protection du mobilier, manutention complexe, chargement et transport)."
   }
 ];
 
@@ -86,10 +85,32 @@ const faqStructuredData = {
   }))
 };
 
+const serviceStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Déménagement à Clichy",
+  serviceType: "Service de déménagement",
+  url: "https://demenagementduvexin.fr/demenagement-clichy-92110",
+  areaServed: { "@type": "City", name: "Clichy" },
+  provider: { "@type": "MovingCompany", name: "Déménagement du Vexin", url: "https://demenagementduvexin.fr/" },
+};
+
+const breadcrumbStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://demenagementduvexin.fr/" },
+    { "@type": "ListItem", position: 2, name: "Hauts-de-Seine (92)", item: "https://demenagementduvexin.fr/demenagement-hauts-de-seine-92" },
+    { "@type": "ListItem", position: 3, name: "Clichy", item: "https://demenagementduvexin.fr/demenagement-clichy-92110" },
+  ],
+};
+
 export default function ClichyPage() {
   return (
     <main className="bg-slate-50 min-h-screen selection:bg-[#00ad9f]/20 selection:text-[#00ad9f]">
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="city-service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
+      <script id="city-breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
       
       {/* --- HERO SECTION --- */}
       <section className="relative min-h-[70vh] flex flex-col justify-center bg-[#0b0f19] text-white pt-32 lg:pt-40 pb-20 overflow-hidden">
@@ -109,7 +130,7 @@ export default function ClichyPage() {
           <nav className="flex items-center text-[11px] font-black uppercase tracking-[0.2em] text-white/50 mb-8" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-white transition-colors">Accueil</Link>
             <ChevronRight className="h-3 w-3 mx-3 opacity-50" />
-            <Link href="/zones-intervention" className="hover:text-white transition-colors">Hauts-de-Seine (92)</Link>
+            <Link href="/demenagement-hauts-de-seine-92" className="hover:text-white transition-colors">Hauts-de-Seine (92)</Link>
             <ChevronRight className="h-3 w-3 mx-3 opacity-50" />
             <span className="text-[#00ad9f]">Clichy</span>
           </nav>
@@ -121,14 +142,14 @@ export default function ClichyPage() {
             </div>
             
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1]">
-              Votre déménagement <br className="hidden sm:block" />
+              Votre déménageur <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ad9f] to-teal-200">
-                à Clichy.
+                à Clichy (92110).
               </span>
             </h1>
             
             <p className="text-lg md:text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl font-light">
-              Une organisation adaptée aux résidents et aux entreprises de Clichy (92110), tenant compte des accès, du stationnement et des contraintes urbaines.
+              Déménagement du Vexin intervient à Clichy-la-Garenne pour les départs et les arrivées de particuliers et d’entreprises. Nous préparons le transport selon le volume, les deux adresses et les contraintes de chargement.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-5">
@@ -263,6 +284,17 @@ export default function ClichyPage() {
             </div>
 
           </div>
+        </div>
+      </section>
+
+      <section id="prix-demenagement-local" className="py-16 md:py-24 bg-slate-50">
+        <div className="container mx-auto max-w-4xl px-4 md:px-6 space-y-6">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Quel prix pour un déménagement à Clichy ?</h2>
+          <p className="text-lg leading-relaxed text-slate-600">Dans les immeubles du centre-ville, relevez les dimensions de l’ascenseur, les portes et les escaliers. Près des berges de Seine, indiquez les accès possibles au véhicule et la distance de portage, notamment lorsque la voie de livraison est éloignée de l’entrée.</p>
+          <p className="text-lg leading-relaxed text-slate-600">Pour un transfert de bureaux à Clichy, joignez un inventaire des postes, des archives et des meubles à démonter. Précisez les créneaux de chargement, l’accès au monte-charge et les consignes du gestionnaire de l’immeuble.</p>
+          <p className="text-slate-600 leading-relaxed">Le prix dépend du volume, de la distance, des accès et des prestations retenues. Utilisez notre <Link href="/calculateur-volume" className="font-semibold underline underline-offset-4">calculateur de volume</Link>, consultez les <Link href="/tarif-demenagement" className="font-semibold underline underline-offset-4">critères de tarification</Link> et comparez les <Link href="/formules-de-demenagement" className="font-semibold underline underline-offset-4">formules de déménagement</Link> sur la base du même inventaire.</p>
+          <p className="text-slate-600 leading-relaxed">Pour un déménagement entre communes, retrouvez nos pages dédiées à <Link href="/demenagement-asnieres-sur-seine-92600" className="font-semibold underline underline-offset-4">Asnières-sur-Seine</Link> et <Link href="/demenagement-issy-les-moulineaux-92130" className="font-semibold underline underline-offset-4">Issy-les-Moulineaux</Link> et notre <Link href="/demenagement-hauts-de-seine-92" className="font-semibold underline underline-offset-4">zone d’intervention dans les Hauts-de-Seine</Link>. Nos services couvrent le <Link href="/demenagement-particuliers" className="font-semibold underline underline-offset-4">déménagement de particuliers</Link> et le <Link href="/demenagement-entreprise-bureau" className="font-semibold underline underline-offset-4">transfert de bureaux</Link>.</p>
+          <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal rounded-full py-3 bg-[#00ad9f] hover:bg-[#009286] text-white"><Link href="/demande-devis">Demander un devis gratuit à Clichy <ArrowRight className="ml-2 h-4 w-4 shrink-0" /></Link></Button>
         </div>
       </section>
 
