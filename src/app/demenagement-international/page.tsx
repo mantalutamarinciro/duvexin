@@ -38,7 +38,7 @@ const INTERNATIONAL_DESTINATIONS = [
   { name: "Monaco", href: "/demenagement-france-monaco", desc: "Service Prestige & IGH", icon: Crown },
   { name: "Royaume-Uni", href: "/demenagement-france-royaume-uni", desc: "Expertise Brexit & Douanes", icon: Ship },
   { name: "Suisse", href: "/demenagement-france-suisse", desc: "Spécialiste Douanes Hors UE", icon: Navigation },
-  { name: "Belgique", href: "/demenagement-france-belgique", desc: "Liaisons Hebdomadaires", icon: Truck },
+  { name: "Belgique", href: "/demenagement-france-belgique", desc: "Accès, volume et trajet", icon: Truck },
   { name: "Luxembourg", href: "/demenagement-france-luxembourg", desc: "Service Expatriés Premium", icon: Building2 },
   { name: "Allemagne", href: "/demenagement-france-allemagne", desc: "Axe Paris - Berlin - Munich", icon: Globe },
   { name: "Déménagement France–Espagne", href: "/demenagement-france-espagne", desc: "Accès, volume, transport direct ou groupage", icon: Route },
@@ -167,7 +167,7 @@ export default function InternationalHubPage() {
                   Un déménagement international est un projet complexe qui demande une rigueur logistique et administrative sans compromis. Que vous partiez pour le dynamisme de Londres, la quiétude des cantons suisses ou le soleil de l'Algarve, chaque kilomètre compte.
                 </p>
                 <p>
-                  Chez <strong>Déménagement du Vexin</strong>, nous avons structuré nos services pour répondre aux exigences des expatriés, des diplomates et des entreprises. Nous gérons l'intégralité de la chaîne : emballage aux normes export, gestion des douanes, transport sécurisé et réinstallation à l'arrivée.
+                  Chez <strong>Déménagement du Vexin</strong>, nous étudions l’inventaire, les accès et les prestations selon votre destination. Consultez nos conseils pour un projet <Link href="/demenagement-france-italie" className="font-semibold underline underline-offset-4">France–Italie</Link>, <Link href="/demenagement-france-belgique" className="font-semibold underline underline-offset-4">France–Belgique</Link> ou <Link href="/demenagement-france-royaume-uni" className="font-semibold underline underline-offset-4">France–Royaume-Uni</Link>.
                 </p>
               </div>
               

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -29,8 +28,8 @@ import {
 
 // --- SEO METADATA ---
 export const metadata: Metadata = {
-  title: "Déménagement France → Italie | Devis Gratuit & Groupage",
-  description: "Déménageur expert sur l'axe France-Italie. Liaisons régulières vers Rome, Milan, Turin. Solutions de groupage économique. Devis gratuit personnalisé.",
+  title: "Déménagement France–Italie | Devis gratuit",
+  description: "Déménagement entre la France et l’Italie : Milan, Turin, Rome et autres destinations. Préparez votre inventaire et demandez un devis personnalisé.",
   alternates: {
     canonical: "https://demenagementduvexin.fr/demenagement-france-italie",
   }
@@ -78,17 +77,40 @@ const FAQS = [
   },
   { 
     question: "Comment fonctionne le groupage vers l'Italie ?", 
-    answer: "Le groupage est notre solution la plus économique. Nous mutualisons un grand camion pour plusieurs clients allant dans la même direction (ex: axe Turin-Milan-Bologne-Rome). Cela permet de partager significativement les frais de carburant, de péages et de tunnels alpins, qui sont très onéreux." 
+    answer: "Le groupage peut être étudié lorsque les itinéraires et les dates sont compatibles. Le devis précise alors les conditions de mutualisation du trajet et le tarif."
   },
   { 
     question: "Gérez-vous le stationnement dans les centres historiques italiens ?", 
-    answer: "Absolument. Les villes italiennes ont des 'ZTL' (Zones à Trafic Limité) extrêmement strictes et surveillées par caméras. Nous coordonnons avec nos partenaires locaux pour obtenir les permis d'accès obligatoires et réserver les emplacements de stationnement nécessaires au plus proche de votre adresse." 
+    answer: "Pour chaque adresse, les conditions locales de circulation, d’accès et de stationnement sont à vérifier auprès de la commune avant la livraison. Le devis précise les démarches et leur prise en charge."
   },
   { 
     question: "Quelles sont les formalités administratives ?", 
-    answer: "Au sein de l'Union Européenne, les formalités douanières sont simplifiées. Il nous faudra principalement établir ensemble un inventaire détaillé et chiffré pour l'assurance et vos justificatifs de changement de résidence (contrat de travail, bail) pour justifier le transport international en cas de contrôle routier (Guardia di Finanza)." 
+    answer: "Préparez un inventaire détaillé et les pièces relatives à votre changement de résidence. Les justificatifs et formalités applicables sont à confirmer selon le trajet, les biens transportés et votre situation."
   }
 ];
+
+const serviceStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Déménagement France–Italie",
+  serviceType: "Service de déménagement international",
+  url: "https://demenagementduvexin.fr/demenagement-france-italie",
+  areaServed: [
+    { "@type": "Country", name: "France" },
+    { "@type": "Country", name: "Italie" },
+  ],
+  provider: { "@type": "MovingCompany", name: "Déménagement du Vexin", url: "https://demenagementduvexin.fr/" },
+};
+
+const breadcrumbStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://demenagementduvexin.fr/" },
+    { "@type": "ListItem", position: 2, name: "Déménagement international", item: "https://demenagementduvexin.fr/demenagement-international" },
+    { "@type": "ListItem", position: 3, name: "France–Italie", item: "https://demenagementduvexin.fr/demenagement-france-italie" },
+  ],
+};
 
 export default function ItalyPage() {
   const faqStructuredData = {
@@ -103,7 +125,9 @@ export default function ItalyPage() {
 
   return (
     <main className="bg-slate-50 min-h-screen selection:bg-[#00ad9f]/20 selection:text-[#00ad9f]">
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="international-service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
+      <script id="international-breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
       
       {/* --- HERO SECTION --- */}
       <section className="relative min-h-[70vh] flex flex-col justify-center bg-[#0b0f19] text-white pt-32 lg:pt-40 pb-20 overflow-hidden">
@@ -123,7 +147,7 @@ export default function ItalyPage() {
           <nav className="flex items-center text-[11px] font-black uppercase tracking-[0.2em] text-white/50 mb-8" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-white transition-colors">Accueil</Link>
             <ChevronRight className="h-3 w-3 mx-3 opacity-50" />
-            <Link href="/services" className="hover:text-white transition-colors">International</Link>
+            <Link href="/demenagement-international" className="hover:text-white transition-colors">International</Link>
             <ChevronRight className="h-3 w-3 mx-3 opacity-50" />
             <span className="text-[#00ad9f]">France - Italie</span>
           </nav>
@@ -137,12 +161,12 @@ export default function ItalyPage() {
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1]">
               Votre déménagement <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ad9f] to-teal-200 text-shadow-sm">
-                vers l'Italie.
+                France–Italie.
               </span>
             </h1>
             
             <p className="text-lg md:text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl font-light">
-              Mettez le cap sur la Dolce Vita en toute sérénité. De la France vers Rome, Milan ou la Toscane, profitez d'une logistique rodée pour un déménagement international fluide et ultra-sécurisé.
+              Déménagement du Vexin prépare les départs et les arrivées entre la France et l’Italie. Le devis précise le trajet, le volume, les accès et les prestations retenues pour votre installation.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-5">
@@ -179,7 +203,7 @@ export default function ItalyPage() {
                  </div>
                  <div>
                    <h3 className="text-xl font-bold text-slate-900 mb-1">Rapidité & Régularité</h3>
-                   <p className="text-slate-500 font-light">Des départs réguliers pour garantir une flexibilité totale de vos dates d'installation.</p>
+                   <p className="text-slate-500 font-light">Les dates de chargement et de livraison sont confirmées selon les disponibilités et votre projet.</p>
                  </div>
               </div>
             </div>
@@ -304,6 +328,17 @@ export default function ItalyPage() {
             </div>
 
           </div>
+        </div>
+      </section>
+
+      <section id="prix-demenagement-international" className="py-16 md:py-24 bg-slate-50">
+        <div className="container mx-auto max-w-4xl px-4 md:px-6 space-y-6">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Quel prix pour un déménagement France–Italie ?</h2>
+          <p className="text-lg leading-relaxed text-slate-600">Pour Milan ou Turin, renseignez les accès de livraison, les étages et les contraintes de circulation du quartier. À Rome, Florence ou dans une commune de Toscane, photographiez aussi l’entrée et les voies proches de votre logement afin d’étudier le véhicule et la distance de portage.</p>
+          <p className="text-lg leading-relaxed text-slate-600">Le prix dépend de la distance, du volume, des péages et du niveau d’emballage. Pour un petit volume et des dates flexibles, demandez si un transport groupé est envisageable. Pour une maison complète, faites préciser le calendrier, le chargement, la livraison et les protections attendues.</p>
+          <p className="text-slate-600 leading-relaxed">Pour comparer les devis à prestations équivalentes, utilisez notre <Link href="/calculateur-volume" className="font-semibold underline underline-offset-4">calculateur de volume</Link>, consultez les <Link href="/tarif-demenagement" className="font-semibold underline underline-offset-4">critères de tarification</Link> et choisissez parmi nos <Link href="/formules-de-demenagement" className="font-semibold underline underline-offset-4">formules de déménagement</Link>.</p>
+          <p className="text-slate-600 leading-relaxed">Retrouvez également notre service de <Link href="/demenagement-international" className="font-semibold underline underline-offset-4">déménagement international</Link> et nos informations pour les trajets <Link href="/demenagement-france-belgique" className="font-semibold underline underline-offset-4">France–Belgique</Link> et <Link href="/demenagement-france-royaume-uni" className="font-semibold underline underline-offset-4">France–Royaume-Uni</Link>. Nous étudions les projets des <Link href="/demenagement-particuliers" className="font-semibold underline underline-offset-4">particuliers</Link> et les <Link href="/demenagement-entreprise-bureau" className="font-semibold underline underline-offset-4">transferts de bureaux</Link>.</p>
+          <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal rounded-full py-3 bg-[#00ad9f] hover:bg-[#009286] text-white"><Link href="/demande-devis">Demander un devis France–Italie <ArrowRight className="ml-2 h-4 w-4 shrink-0" /></Link></Button>
         </div>
       </section>
 

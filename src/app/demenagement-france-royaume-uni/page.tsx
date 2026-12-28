@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -31,8 +30,8 @@ import {
 
 // --- SEO METADATA ---
 export const metadata: Metadata = {
-  title: "Déménagement France → Royaume-Uni | Devis Gratuit & Douanes",
-  description: "Déménageur expert sur l'axe France-UK. Liaisons régulières vers Londres, Manchester. Formalités douanières post-Brexit incluses. Devis gratuit personnalisé.",
+  title: "Déménagement France–Royaume-Uni | Devis gratuit",
+  description: "Déménagement entre la France et le Royaume-Uni : Londres, Manchester et autres destinations. Préparez vos documents, les accès et demandez un devis.",
   alternates: {
     canonical: "https://demenagementduvexin.fr/demenagement-france-royaume-uni",
   }
@@ -54,7 +53,7 @@ const WHY_US_ITEMS = [
   {
     icon: FileText,
     title: "Ingénierie Douanière",
-    description: "Nous gérons l'intégralité de vos formalités d'exportation en France et d'importation au Royaume-Uni (TOR1) pour une franchise de taxes."
+    description: "Les formalités et les documents à préparer sont étudiés selon votre situation. Le devis précise l’accompagnement prévu."
   },
   {
     icon: Ship,
@@ -76,7 +75,7 @@ const WHY_US_ITEMS = [
 const FAQS = [
   { 
     question: "Quelles sont les nouvelles règles depuis le Brexit pour déménager au Royaume-Uni ?", 
-    answer: "Depuis le 1er janvier 2021, tout déménagement est considéré comme une exportation/importation. Pour bénéficier de l'exonération de taxes (TOR - Transfer of Residence), vous devez prouver que vous avez vécu hors du UK pendant 12 mois consécutifs et que vous possédez vos biens depuis plus de 6 mois. Nous vous accompagnons de A à Z dans la création de votre dossier douanier." 
+    answer: "Préparez un inventaire détaillé des biens, les informations sur les deux adresses et les justificatifs relatifs à votre déménagement. Les formalités et conditions applicables doivent être confirmées auprès des autorités compétentes selon votre situation avant le transport."
   },
   { 
     question: "Combien de temps prend un déménagement Paris-Londres ?", 
@@ -84,13 +83,36 @@ const FAQS = [
   },
   { 
     question: "Gérez-vous le stationnement très strict à Londres ?", 
-    answer: "Oui, les 'Parking Suspensions' sont indispensables à Londres et dans la plupart des villes britanniques. Nous nous coordonnons avec les councils locaux (Westminster, Camden, etc.) pour réserver l'espace nécessaire et éviter toute amende (PCN) ou blocage logistique." 
+    answer: "Les conditions de stationnement et de livraison sont à vérifier auprès de la collectivité locale concernée. Les démarches nécessaires et leur prise en charge sont précisées avant le transport."
   },
   { 
     question: "Proposez-vous le groupage vers l'Angleterre ?", 
-    answer: "Absolument. C'est l'un de nos services les plus populaires. Pour les petits volumes (studios, chambres étudiantes, quelques meubles), nous mutualisons le transport. Cela vous permet de diviser les frais de traversée, de douane et de route par deux tout en gardant un service premium." 
+    answer: "Un groupage peut être étudié pour un petit volume lorsque les dates, les itinéraires et les formalités sont compatibles. Le devis précise les coûts et les modalités du transport."
   }
 ];
+
+const serviceStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Déménagement France–Royaume-Uni",
+  serviceType: "Service de déménagement international",
+  url: "https://demenagementduvexin.fr/demenagement-france-royaume-uni",
+  areaServed: [
+    { "@type": "Country", name: "France" },
+    { "@type": "Country", name: "Royaume-Uni" },
+  ],
+  provider: { "@type": "MovingCompany", name: "Déménagement du Vexin", url: "https://demenagementduvexin.fr/" },
+};
+
+const breadcrumbStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://demenagementduvexin.fr/" },
+    { "@type": "ListItem", position: 2, name: "Déménagement international", item: "https://demenagementduvexin.fr/demenagement-international" },
+    { "@type": "ListItem", position: 3, name: "France–Royaume-Uni", item: "https://demenagementduvexin.fr/demenagement-france-royaume-uni" },
+  ],
+};
 
 export default function UKPage() {
   const faqStructuredData = {
@@ -105,7 +127,9 @@ export default function UKPage() {
 
   return (
     <main className="bg-slate-50 min-h-screen selection:bg-[#00ad9f]/20 selection:text-[#00ad9f]">
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="international-service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
+      <script id="international-breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
       
       {/* --- HERO SECTION --- */}
       <section className="relative min-h-[70vh] flex flex-col justify-center bg-[#0b0f19] text-white pt-32 lg:pt-40 pb-20 overflow-hidden">
@@ -125,7 +149,7 @@ export default function UKPage() {
           <nav className="flex items-center text-[11px] font-black uppercase tracking-[0.2em] text-white/50 mb-8" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-white transition-colors">Accueil</Link>
             <ChevronRight className="h-3 w-3 mx-3 opacity-50" />
-            <Link href="/services" className="hover:text-white transition-colors">International</Link>
+            <Link href="/demenagement-international" className="hover:text-white transition-colors">International</Link>
             <ChevronRight className="h-3 w-3 mx-3 opacity-50" />
             <span className="text-[#00ad9f]">France - Royaume-Uni</span>
           </nav>
@@ -139,12 +163,12 @@ export default function UKPage() {
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1]">
               Votre déménagement <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ad9f] to-teal-200 text-shadow-sm">
-                outre-Manche.
+                France–Royaume-Uni.
               </span>
             </h1>
             
             <p className="text-lg md:text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl font-light">
-              Franchissez la Manche en toute sérénité. Profitez d'une expertise douanière post-Brexit unique et d'une logistique rodée pour votre installation à Londres ou dans tout le Royaume-Uni.
+              Déménagement du Vexin prépare les trajets entre la France et le Royaume-Uni, en tenant compte de la traversée, des accès aux deux adresses, de l’inventaire et des formalités à prévoir.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-5">
@@ -168,10 +192,10 @@ export default function UKPage() {
               </h2>
               <div className="space-y-5 text-lg text-slate-500 font-light leading-relaxed">
                 <p>
-                  S'installer au Royaume-Uni est un projet qui demande désormais une expertise douanière irréprochable. Depuis le Brexit, le passage de la Manche n'est plus une simple formalité. L'inventaire, la valorisation de vos biens et les justificatifs de résidence (Transfer of Residence) sont scrutés avec une rigueur absolue par les douanes de Sa Majesté (HMRC).
+                  Un déménagement entre la France et le Royaume-Uni implique de préparer le trajet, l’inventaire des biens et les informations relatives au changement de résidence. Les justificatifs et formalités doivent être vérifiés selon les particularités du projet.
                 </p>
                 <p>
-                  Chez <strong>Déménagement du Vexin</strong>, nous avons sécurisé nos processus pour cet axe stratégique. Nous gérons pour vous l'intégralité du dossier administratif et coordonnons les flux logistiques pour vous garantir une livraison à domicile ponctuelle, que vous habitiez une rue étroite de Notting Hill ou une résidence moderne à Manchester.
+                  Chez <strong>Déménagement du Vexin</strong>, nous étudions le calendrier, les accès et les prestations d’accompagnement administratif avant de confirmer l’organisation du transport.
                 </p>
               </div>
               
@@ -287,14 +311,14 @@ export default function UKPage() {
                   <div className="p-4 bg-slate-50 border border-slate-100 shadow-sm rounded-2xl text-[#00ad9f] shrink-0"><Scale className="h-7 w-7"/></div>
                   <div>
                     <h4 className="text-xl font-bold text-slate-900 mb-2">Groupage Économique</h4>
-                    <p className="text-slate-500 font-light leading-relaxed">Divisez vos frais de traversée, de douane et de transport en mutualisant le trajet avec d'autres clients vers les grandes métropoles britanniques.</p>
+                    <p className="text-slate-500 font-light leading-relaxed">Le transport groupé peut être étudié selon les volumes, dates et destinations compatibles.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-6">
                   <div className="p-4 bg-slate-50 border border-slate-100 shadow-sm rounded-2xl text-[#00ad9f] shrink-0"><CheckCircle2 className="h-7 w-7"/></div>
                   <div>
                     <h4 className="text-xl font-bold text-slate-900 mb-2">Transferts Professionnels & B2B</h4>
-                    <p className="text-slate-500 font-light leading-relaxed">Logistique B2B experte : transfert informatique, d'archives et de mobiliers de bureau entre la France et le Royaume-Uni avec inventaires certifiés pour la douane.</p>
+                    <p className="text-slate-500 font-light leading-relaxed">Logistique B2B experte : transfert informatique, d'archives et de mobiliers de bureau entre la France et le Royaume-Uni avec inventaire détaillé et modalités administratives précisées au devis.</p>
                   </div>
                 </li>
               </ul>
@@ -306,6 +330,17 @@ export default function UKPage() {
             </div>
 
           </div>
+        </div>
+      </section>
+
+      <section id="prix-demenagement-international" className="py-16 md:py-24 bg-slate-50">
+        <div className="container mx-auto max-w-4xl px-4 md:px-6 space-y-6">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Quel prix pour un déménagement France–Royaume-Uni ?</h2>
+          <p className="text-lg leading-relaxed text-slate-600">Pour Londres, Manchester ou Bristol, renseignez les dimensions des accès, les étages, les horaires de livraison et les éventuelles restrictions de stationnement. Précisez l’adresse complète de départ et d’arrivée pour étudier le trajet et la traversée.</p>
+          <p className="text-lg leading-relaxed text-slate-600">Le devis doit préciser le volume, le coût de la traversée, le transport, le niveau d’emballage et l’accompagnement administratif prévu. Préparez un inventaire détaillé et faites confirmer les pièces et formalités nécessaires selon votre situation avant de fixer le calendrier.</p>
+          <p className="text-slate-600 leading-relaxed">Pour comparer les devis à prestations équivalentes, utilisez notre <Link href="/calculateur-volume" className="font-semibold underline underline-offset-4">calculateur de volume</Link>, consultez les <Link href="/tarif-demenagement" className="font-semibold underline underline-offset-4">critères de tarification</Link> et choisissez parmi nos <Link href="/formules-de-demenagement" className="font-semibold underline underline-offset-4">formules de déménagement</Link>.</p>
+          <p className="text-slate-600 leading-relaxed">Retrouvez également notre service de <Link href="/demenagement-international" className="font-semibold underline underline-offset-4">déménagement international</Link> et nos informations pour les trajets <Link href="/demenagement-france-italie" className="font-semibold underline underline-offset-4">France–Italie</Link> et <Link href="/demenagement-france-belgique" className="font-semibold underline underline-offset-4">France–Belgique</Link>. Nous étudions les projets des <Link href="/demenagement-particuliers" className="font-semibold underline underline-offset-4">particuliers</Link> et les <Link href="/demenagement-entreprise-bureau" className="font-semibold underline underline-offset-4">transferts de bureaux</Link>.</p>
+          <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal rounded-full py-3 bg-[#00ad9f] hover:bg-[#009286] text-white"><Link href="/demande-devis">Demander un devis France–Royaume-Uni <ArrowRight className="ml-2 h-4 w-4 shrink-0" /></Link></Button>
         </div>
       </section>
 
