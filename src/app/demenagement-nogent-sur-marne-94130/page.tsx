@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -25,8 +24,8 @@ import {
 
 // --- SEO METADATA ---
 export const metadata: Metadata = {
-  title: "Déménagement Nogent-sur-Marne (94) | Expert local & Devis Gratuit",
-  description: "Préparez votre déménagement à Nogent-sur-Marne (94130) : accès au logement, protection des objets fragiles et choix de formule. Demandez un devis gratuit.",
+  title: "Déménageur Nogent-sur-Marne (94130) | Devis gratuit",
+  description: "Déménagement à Nogent-sur-Marne : appartements, maisons et mobilier fragile. Préparez les accès, comparez les formules et demandez un devis gratuit.",
   alternates: {
     canonical: "https://demenagementduvexin.fr/demenagement-nogent-sur-marne-94130",
   }
@@ -85,10 +84,32 @@ const faqStructuredData = {
   }))
 };
 
+const serviceStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Déménagement à Nogent-sur-Marne",
+  serviceType: "Service de déménagement",
+  url: "https://demenagementduvexin.fr/demenagement-nogent-sur-marne-94130",
+  areaServed: { "@type": "City", name: "Nogent-sur-Marne" },
+  provider: { "@type": "MovingCompany", name: "Déménagement du Vexin", url: "https://demenagementduvexin.fr/" },
+};
+
+const breadcrumbStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://demenagementduvexin.fr/" },
+    { "@type": "ListItem", position: 2, name: "Val-de-Marne (94)", item: "https://demenagementduvexin.fr/demenagement-val-de-marne-94" },
+    { "@type": "ListItem", position: 3, name: "Nogent-sur-Marne", item: "https://demenagementduvexin.fr/demenagement-nogent-sur-marne-94130" },
+  ],
+};
+
 export default function NogentSurMarnePage() {
   return (
     <main className="bg-slate-50 min-h-screen selection:bg-[#00ad9f]/20 selection:text-[#00ad9f]">
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="city-service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
+      <script id="city-breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
       
       {/* --- HERO SECTION --- */}
       <section className="relative min-h-[70vh] flex flex-col justify-center bg-[#0b0f19] text-white pt-32 lg:pt-40 pb-20 overflow-hidden">
@@ -120,14 +141,14 @@ export default function NogentSurMarnePage() {
             </div>
             
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1]">
-              Votre déménagement <br className="hidden sm:block" />
+              Votre déménageur <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ad9f] to-teal-200">
-                à Nogent.
+                à Nogent-sur-Marne (94130).
               </span>
             </h1>
             
             <p className="text-lg md:text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl font-light">
-              L'expertise logistique au service du cadre de vie nogentais (94130). Une maîtrise parfaite des bords de Marne, des rues étroites et des résidences de standing.
+              Déménagement du Vexin organise les départs et les arrivées à Nogent-sur-Marne, depuis les résidences du centre jusqu’aux maisons proches de la Marne. Les prestations sont définies selon votre inventaire et les deux adresses.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-5">
@@ -262,6 +283,17 @@ export default function NogentSurMarnePage() {
             </div>
 
           </div>
+        </div>
+      </section>
+
+      <section id="prix-demenagement-local" className="py-16 md:py-24 bg-slate-50">
+        <div className="container mx-auto max-w-4xl px-4 md:px-6 space-y-6">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Quel prix pour un déménagement à Nogent-sur-Marne ?</h2>
+          <p className="text-lg leading-relaxed text-slate-600">Près des bords de Marne, vérifiez la largeur de la voie, la pente éventuelle et la distance de portage. En centre-ville, mesurez les escaliers, les portes et les ascenseurs avant d’envisager une manutention extérieure.</p>
+          <p className="text-lg leading-relaxed text-slate-600">Pour transporter des meubles anciens, des miroirs ou des tableaux, communiquez leurs dimensions, leur fragilité et les possibilités de démontage. Les protections particulières et le niveau d’emballage sont précisés dans la proposition.</p>
+          <p className="text-slate-600 leading-relaxed">Le devis tient compte du volume à transporter, de la distance, des accès et de la prestation choisie. Utilisez notre <Link href="/calculateur-volume" className="font-semibold underline underline-offset-4">calculateur de volume</Link>, consultez les <Link href="/tarif-demenagement" className="font-semibold underline underline-offset-4">critères de tarification</Link> et comparez les <Link href="/formules-de-demenagement" className="font-semibold underline underline-offset-4">formules de déménagement</Link>.</p>
+          <p className="text-slate-600 leading-relaxed">Pour un projet entre communes, consultez nos pages dédiées à <Link href="/demenagement-cachan-94230" className="font-semibold underline underline-offset-4">Cachan</Link> et <Link href="/demenagement-villejuif-94800" className="font-semibold underline underline-offset-4">Villejuif</Link> et notre <Link href="/demenagement-val-de-marne-94" className="font-semibold underline underline-offset-4">service de déménagement dans le Val-de-Marne</Link>. Nos prestations sont détaillées dans les pages <Link href="/demenagement-particuliers" className="font-semibold underline underline-offset-4">déménagement de particuliers</Link> et <Link href="/demenagement-entreprise-bureau" className="font-semibold underline underline-offset-4">transfert de bureaux</Link>.</p>
+          <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal rounded-full py-3 bg-[#00ad9f] hover:bg-[#009286] text-white"><Link href="/demande-devis">Demander un devis gratuit à Nogent-sur-Marne <ArrowRight className="ml-2 h-4 w-4 shrink-0" /></Link></Button>
         </div>
       </section>
 

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -25,8 +24,8 @@ import {
 
 // --- SEO METADATA ---
 export const metadata: Metadata = {
-  title: "Déménagement Villejuif (94) | Particuliers & Pros | Devis Gratuit",
-  description: "Déménageur expert à Villejuif (94800). Du centre-ville aux pôles de santé (IGR), nous gérons votre déménagement avec efficacité. Devis gratuit personnalisé.",
+  title: "Déménageur Villejuif (94800) | Devis gratuit",
+  description: "Déménagement à Villejuif : appartement, maison ou bureaux. Préparez les accès, les étages et votre inventaire pour obtenir un devis gratuit.",
   alternates: {
     canonical: "https://demenagementduvexin.fr/demenagement-villejuif-94800",
   }
@@ -52,14 +51,14 @@ const WHY_US_ITEMS = [
   {
     icon: ShieldCheck,
     title: "Sérénité Administrative",
-    description: "Nous gérons pour vous les demandes d'autorisation de stationnement auprès de la mairie pour garantir la place du camion le jour J."
+    description: "Nous préparons les démarches de stationnement selon l’adresse et les modalités précisées au devis."
   }
 ];
 
 const FAQS = [
   { question: "Comment se déroule un déménagement près de l'IGR ou d'un hôpital ?", answer: "Nous sommes particulièrement attentifs à ne pas perturber la circulation autour des pôles de santé. Nous planifions nos interventions (si possible en heures creuses) et nos équipes travaillent avec la plus grande discrétion. La réservation préalable du stationnement est ici cruciale et gérée intégralement par nos soins." },
   { question: "Déménagez-vous des équipements professionnels ou de laboratoire ?", answer: "Le transfert de matériel sensible nécessite une étude préalable. Selon les équipements, nous définissons les emballages, les caisses et les moyens de manutention à prévoir dans le devis." },
-  { question: "Est-ce difficile d'obtenir une autorisation de stationnement à Villejuif ?", answer: "Comme dans toute ville dynamique et en travaux du Val-de-Marne, le stationnement demande de l'anticipation. Nous nous en chargeons pour vous (inclus dans nos formules). Nous connaissons la procédure de la mairie et nous nous assurons que tout est en ordre pour le jour de l'intervention." },
+  { question: "Est-ce difficile d'obtenir une autorisation de stationnement à Villejuif ?", answer: "Comme dans toute ville dynamique et en travaux du Val-de-Marne, le stationnement demande de l'anticipation. Vérifiez les conditions auprès de la commune et faites préciser au devis les démarches, délais et responsabilités." },
   { question: "Proposez-vous des formules pour les étudiants ou les jeunes chercheurs ?", answer: "Absolument. Nos formules sont flexibles. La formule 'Économique' (où vous emballez vos cartons et nous gérons le portage et le transport) est parfaitement adaptée aux budgets serrés et aux petits volumes, très fréquents chez les jeunes actifs du secteur." }
 ];
 
@@ -73,10 +72,32 @@ const faqStructuredData = {
   }))
 };
 
+const serviceStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Déménagement à Villejuif",
+  serviceType: "Service de déménagement",
+  url: "https://demenagementduvexin.fr/demenagement-villejuif-94800",
+  areaServed: { "@type": "City", name: "Villejuif" },
+  provider: { "@type": "MovingCompany", name: "Déménagement du Vexin", url: "https://demenagementduvexin.fr/" },
+};
+
+const breadcrumbStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://demenagementduvexin.fr/" },
+    { "@type": "ListItem", position: 2, name: "Val-de-Marne (94)", item: "https://demenagementduvexin.fr/demenagement-val-de-marne-94" },
+    { "@type": "ListItem", position: 3, name: "Villejuif", item: "https://demenagementduvexin.fr/demenagement-villejuif-94800" },
+  ],
+};
+
 export default function VillejuifPage() {
   return (
     <main className="bg-slate-50 min-h-screen selection:bg-[#00ad9f]/20 selection:text-[#00ad9f]">
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="city-service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
+      <script id="city-breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
       
       {/* --- HERO SECTION --- */}
       <section className="relative min-h-[70vh] flex flex-col justify-center bg-[#0b0f19] text-white pt-32 lg:pt-40 pb-20 overflow-hidden">
@@ -108,14 +129,14 @@ export default function VillejuifPage() {
             </div>
             
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1]">
-              Votre déménagement <br className="hidden sm:block" />
+              Votre déménageur <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ad9f] to-teal-200">
-                à Villejuif.
+                à Villejuif (94800).
               </span>
             </h1>
             
             <p className="text-lg md:text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl font-light">
-              La solution logistique efficace, que vous soyez un particulier ou un professionnel. Un déménagement serein au cœur d'une ville en pleine mutation urbaine.
+              À Villejuif, notre équipe prépare les déménagements de particuliers et de professionnels en tenant compte des accès aux deux adresses, du volume et des horaires de chargement.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-5">
@@ -142,7 +163,7 @@ export default function VillejuifPage() {
                   Déménager à Villejuif, c'est s'installer dans une ville dynamique, reconnue mondialement pour ses pôles d'excellence dans la santé et la recherche (comme l'Institut Gustave Roussy ou l'Hôpital Paul-Brousse).
                 </p>
                 <p>
-                  Ce dynamisme, couplé à l'arrivée du Grand Paris Express, engendre des défis logistiques (travaux, circulation modifiée) que seuls des professionnels habitués au secteur peuvent relever. Chez <strong>Déménagement du Vexin</strong>, nous maîtrisons ces spécificités pour garantir une transition rapide, sûre et sans aucun stress.
+                  Ce dynamisme, couplé à l'arrivée du Grand Paris Express, engendre des défis logistiques (travaux, circulation modifiée) que seuls des professionnels habitués au secteur peuvent relever. Chez <strong>Déménagement du Vexin</strong>, nous étudions les contraintes de circulation et d’accès pour préparer votre intervention.
                 </p>
               </div>
               
@@ -250,6 +271,17 @@ export default function VillejuifPage() {
             </div>
 
           </div>
+        </div>
+      </section>
+
+      <section id="prix-demenagement-local" className="py-16 md:py-24 bg-slate-50">
+        <div className="container mx-auto max-w-4xl px-4 md:px-6 space-y-6">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Quel prix pour un déménagement à Villejuif ?</h2>
+          <p className="text-lg leading-relaxed text-slate-600">Dans les immeubles du centre-ville ou des quartiers résidentiels, identifiez les accès aux ascenseurs, les badges et les horaires autorisés. Près des pôles de santé, vérifiez les voies disponibles pour le chargement et les éventuelles restrictions de circulation.</p>
+          <p className="text-lg leading-relaxed text-slate-600">Pour un transfert de bureaux, listez les postes de travail, les archives et les équipements sensibles. Le devis précise les protections et moyens de manutention prévus selon les dimensions et le poids des biens.</p>
+          <p className="text-slate-600 leading-relaxed">Le devis tient compte du volume à transporter, de la distance, des accès et de la prestation choisie. Utilisez notre <Link href="/calculateur-volume" className="font-semibold underline underline-offset-4">calculateur de volume</Link>, consultez les <Link href="/tarif-demenagement" className="font-semibold underline underline-offset-4">critères de tarification</Link> et comparez les <Link href="/formules-de-demenagement" className="font-semibold underline underline-offset-4">formules de déménagement</Link>.</p>
+          <p className="text-slate-600 leading-relaxed">Pour un projet entre communes, consultez nos pages dédiées à <Link href="/demenagement-cachan-94230" className="font-semibold underline underline-offset-4">Cachan</Link> et <Link href="/demenagement-nogent-sur-marne-94130" className="font-semibold underline underline-offset-4">Nogent-sur-Marne</Link> et notre <Link href="/demenagement-val-de-marne-94" className="font-semibold underline underline-offset-4">service de déménagement dans le Val-de-Marne</Link>. Nos prestations sont détaillées dans les pages <Link href="/demenagement-particuliers" className="font-semibold underline underline-offset-4">déménagement de particuliers</Link> et <Link href="/demenagement-entreprise-bureau" className="font-semibold underline underline-offset-4">transfert de bureaux</Link>.</p>
+          <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal rounded-full py-3 bg-[#00ad9f] hover:bg-[#009286] text-white"><Link href="/demande-devis">Demander un devis gratuit à Villejuif <ArrowRight className="ml-2 h-4 w-4 shrink-0" /></Link></Button>
         </div>
       </section>
 

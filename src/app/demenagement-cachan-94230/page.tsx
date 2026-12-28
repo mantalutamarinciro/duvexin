@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -26,8 +25,8 @@ import {
 
 // --- SEO METADATA ---
 export const metadata: Metadata = {
-  title: "Déménagement Cachan (94) | Étudiants & Familles | Devis Gratuit",
-  description: "Déménageur expert à Cachan (94230). Spécialiste Cité-jardin et offres étudiants ENS. Logistique efficace et devis gratuit personnalisé.",
+  title: "Déménageur Cachan (94230) | Devis gratuit",
+  description: "Déménagement à Cachan : studio, appartement ou maison. Préparez le volume, les accès et le stationnement, puis demandez un devis gratuit.",
   alternates: {
     canonical: "https://demenagementduvexin.fr/demenagement-cachan-94230",
   }
@@ -43,12 +42,12 @@ const WHY_US_ITEMS = [
   {
     icon: GraduationCap,
     title: "Spécialiste Étudiants",
-    description: "Offres sur-mesure et adaptées aux petits volumes pour les étudiants de l'ENS Paris-Saclay, de l'ESTP et des écoles cachanaises."
+    description: "Formules adaptées aux petits volumes pour les étudiants, selon la distance et les tâches à prendre en charge."
   },
   {
     icon: Truck,
     title: "Logistique & Ponctualité",
-    description: "Maîtrise absolue des flux de circulation autour de l'A6 et de la N20 pour garantir une arrivée ponctuelle de nos équipes le jour J."
+    description: "Le trajet et les accès sont étudiés selon les deux adresses, les horaires et les conditions de circulation."
   },
   {
     icon: ShieldCheck,
@@ -59,20 +58,20 @@ const WHY_US_ITEMS = [
 
 const FAQS = [
   { 
-    question: "Je suis étudiant à l'ENS, avez-vous une offre spécifique ?", 
-    answer: "Oui, nous proposons une formule 'Économique' idéale pour les studios et les budgets serrés. Vous emballez vos affaires, et nous gérons la manutention lourde et le transport sécurisé. Pour réduire les coûts, nous proposons aussi du groupage si plusieurs étudiants déménagent vers le même secteur." 
+    question: "Quelle formule choisir pour mon déménagement étudiant à Cachan ?",
+    answer: "Oui, nous proposons une formule 'Économique' idéale pour les studios et les budgets serrés. Vous emballez vos affaires, et nous gérons la manutention lourde et le transport sécurisé. Comparez les prestations à partir de votre inventaire pour choisir la formule adaptée."
   },
   { 
     question: "Comment gérez-vous un déménagement dans la Cité-jardin ?", 
-    answer: "Ce quartier historique et pavillonnaire demande de la délicatesse. Nous utilisons des véhicules de taille adaptée (petits porteurs) pour ne pas abîmer les voies étroites ou la végétation. De plus, nous protégeons systématiquement les sols et les jardins lors du portage." 
+    answer: "Ce quartier historique et pavillonnaire demande de la délicatesse. Nous utilisons des véhicules de taille adaptée (petits porteurs) pour ne pas abîmer les voies étroites ou la végétation. De plus, nous protégeons systématiquement les sols et les jardins lors du portage."
   },
   { 
     question: "Le stationnement est-il complexe à Cachan ?", 
-    answer: "Certains secteurs (centre-ville, avenues principales) sont très denses. C'est pourquoi, dans le cadre de nos prestations, nous gérons l'autorisation de voirie pour vous. Cela garantit un emplacement exclusif réservé au camion au plus proche de votre porte." 
+    answer: "Certains secteurs (centre-ville, avenues principales) sont très denses. C'est pourquoi, dans le cadre de nos prestations, nous gérons l'autorisation de voirie pour vous. Les modalités et délais d’autorisation doivent être confirmés avant l’intervention."
   },
   { 
     question: "Quelles protections utilisez-vous pour les objets fragiles ?", 
-    answer: "Nous utilisons exclusivement du matériel professionnel : des couvertures de protection de fort grammage, des housses matelassées spécifiques pour la literie et les canapés, et du bullkraft pour vos objets précieux (cadres, miroirs, vaisselle) afin de garantir une arrivée sans casse." 
+    answer: "Nous utilisons exclusivement du matériel professionnel : des couvertures de protection de fort grammage, des housses matelassées spécifiques pour la literie et les canapés, et du bullkraft pour vos objets précieux (cadres, miroirs, vaisselle) pour limiter les risques liés au transport."
   }
 ];
 
@@ -86,10 +85,32 @@ const faqStructuredData = {
   }))
 };
 
+const serviceStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Déménagement à Cachan",
+  serviceType: "Service de déménagement",
+  url: "https://demenagementduvexin.fr/demenagement-cachan-94230",
+  areaServed: { "@type": "City", name: "Cachan" },
+  provider: { "@type": "MovingCompany", name: "Déménagement du Vexin", url: "https://demenagementduvexin.fr/" },
+};
+
+const breadcrumbStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://demenagementduvexin.fr/" },
+    { "@type": "ListItem", position: 2, name: "Val-de-Marne (94)", item: "https://demenagementduvexin.fr/demenagement-val-de-marne-94" },
+    { "@type": "ListItem", position: 3, name: "Cachan", item: "https://demenagementduvexin.fr/demenagement-cachan-94230" },
+  ],
+};
+
 export default function CachanPage() {
   return (
     <main className="bg-slate-50 min-h-screen selection:bg-[#00ad9f]/20 selection:text-[#00ad9f]">
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="city-service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
+      <script id="city-breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
       
       {/* --- HERO SECTION --- */}
       <section className="relative min-h-[70vh] flex flex-col justify-center bg-[#0b0f19] text-white pt-32 lg:pt-40 pb-20 overflow-hidden">
@@ -121,14 +142,14 @@ export default function CachanPage() {
             </div>
             
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1]">
-              Votre déménagement <br className="hidden sm:block" />
+              Votre déménageur <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ad9f] to-teal-200">
-                à Cachan.
+                à Cachan (94230).
               </span>
             </h1>
             
             <p className="text-lg md:text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl font-light">
-              La solution logistique experte pour les familles et les étudiants cachanais (94230). Une organisation locale rigoureuse pour une transition sans stress.
+              Déménagement du Vexin intervient à Cachan pour les départs et les arrivées de particuliers, notamment les studios, les appartements et les maisons familiales. Le devis est adapté au volume et aux accès.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-5">
@@ -243,7 +264,7 @@ export default function CachanPage() {
                 <li className="flex items-start gap-6">
                   <div className="p-4 bg-slate-50 border border-slate-100 shadow-sm rounded-2xl text-[#00ad9f] shrink-0"><GraduationCap className="h-7 w-7"/></div>
                   <div>
-                    <h4 className="text-xl font-bold text-slate-900 mb-2">Offres Étudiants (ENS, ESTP)</h4>
+                    <h4 className="text-xl font-bold text-slate-900 mb-2">Déménagements étudiants</h4>
                     <p className="text-slate-500 font-light leading-relaxed">Formule "Économique" à prix mini : nous gérons la manutention de vos meubles lourds et le transport en toute sécurité.</p>
                   </div>
                 </li>
@@ -263,6 +284,17 @@ export default function CachanPage() {
             </div>
 
           </div>
+        </div>
+      </section>
+
+      <section id="prix-demenagement-local" className="py-16 md:py-24 bg-slate-50">
+        <div className="container mx-auto max-w-4xl px-4 md:px-6 space-y-6">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Quel prix pour un déménagement à Cachan ?</h2>
+          <p className="text-lg leading-relaxed text-slate-600">Pour un studio près des établissements d’enseignement, listez les cartons, le lit, le bureau et les meubles à démonter. Si vous rendez les clés à une heure précise, indiquez le créneau souhaité et les règles de la résidence.</p>
+          <p className="text-lg leading-relaxed text-slate-600">Dans les secteurs pavillonnaires, photographiez le portail, les marches et les accès à la cave. En centre-ville, relevez les dimensions de l’ascenseur et la distance entre l’entrée et le camion.</p>
+          <p className="text-slate-600 leading-relaxed">Le devis tient compte du volume à transporter, de la distance, des accès et de la prestation choisie. Utilisez notre <Link href="/calculateur-volume" className="font-semibold underline underline-offset-4">calculateur de volume</Link>, consultez les <Link href="/tarif-demenagement" className="font-semibold underline underline-offset-4">critères de tarification</Link> et comparez les <Link href="/formules-de-demenagement" className="font-semibold underline underline-offset-4">formules de déménagement</Link>.</p>
+          <p className="text-slate-600 leading-relaxed">Pour un projet entre communes, consultez nos pages dédiées à <Link href="/demenagement-villejuif-94800" className="font-semibold underline underline-offset-4">Villejuif</Link> et <Link href="/demenagement-nogent-sur-marne-94130" className="font-semibold underline underline-offset-4">Nogent-sur-Marne</Link> et notre <Link href="/demenagement-val-de-marne-94" className="font-semibold underline underline-offset-4">service de déménagement dans le Val-de-Marne</Link>. Nos prestations sont détaillées dans les pages <Link href="/demenagement-particuliers" className="font-semibold underline underline-offset-4">déménagement de particuliers</Link> et <Link href="/demenagement-entreprise-bureau" className="font-semibold underline underline-offset-4">transfert de bureaux</Link>.</p>
+          <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal rounded-full py-3 bg-[#00ad9f] hover:bg-[#009286] text-white"><Link href="/demande-devis">Demander un devis gratuit à Cachan <ArrowRight className="ml-2 h-4 w-4 shrink-0" /></Link></Button>
         </div>
       </section>
 

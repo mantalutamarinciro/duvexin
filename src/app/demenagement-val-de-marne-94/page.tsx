@@ -308,7 +308,7 @@ export default function ValDeMarnePage() {
                   <div className="p-4 bg-white border border-slate-100 shadow-sm rounded-2xl text-[#00ad9f] shrink-0"><Building2 className="h-7 w-7"/></div>
                   <div>
                     <h3 className="text-xl font-bold text-slate-900 mb-2">Appartements et résidences</h3>
-                    <p className="text-slate-500 font-light leading-relaxed">À Vincennes, Ivry ou Villejuif, l’usage éventuel d’un monte-meubles est étudié selon les étages, les ouvertures et l’espace disponible. Découvrez nos <Link href="/demenagement-particuliers" className="font-semibold underline underline-offset-4">prestations pour particuliers</Link>.</p>
+                    <p className="text-slate-500 font-light leading-relaxed">Pour un studio à <Link href="/demenagement-cachan-94230" className="font-semibold underline underline-offset-4">Cachan</Link>, un appartement à <Link href="/demenagement-villejuif-94800" className="font-semibold underline underline-offset-4">Villejuif</Link> ou du mobilier fragile à <Link href="/demenagement-nogent-sur-marne-94130" className="font-semibold underline underline-offset-4">Nogent-sur-Marne</Link>, les moyens de manutention sont étudiés selon les étages, les ouvertures et l’espace disponible. Découvrez nos <Link href="/demenagement-particuliers" className="font-semibold underline underline-offset-4">prestations pour particuliers</Link>.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-6">
