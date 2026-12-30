@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -32,8 +31,8 @@ import {
 
 // --- SEO METADATA ---
 export const metadata: Metadata = {
-  title: "Déménagement France → Irlande | Devis Gratuit & Sécurisé",
-  description: "Déménageur expert sur l'axe France-Irlande. Liaisons régulières vers Dublin, Cork, Galway. Traversée ferry sécurisée et groupage. Devis gratuit personnalisé.",
+  title: "Déménagement France–Irlande | Devis gratuit",
+  description: "Déménagement France–Irlande, vers Dublin, Cork ou Galway. Préparez votre volume, vos accès et demandez un devis personnalisé.",
   alternates: {
     canonical: "https://demenagementduvexin.fr/demenagement-france-irlande",
   }
@@ -55,7 +54,7 @@ const WHY_US_ITEMS = [
   {
     icon: Ship,
     title: "Maîtrise Transmanche",
-    description: "Nous gérons l'intégralité des réservations Ferry (Cherbourg-Rosslare/Dublin) pour un trajet direct, sécurisé et sans attente."
+    description: "Nous gérons l'intégralité des réservations Ferry (Cherbourg-Rosslare/Dublin) selon les disponibilités et le calendrier du projet."
   },
   {
     icon: Globe,
@@ -65,12 +64,12 @@ const WHY_US_ITEMS = [
   {
     icon: Scale,
     title: "Groupage Régulier",
-    description: "Divisez vos frais de transport maritime par deux en mutualisant le trajet avec d'autres clients pour vos volumes réduits (< 15m³)."
+    description: "Un transport mutualisé peut être étudié selon le volume, les dates et les destinations compatibles."
   },
   {
     icon: ShieldCheck,
     title: "Protection contractuelle",
-    description: "Votre patrimoine est couvert par une assurance Ad Valorem (valeur déclarée) incluse sur l'intégralité du trajet (route + mer)."
+    description: "Les modalités de protection des biens et de couverture sont précisées dans le devis."
   }
 ];
 
@@ -81,7 +80,7 @@ const FAQS = [
   },
   { 
     question: "L'Irlande est-elle impactée par le Brexit pour les déménagements ?", 
-    answer: "Non, la République d'Irlande fait pleinement partie de l'Union Européenne (Espace Schengen). Les formalités douanières restent donc extrêmement simplifiées par rapport au Royaume-Uni. Nous privilégions d'ailleurs les lignes maritimes directes France-Irlande par ferry pour éviter les transit via l'Angleterre et vous épargner toute complexité administrative." 
+    answer: "La République d’Irlande est membre de l’Union européenne et applique ses propres règles de contrôle aux frontières. Les conditions de transport dépendent du trajet choisi, notamment en cas de transit par le Royaume-Uni. Les documents et formalités applicables sont vérifiés avant le départ."
   },
   { 
     question: "Gérez-vous le stationnement à Dublin ou dans les grandes villes ?", 
@@ -92,6 +91,29 @@ const FAQS = [
     answer: "Les traversées par la mer d'Irlande ou la mer Celtique peuvent parfois être agitées. Nous utilisons des techniques d'arrimage très spécifiques au transport maritime : vos meubles sont emballés sous couvertures de fort grammage et le chargement est solidement bloqué par des sangles et des barres de maintien logistiques pour éviter tout mouvement lié au roulis du navire." 
   }
 ];
+
+const serviceStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Déménagement France–Irlande",
+  serviceType: "Service de déménagement international",
+  url: "https://demenagementduvexin.fr/demenagement-france-irlande",
+  areaServed: [
+    { "@type": "Country", name: "France" },
+    { "@type": "Country", name: "Irlande" },
+  ],
+  provider: { "@type": "MovingCompany", name: "Déménagement du Vexin", url: "https://demenagementduvexin.fr/" },
+};
+
+const breadcrumbStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://demenagementduvexin.fr/" },
+    { "@type": "ListItem", position: 2, name: "Déménagement international", item: "https://demenagementduvexin.fr/demenagement-international" },
+    { "@type": "ListItem", position: 3, name: "France–Irlande", item: "https://demenagementduvexin.fr/demenagement-france-irlande" },
+  ],
+};
 
 export default function IrelandPage() {
   const faqStructuredData = {
@@ -106,7 +128,9 @@ export default function IrelandPage() {
 
   return (
     <main className="bg-slate-50 min-h-screen selection:bg-[#00ad9f]/20 selection:text-[#00ad9f]">
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="international-service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
+      <script id="international-breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
       
       {/* --- HERO SECTION --- */}
       <section className="relative min-h-[70vh] flex flex-col justify-center bg-[#0b0f19] text-white pt-32 lg:pt-40 pb-20 overflow-hidden">
@@ -126,7 +150,7 @@ export default function IrelandPage() {
           <nav className="flex items-center text-[11px] font-black uppercase tracking-[0.2em] text-white/50 mb-8" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-white transition-colors">Accueil</Link>
             <ChevronRight className="h-3 w-3 mx-3 opacity-50" />
-            <Link href="/services" className="hover:text-white transition-colors">International</Link>
+            <Link href="/demenagement-international" className="hover:text-white transition-colors">International</Link>
             <ChevronRight className="h-3 w-3 mx-3 opacity-50" />
             <span className="text-[#00ad9f]">France - Irlande</span>
           </nav>
@@ -140,7 +164,7 @@ export default function IrelandPage() {
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1]">
               Votre déménagement <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ad9f] to-teal-200 text-shadow-sm">
-                vers l'île d'Émeraude.
+                France–Irlande.
               </span>
             </h1>
             
@@ -307,6 +331,17 @@ export default function IrelandPage() {
             </div>
 
           </div>
+        </div>
+      </section>
+
+      <section id="prix-demenagement-international" className="py-16 md:py-24 bg-slate-50">
+        <div className="container mx-auto max-w-4xl px-4 md:px-6 space-y-6">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Quel prix pour un déménagement France–Irlande ?</h2>
+          <p className="text-lg leading-relaxed text-slate-600">Pour Dublin, Cork ou Galway, renseignez les deux adresses, les étages, les accès et les dates souhaitées. Le prix tient compte du trajet routier et du coût de la traversée maritime, qui dépend notamment du port, des horaires et du véhicule.</p>
+          <p className="text-lg leading-relaxed text-slate-600">Prévoyez une marge entre le chargement et la remise des clés. Une traversée directe vers la République d’Irlande peut être étudiée selon les disponibilités. Le devis précise l’itinéraire, les prestations, l’arrimage et les éventuelles formalités de transit.</p>
+          <p className="text-slate-600 leading-relaxed">Pour comparer les devis à prestations équivalentes, utilisez notre <Link href="/calculateur-volume" className="font-semibold underline underline-offset-4">calculateur de volume</Link>, consultez les <Link href="/tarif-demenagement" className="font-semibold underline underline-offset-4">critères de tarification</Link> et découvrez nos <Link href="/formules-de-demenagement" className="font-semibold underline underline-offset-4">formules de déménagement</Link>.</p>
+          <p className="text-slate-600 leading-relaxed">Retrouvez notre service de <Link href="/demenagement-international" className="font-semibold underline underline-offset-4">déménagement international</Link> et nos informations pour les trajets <Link href="/demenagement-france-allemagne" className="font-semibold underline underline-offset-4">France–Allemagne</Link> et <Link href="/demenagement-france-pays-bas" className="font-semibold underline underline-offset-4">France–Pays-Bas</Link>. Nous étudions les projets des <Link href="/demenagement-particuliers" className="font-semibold underline underline-offset-4">particuliers</Link> et les <Link href="/demenagement-entreprise-bureau" className="font-semibold underline underline-offset-4">transferts de bureaux</Link>.</p>
+          <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal rounded-full py-3 bg-[#00ad9f] hover:bg-[#009286] text-white"><Link href="/demande-devis">Demander un devis France–Irlande <ArrowRight className="ml-2 h-4 w-4 shrink-0" /></Link></Button>
         </div>
       </section>
 

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -29,8 +28,8 @@ import {
 
 // --- SEO METADATA ---
 export const metadata: Metadata = {
-  title: "Déménagement France → Pays-Bas | Devis Gratuit & Sécurisé",
-  description: "Déménageur expert sur l'axe France-Pays-Bas. Liaisons vers Amsterdam, Rotterdam, La Haye. Logistique des canaux et groupage. Devis gratuit personnalisé.",
+  title: "Déménagement France–Pays-Bas | Devis gratuit",
+  description: "Déménagement France–Pays-Bas, vers Amsterdam, Rotterdam ou Utrecht. Préparez votre volume, vos accès et demandez un devis personnalisé.",
   alternates: {
     canonical: "https://demenagementduvexin.fr/demenagement-france-pays-bas",
   }
@@ -62,12 +61,12 @@ const WHY_US_ITEMS = [
   {
     icon: Scale,
     title: "Groupage Économique",
-    description: "Divisez vos frais de transport par deux en mutualisant le trajet avec d'autres clients pour vos volumes réduits (de 5 à 15m³)."
+    description: "Un transport mutualisé peut être étudié selon le volume, les dates et les destinations compatibles."
   },
   {
     icon: ShieldCheck,
     title: "Protection contractuelle",
-    description: "Votre patrimoine est couvert par une assurance Ad Valorem (valeur déclarée) incluse sur l'intégralité du trajet transfrontalier."
+    description: "Les modalités de protection des biens et de couverture sont précisées dans le devis."
   }
 ];
 
@@ -86,9 +85,32 @@ const FAQS = [
   },
   { 
     question: "Quelles sont les formalités administratives pour la Hollande ?", 
-    answer: "Au sein de l'Union Européenne et de l'espace Schengen, les formalités sont grandement simplifiées. Un inventaire détaillé chiffré de vos biens (pour l'assurance) et vos justificatifs de changement de domicile (contrat de travail, bail) suffisent pour assurer le transport en toute conformité." 
+    answer: "Les deux pays appartiennent à l’Union européenne. Préparez un inventaire et les documents utiles au transport et à l’assurance. Les formalités éventuelles sont vérifiées selon les biens transportés et l’itinéraire."
   }
 ];
+
+const serviceStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Déménagement France–Pays-Bas",
+  serviceType: "Service de déménagement international",
+  url: "https://demenagementduvexin.fr/demenagement-france-pays-bas",
+  areaServed: [
+    { "@type": "Country", name: "France" },
+    { "@type": "Country", name: "Pays-Bas" },
+  ],
+  provider: { "@type": "MovingCompany", name: "Déménagement du Vexin", url: "https://demenagementduvexin.fr/" },
+};
+
+const breadcrumbStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://demenagementduvexin.fr/" },
+    { "@type": "ListItem", position: 2, name: "Déménagement international", item: "https://demenagementduvexin.fr/demenagement-international" },
+    { "@type": "ListItem", position: 3, name: "France–Pays-Bas", item: "https://demenagementduvexin.fr/demenagement-france-pays-bas" },
+  ],
+};
 
 export default function NetherlandsPage() {
   const faqStructuredData = {
@@ -103,7 +125,9 @@ export default function NetherlandsPage() {
 
   return (
     <main className="bg-slate-50 min-h-screen selection:bg-[#00ad9f]/20 selection:text-[#00ad9f]">
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="international-service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
+      <script id="international-breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
       
       {/* --- HERO SECTION --- */}
       <section className="relative min-h-[70vh] flex flex-col justify-center bg-[#0b0f19] text-white pt-32 lg:pt-40 pb-20 overflow-hidden">
@@ -123,7 +147,7 @@ export default function NetherlandsPage() {
           <nav className="flex items-center text-[11px] font-black uppercase tracking-[0.2em] text-white/50 mb-8" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-white transition-colors">Accueil</Link>
             <ChevronRight className="h-3 w-3 mx-3 opacity-50" />
-            <Link href="/services" className="hover:text-white transition-colors">International</Link>
+            <Link href="/demenagement-international" className="hover:text-white transition-colors">International</Link>
             <ChevronRight className="h-3 w-3 mx-3 opacity-50" />
             <span className="text-[#00ad9f]">France - Pays-Bas</span>
           </nav>
@@ -137,7 +161,7 @@ export default function NetherlandsPage() {
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1]">
               Votre déménagement <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ad9f] to-teal-200 text-shadow-sm">
-                vers les Pays-Bas.
+                France–Pays-Bas.
               </span>
             </h1>
             
@@ -304,6 +328,17 @@ export default function NetherlandsPage() {
             </div>
 
           </div>
+        </div>
+      </section>
+
+      <section id="prix-demenagement-international" className="py-16 md:py-24 bg-slate-50">
+        <div className="container mx-auto max-w-4xl px-4 md:px-6 space-y-6">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Quel prix pour un déménagement France–Pays-Bas ?</h2>
+          <p className="text-lg leading-relaxed text-slate-600">À Amsterdam, les rues étroites au bord des canaux et les escaliers exigent de préparer les dimensions du mobilier et les accès. Vérifiez la possibilité de réserver un emplacement et d’utiliser un monte-meubles lorsque nécessaire.</p>
+          <p className="text-lg leading-relaxed text-slate-600">Pour Rotterdam, Utrecht ou La Haye, indiquez aussi les créneaux de livraison, l’accès aux immeubles et les restrictions locales de circulation. Le devis tient compte du véhicule adapté, de la manutention, du volume et de la distance.</p>
+          <p className="text-slate-600 leading-relaxed">Pour comparer les devis à prestations équivalentes, utilisez notre <Link href="/calculateur-volume" className="font-semibold underline underline-offset-4">calculateur de volume</Link>, consultez les <Link href="/tarif-demenagement" className="font-semibold underline underline-offset-4">critères de tarification</Link> et découvrez nos <Link href="/formules-de-demenagement" className="font-semibold underline underline-offset-4">formules de déménagement</Link>.</p>
+          <p className="text-slate-600 leading-relaxed">Retrouvez notre service de <Link href="/demenagement-international" className="font-semibold underline underline-offset-4">déménagement international</Link> et nos informations pour les trajets <Link href="/demenagement-france-allemagne" className="font-semibold underline underline-offset-4">France–Allemagne</Link> et <Link href="/demenagement-france-irlande" className="font-semibold underline underline-offset-4">France–Irlande</Link>. Nous étudions les projets des <Link href="/demenagement-particuliers" className="font-semibold underline underline-offset-4">particuliers</Link> et les <Link href="/demenagement-entreprise-bureau" className="font-semibold underline underline-offset-4">transferts de bureaux</Link>.</p>
+          <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal rounded-full py-3 bg-[#00ad9f] hover:bg-[#009286] text-white"><Link href="/demande-devis">Demander un devis France–Pays-Bas <ArrowRight className="ml-2 h-4 w-4 shrink-0" /></Link></Button>
         </div>
       </section>
 

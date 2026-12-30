@@ -172,6 +172,9 @@ export default function InternationalHubPage() {
                 <p>
                   Pour un projet vers le <Link href="/demenagement-france-luxembourg" className="font-semibold underline underline-offset-4">Luxembourg</Link>, <Link href="/demenagement-france-monaco" className="font-semibold underline underline-offset-4">Monaco</Link> ou <Link href="/demenagement-france-andorre" className="font-semibold underline underline-offset-4">Andorre</Link>, retrouvez les critères propres aux accès, au trajet et à la préparation de votre devis.
                 </p>
+                <p>
+                  Pour organiser un trajet vers l’<Link href="/demenagement-france-allemagne" className="font-semibold underline underline-offset-4">Allemagne</Link>, les <Link href="/demenagement-france-pays-bas" className="font-semibold underline underline-offset-4">Pays-Bas</Link> ou l’<Link href="/demenagement-france-irlande" className="font-semibold underline underline-offset-4">Irlande</Link>, consultez les conseils propres au stationnement, aux accès urbains et aux traversées maritimes.
+                </p>
               </div>
               
               <div className="pt-6 flex items-start gap-5">
