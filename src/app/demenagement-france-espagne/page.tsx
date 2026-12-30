@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -30,11 +29,11 @@ import {
 
 // --- SEO METADATA ---
 export const metadata: Metadata = {
-  title: "Déménagement France Espagne | Devis international",
-  description: "Préparez votre déménagement entre la France et l'Espagne : volume, accès, inventaire, transport direct ou groupage. Demandez un devis personnalisé.",
+  title: "Déménagement France–Espagne | Devis gratuit",
+  description: "Déménagement France–Espagne, vers Barcelone, Madrid ou Valence. Préparez votre volume, vos accès et demandez un devis personnalisé.",
   alternates: {
     canonical: "https://demenagementduvexin.fr/demenagement-france-espagne",
-  }
+  },
 };
 
 
@@ -91,6 +90,29 @@ const FAQS = [
   }
 ];
 
+const serviceStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Déménagement France–Espagne",
+  serviceType: "Service de déménagement international",
+  url: "https://demenagementduvexin.fr/demenagement-france-espagne",
+  areaServed: [
+    { "@type": "Country", name: "France" },
+    { "@type": "Country", name: "Espagne" },
+  ],
+  provider: { "@type": "MovingCompany", name: "Déménagement du Vexin", url: "https://demenagementduvexin.fr/" },
+};
+
+const breadcrumbStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://demenagementduvexin.fr/" },
+    { "@type": "ListItem", position: 2, name: "Déménagement international", item: "https://demenagementduvexin.fr/demenagement-international" },
+    { "@type": "ListItem", position: 3, name: "France–Espagne", item: "https://demenagementduvexin.fr/demenagement-france-espagne" },
+  ],
+};
+
 export default function SpainPage() {
   const faqStructuredData = {
     "@context": "https://schema.org",
@@ -101,27 +123,12 @@ export default function SpainPage() {
       "acceptedAnswer": { "@type": "Answer", "text": item.answer }
     }))
   };
-  const serviceStructuredData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "Déménagement France Espagne",
-    serviceType: "Déménagement international entre la France et l'Espagne",
-    url: "https://demenagementduvexin.fr/demenagement-france-espagne",
-    provider: {
-      "@type": "MovingCompany",
-      name: "Déménagement du Vexin",
-      url: "https://demenagementduvexin.fr",
-    },
-    areaServed: [
-      { "@type": "Country", name: "France" },
-      { "@type": "Country", name: "Espagne" },
-    ],
-  };
 
   return (
     <main className="bg-slate-50 min-h-screen selection:bg-[#00ad9f]/20 selection:text-[#00ad9f]">
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
-      <Script id="service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
+      <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="international-service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
+      <script id="international-breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
       
       {/* --- HERO SECTION --- */}
       <section className="relative min-h-[70vh] flex flex-col justify-center bg-[#0b0f19] text-white pt-32 lg:pt-40 pb-20 overflow-hidden">
@@ -322,6 +329,17 @@ export default function SpainPage() {
             </div>
 
           </div>
+        </div>
+      </section>
+
+      <section id="prix-demenagement-international" className="py-16 md:py-24 bg-slate-50">
+        <div className="container mx-auto max-w-4xl px-4 md:px-6 space-y-6">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Quel prix pour un déménagement France–Espagne ?</h2>
+          <p className="text-lg leading-relaxed text-slate-600">Pour Barcelone, Madrid ou Valence, indiquez la largeur des rues, les restrictions de circulation, les étages et les dimensions de l’ascenseur. Ces informations permettent d’étudier le véhicule et la manutention nécessaires aux deux adresses.</p>
+          <p className="text-lg leading-relaxed text-slate-600">Un trajet vers Bilbao, Alicante ou Malaga varie selon le kilométrage, les dates et le volume. Comparez une livraison dédiée avec un groupage compatible avec votre remise des clés. Les prestations d’emballage et de remontage doivent être détaillées dans le devis.</p>
+          <p className="text-slate-600 leading-relaxed">Pour comparer les devis à prestations équivalentes, utilisez notre <Link href="/calculateur-volume" className="font-semibold underline underline-offset-4">calculateur de volume</Link>, consultez les <Link href="/tarif-demenagement" className="font-semibold underline underline-offset-4">critères de tarification</Link> et découvrez nos <Link href="/formules-de-demenagement" className="font-semibold underline underline-offset-4">formules de déménagement</Link>.</p>
+          <p className="text-slate-600 leading-relaxed">Retrouvez notre service de <Link href="/demenagement-international" className="font-semibold underline underline-offset-4">déménagement international</Link> et nos informations pour les trajets <Link href="/demenagement-france-portugal" className="font-semibold underline underline-offset-4">France–Portugal</Link> et <Link href="/demenagement-france-suisse" className="font-semibold underline underline-offset-4">France–Suisse</Link>. Nous étudions les projets des <Link href="/demenagement-particuliers" className="font-semibold underline underline-offset-4">particuliers</Link> et les <Link href="/demenagement-entreprise-bureau" className="font-semibold underline underline-offset-4">transferts de bureaux</Link>.</p>
+          <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal rounded-full py-3 bg-[#00ad9f] hover:bg-[#009286] text-white"><Link href="/demande-devis">Demander un devis France–Espagne <ArrowRight className="ml-2 h-4 w-4 shrink-0" /></Link></Button>
         </div>
       </section>
 

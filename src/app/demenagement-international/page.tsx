@@ -175,6 +175,9 @@ export default function InternationalHubPage() {
                 <p>
                   Pour organiser un trajet vers l’<Link href="/demenagement-france-allemagne" className="font-semibold underline underline-offset-4">Allemagne</Link>, les <Link href="/demenagement-france-pays-bas" className="font-semibold underline underline-offset-4">Pays-Bas</Link> ou l’<Link href="/demenagement-france-irlande" className="font-semibold underline underline-offset-4">Irlande</Link>, consultez les conseils propres au stationnement, aux accès urbains et aux traversées maritimes.
                 </p>
+                <p>
+                  Pour un déménagement vers le <Link href="/demenagement-france-portugal" className="font-semibold underline underline-offset-4">Portugal</Link>, l’<Link href="/demenagement-france-espagne" className="font-semibold underline underline-offset-4">Espagne</Link> ou la <Link href="/demenagement-france-suisse" className="font-semibold underline underline-offset-4">Suisse</Link>, retrouvez les critères de prix, les accès aux logements et les formalités applicables selon votre trajet.
+                </p>
               </div>
               
               <div className="pt-6 flex items-start gap-5">

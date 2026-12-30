@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -31,11 +30,11 @@ import {
 
 // --- SEO METADATA ---
 export const metadata: Metadata = {
-  title: "Déménagement France → Portugal | Devis Gratuit & Sécurisé",
-  description: "Déménageur expert sur l'axe France-Portugal. Liaisons régulières vers Lisbonne, Porto, Algarve. Groupage et transfert d'entreprise. Devis personnalisé.",
+  title: "Déménagement France–Portugal | Devis gratuit",
+  description: "Déménagement France–Portugal, vers Lisbonne, Porto ou Faro. Préparez votre volume, vos accès et demandez un devis personnalisé.",
   alternates: {
     canonical: "https://demenagementduvexin.fr/demenagement-france-portugal",
-  }
+  },
 };
 
 
@@ -59,7 +58,7 @@ const WHY_US_ITEMS = [
   {
     icon: Scale,
     title: "Groupage Économique",
-    description: "Divisez vos frais de transport par deux en mutualisant le trajet avec d'autres clients pour vos volumes de 5 à 20m³."
+    description: "Le transport mutualisé peut être étudié selon le volume, le calendrier et la destination."
   },
   {
     icon: Anchor,
@@ -69,18 +68,18 @@ const WHY_US_ITEMS = [
   {
     icon: ShieldCheck,
     title: "Garantie Longue Distance",
-    description: "Votre patrimoine est couvert par une assurance Ad Valorem (valeur déclarée) incluse sur l'intégralité du trajet européen."
+    description: "Les modalités de couverture des biens sont précisées dans le devis."
   }
 ];
 
 const FAQS = [
   { 
     question: "Quelle est la durée d'un déménagement vers le Portugal ?", 
-    answer: "Pour un trajet comme Paris-Lisbonne (environ 1700 km), il faut compter 3 à 5 jours. Le premier jour est dédié au chargement en France. Le transport s'effectue ensuite dans le strict respect des arrêts obligatoires pour nos chauffeurs, suivi du déchargement complet à l'arrivée au Portugal." 
+    answer: "Le calendrier dépend de la distance, du volume, des accès et des temps de conduite. Les dates de chargement et de livraison prévues sont précisées dans le devis."
   },
   { 
     question: "Comment fonctionne le groupage vers Lisbonne ou Porto ?", 
-    answer: "Le groupage est notre solution la plus plébiscitée. Nous mutualisons un grand camion pour plusieurs clients, ce qui permet de partager les frais de carburant et de péages (qui sont très élevés vers le Portugal). C'est la solution idéale pour les volumes inférieurs à 15m³." 
+    answer: "Un transport mutualisé peut être étudié lorsque les volumes, dates et destinations sont compatibles. Le calendrier et les prestations sont confirmés au devis."
   },
   { 
     question: "Gérez-vous le stationnement dans les quartiers escarpés de Lisbonne ?", 
@@ -88,9 +87,32 @@ const FAQS = [
   },
   { 
     question: "Quelles sont les formalités administratives pour le Portugal ?", 
-    answer: "Dans le cadre de l'Union Européenne, les formalités douanières sont simplifiées. Il nous faudra principalement un inventaire détaillé et chiffré pour l'assurance et votre certificat de changement de résidence (atestado de residência) fourni par votre consulat ou mairie, ainsi que vos justificatifs de domicile." 
+    answer: "La France et le Portugal appartiennent à l’Union européenne. Préparez un inventaire et les documents utiles à l’assurance. Les formalités éventuelles sont vérifiées selon les biens transportés et l’itinéraire."
   }
 ];
+
+const serviceStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Déménagement France–Portugal",
+  serviceType: "Service de déménagement international",
+  url: "https://demenagementduvexin.fr/demenagement-france-portugal",
+  areaServed: [
+    { "@type": "Country", name: "France" },
+    { "@type": "Country", name: "Portugal" },
+  ],
+  provider: { "@type": "MovingCompany", name: "Déménagement du Vexin", url: "https://demenagementduvexin.fr/" },
+};
+
+const breadcrumbStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://demenagementduvexin.fr/" },
+    { "@type": "ListItem", position: 2, name: "Déménagement international", item: "https://demenagementduvexin.fr/demenagement-international" },
+    { "@type": "ListItem", position: 3, name: "France–Portugal", item: "https://demenagementduvexin.fr/demenagement-france-portugal" },
+  ],
+};
 
 export default function PortugalPage() {
   const faqStructuredData = {
@@ -105,7 +127,9 @@ export default function PortugalPage() {
 
   return (
     <main className="bg-slate-50 min-h-screen selection:bg-[#00ad9f]/20 selection:text-[#00ad9f]">
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="international-service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
+      <script id="international-breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
       
       {/* --- HERO SECTION --- */}
       <section className="relative min-h-[70vh] flex flex-col justify-center bg-[#0b0f19] text-white pt-32 lg:pt-40 pb-20 overflow-hidden">
@@ -125,7 +149,7 @@ export default function PortugalPage() {
           <nav className="flex items-center text-[11px] font-black uppercase tracking-[0.2em] text-white/50 mb-8" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-white transition-colors">Accueil</Link>
             <ChevronRight className="h-3 w-3 mx-3 opacity-50" />
-            <Link href="/services" className="hover:text-white transition-colors">International</Link>
+            <Link href="/demenagement-international" className="hover:text-white transition-colors">International</Link>
             <ChevronRight className="h-3 w-3 mx-3 opacity-50" />
             <span className="text-[#00ad9f]">France - Portugal</span>
           </nav>
@@ -139,7 +163,7 @@ export default function PortugalPage() {
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1]">
               Votre déménagement <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ad9f] to-teal-200 text-shadow-sm">
-                vers le Portugal.
+                France–Portugal.
               </span>
             </h1>
             
@@ -287,7 +311,7 @@ export default function PortugalPage() {
                   <div className="p-4 bg-slate-50 border border-slate-100 shadow-sm rounded-2xl text-[#00ad9f] shrink-0"><Scale className="h-7 w-7"/></div>
                   <div>
                     <h4 className="text-xl font-bold text-slate-900 mb-2">Groupage Économique</h4>
-                    <p className="text-slate-500 font-light leading-relaxed">Divisez vos frais de transport par deux en mutualisant le trajet avec d'autres clients vers les grandes métropoles portugaises.</p>
+                    <p className="text-slate-500 font-light leading-relaxed">Comparez le coût d’un trajet direct et d’un transport mutualisé selon les disponibilités et le volume.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-6">
@@ -306,6 +330,17 @@ export default function PortugalPage() {
             </div>
 
           </div>
+        </div>
+      </section>
+
+      <section id="prix-demenagement-international" className="py-16 md:py-24 bg-slate-50">
+        <div className="container mx-auto max-w-4xl px-4 md:px-6 space-y-6">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Quel prix pour un déménagement France–Portugal ?</h2>
+          <p className="text-lg leading-relaxed text-slate-600">À Lisbonne et Porto, communiquez les dimensions des meubles, les étages, les accès en pente et la distance de portage. Vérifiez les possibilités de stationnement et les moyens de manutention nécessaires avant de réserver une date.</p>
+          <p className="text-lg leading-relaxed text-slate-600">Un trajet vers l’Algarve ou le nord du Portugal implique des distances différentes. Le devis tient compte du kilométrage, des péages, du volume, des dates et du transport direct ou mutualisé. Pour Madère, précisez dès le premier échange que la destination exige une organisation maritime.</p>
+          <p className="text-slate-600 leading-relaxed">Pour comparer les devis à prestations équivalentes, utilisez notre <Link href="/calculateur-volume" className="font-semibold underline underline-offset-4">calculateur de volume</Link>, consultez les <Link href="/tarif-demenagement" className="font-semibold underline underline-offset-4">critères de tarification</Link> et découvrez nos <Link href="/formules-de-demenagement" className="font-semibold underline underline-offset-4">formules de déménagement</Link>.</p>
+          <p className="text-slate-600 leading-relaxed">Retrouvez notre service de <Link href="/demenagement-international" className="font-semibold underline underline-offset-4">déménagement international</Link> et nos informations pour les trajets <Link href="/demenagement-france-espagne" className="font-semibold underline underline-offset-4">France–Espagne</Link> et <Link href="/demenagement-france-suisse" className="font-semibold underline underline-offset-4">France–Suisse</Link>. Nous étudions les projets des <Link href="/demenagement-particuliers" className="font-semibold underline underline-offset-4">particuliers</Link> et les <Link href="/demenagement-entreprise-bureau" className="font-semibold underline underline-offset-4">transferts de bureaux</Link>.</p>
+          <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal rounded-full py-3 bg-[#00ad9f] hover:bg-[#009286] text-white"><Link href="/demande-devis">Demander un devis France–Portugal <ArrowRight className="ml-2 h-4 w-4 shrink-0" /></Link></Button>
         </div>
       </section>
 

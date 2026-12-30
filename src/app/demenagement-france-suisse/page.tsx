@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -29,6 +28,14 @@ import {
 } from "lucide-react";
 
 
+export const metadata: Metadata = {
+  title: "Déménagement France–Suisse | Devis gratuit",
+  description: "Déménagement France–Suisse, vers Genève, Lausanne ou Zurich. Préparez votre volume, vos accès et demandez un devis personnalisé.",
+  alternates: {
+    canonical: "https://demenagementduvexin.fr/demenagement-france-suisse",
+  },
+};
+
 const SWISS_CITIES = [
   { name: "Genève", desc: "Expertise des quartiers diplomatiques et du centre-ville." },
   { name: "Lausanne", desc: "Gestion des accès en pente sur les rives du Léman." },
@@ -44,7 +51,7 @@ const WHY_US_ITEMS = [
   {
     icon: FileText,
     title: "Expertise Douanière",
-    description: "Nous gérons l'intégralité de votre dossier de dédouanement (franchise de déménagement) pour un passage de frontière sans attente."
+    description: "Nous gérons l'intégralité de votre dossier de dédouanement (franchise de déménagement) selon les documents, le bureau de douane et les contrôles applicables."
   },
   {
     icon: Mountain,
@@ -59,7 +66,7 @@ const WHY_US_ITEMS = [
   {
     icon: ShieldCheck,
     title: "Garantie Ad Valorem",
-    description: "Une protection juridique et financière totale de votre patrimoine sur l'ensemble du trajet transfrontalier."
+    description: "Les conditions de protection et de couverture des biens sont détaillées dans le devis."
   }
 ];
 
@@ -82,18 +89,45 @@ const FAQS = [
   }
 ];
 
+const serviceStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Déménagement France–Suisse",
+  serviceType: "Service de déménagement international",
+  url: "https://demenagementduvexin.fr/demenagement-france-suisse",
+  areaServed: [
+    { "@type": "Country", name: "France" },
+    { "@type": "Country", name: "Suisse" },
+  ],
+  provider: { "@type": "MovingCompany", name: "Déménagement du Vexin", url: "https://demenagementduvexin.fr/" },
+};
+
+const breadcrumbStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://demenagementduvexin.fr/" },
+    { "@type": "ListItem", position: 2, name: "Déménagement international", item: "https://demenagementduvexin.fr/demenagement-international" },
+    { "@type": "ListItem", position: 3, name: "France–Suisse", item: "https://demenagementduvexin.fr/demenagement-france-suisse" },
+  ],
+};
+
 export default function SwitzerlandPage() {
+  const faqStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": FAQS.map(item => ({
+      "@type": "Question",
+      "name": item.question,
+      "acceptedAnswer": { "@type": "Answer", "text": item.answer }
+    }))
+  };
+
   return (
     <main className="bg-slate-50 min-h-screen selection:bg-[#00ad9f]/20 selection:text-[#00ad9f]">
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": FAQS.map(item => ({
-          "@type": "Question",
-          "name": item.question,
-          "acceptedAnswer": { "@type": "Answer", "text": item.answer }
-        }))
-      })}} />
+      <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <script id="international-service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }} />
+      <script id="international-breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
       
       {/* --- HERO SECTION --- */}
       <section className="relative min-h-[70vh] flex flex-col justify-center bg-[#0b0f19] text-white pt-32 lg:pt-40 pb-20 overflow-hidden">
@@ -112,7 +146,7 @@ export default function SwitzerlandPage() {
           <nav className="flex items-center text-[11px] font-black uppercase tracking-[0.2em] text-white/50 mb-8" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-white transition-colors">Accueil</Link>
             <ChevronRight className="h-3 w-3 mx-3 opacity-50" />
-            <Link href="/services" className="hover:text-white transition-colors">Services</Link>
+            <Link href="/demenagement-international" className="hover:text-white transition-colors">International</Link>
             <ChevronRight className="h-3 w-3 mx-3 opacity-50" />
             <span className="text-[#00ad9f]">France - Suisse</span>
           </nav>
@@ -126,7 +160,7 @@ export default function SwitzerlandPage() {
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1]">
               Votre déménagement <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ad9f] to-teal-200 text-shadow-sm">
-                en toute sécurité.
+                France–Suisse.
               </span>
             </h1>
             
@@ -293,6 +327,17 @@ export default function SwitzerlandPage() {
             </div>
 
           </div>
+        </div>
+      </section>
+
+      <section id="prix-demenagement-international" className="py-16 md:py-24 bg-slate-50">
+        <div className="container mx-auto max-w-4xl px-4 md:px-6 space-y-6">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Quel prix pour un déménagement France–Suisse ?</h2>
+          <p className="text-lg leading-relaxed text-slate-600">Pour Genève, Lausanne ou Zurich, indiquez les deux adresses, la date de transfert du domicile, le volume, les accès et les objets nécessitant un traitement particulier. Le prix dépend aussi de l’itinéraire, de la manutention et du temps consacré aux formalités douanières.</p>
+          <p className="text-lg leading-relaxed text-slate-600">Pour préparer une importation en Suisse, réunissez l’inventaire et les justificatifs de transfert du domicile. L’admission en franchise des effets personnels suppose notamment un usage antérieur d’au moins six mois et leur utilisation après l’arrivée. Le devis précise les prestations et les démarches prises en charge. Consultez les <a href="https://www.bazg.admin.ch/fr/demenagement-importation-procedure-a-suivre" className="font-semibold underline underline-offset-4">conditions officielles de la douane suisse</a>.</p>
+          <p className="text-slate-600 leading-relaxed">Pour comparer les devis à prestations équivalentes, utilisez notre <Link href="/calculateur-volume" className="font-semibold underline underline-offset-4">calculateur de volume</Link>, consultez les <Link href="/tarif-demenagement" className="font-semibold underline underline-offset-4">critères de tarification</Link> et découvrez nos <Link href="/formules-de-demenagement" className="font-semibold underline underline-offset-4">formules de déménagement</Link>.</p>
+          <p className="text-slate-600 leading-relaxed">Retrouvez notre service de <Link href="/demenagement-international" className="font-semibold underline underline-offset-4">déménagement international</Link> et nos informations pour les trajets <Link href="/demenagement-france-portugal" className="font-semibold underline underline-offset-4">France–Portugal</Link> et <Link href="/demenagement-france-espagne" className="font-semibold underline underline-offset-4">France–Espagne</Link>. Nous étudions les projets des <Link href="/demenagement-particuliers" className="font-semibold underline underline-offset-4">particuliers</Link> et les <Link href="/demenagement-entreprise-bureau" className="font-semibold underline underline-offset-4">transferts de bureaux</Link>.</p>
+          <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal rounded-full py-3 bg-[#00ad9f] hover:bg-[#009286] text-white"><Link href="/demande-devis">Demander un devis France–Suisse <ArrowRight className="ml-2 h-4 w-4 shrink-0" /></Link></Button>
         </div>
       </section>
 
